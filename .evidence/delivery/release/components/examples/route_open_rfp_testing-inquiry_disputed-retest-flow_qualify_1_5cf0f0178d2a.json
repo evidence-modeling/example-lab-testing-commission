@@ -1,0 +1,9 @@
+{
+  "description": "委托单位归档有效资质并提交电气安全检测项目和样品编号。",
+  "summary": "disputed-retest-flow#qualify",
+  "value": {
+    "method": "electrical-safety",
+    "qualification_ref": "qualification-2030",
+    "sample_id": "fixture-unit-2030"
+  }
+}

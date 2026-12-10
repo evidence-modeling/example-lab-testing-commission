@@ -1,0 +1,13 @@
+{
+  "type": "entity",
+  "id": "fe2837b5-3a56-5457-aa59-7b6ac1955e29",
+  "category": "context",
+  "kind": "domain",
+  "key": "context.participants",
+  "name": "Testing Organization",
+  "label": "合规检验业务",
+  "rootRefs": [
+    "7a104569-a4b3-5a84-a496-2c821e3237e3",
+    "4ebceccf-a642-510f-a211-7a7ff083efb4"
+  ]
+}

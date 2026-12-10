@@ -1,0 +1,20 @@
+{
+  "type": "rule",
+  "id": "rule.approved-before-signing",
+  "kind": "precondition",
+  "label": "只能用当前征询的已通过确认签约",
+  "description": "只能用当前征询的已通过确认签约",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "offers": {
+      "ref": "16b25794-b3ee-5899-ae02-08cf03290850",
+      "cardinality": "many"
+    }
+  },
+  "expression": "offers.exists_one(o, o.approved)",
+  "resultType": "bool",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "fa194860-eeb4-501e-a089-e48a591bc8e3"
+  }
+}

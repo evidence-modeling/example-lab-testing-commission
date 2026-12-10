@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "requestRequestRetest",
+  "tier": "smoke",
+  "dependsOn": [
+    "confirmConfirmationLabTest"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "disputed-retest-flow",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 16,
+    "stepRef": "disputed-retest-flow#retest",
+    "bruFile": "00-smoke/flow-001/016-retest.bru",
+    "expectedStatus": 202,
+    "asyncPoll": {
+      "maxAttempts": 20,
+      "intervalMs": 250,
+      "requiredLinkRels": [
+        "self",
+        "curies",
+        "ev:contract"
+      ],
+      "results": [
+        {
+          "name": "confirmation.retest",
+          "afterStepRef": "disputed-retest-flow#revised",
+          "parameters": {
+            "retestConfirmationId": "capture_17_0"
+          },
+          "readerRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871"
+        }
+      ]
+    }
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.request.6a5c8a15-f655-55c5-a295-2add0a454156",
+      "operation": ".evidence/delivery/release/paths/test-commissions--contractId--retest.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_retest.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.6a5c8a15-f655-55c5-a295-2add0a454156",
+      "operation": ".evidence/delivery/release/paths/retest-requests--retestRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_retest.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.retest-deadline",
+        "file": ".evidence/model/rules/rule--retest-deadline.json"
+      },
+      {
+        "id": "rule.retest-with-original-sample",
+        "file": ".evidence/model/rules/rule--retest-with-original-sample.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.6a5c8a15-f655-55c5-a295-2add0a454156"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+    "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+    "purpose": "request",
+    "allowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "fa194860-eeb4-501e-a089-e48a591bc8e3"
+        ],
+        "entityRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "0bff6309-0088-59da-a973-aa5ac9740f24",
+      "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    ],
+    "causalPredecessors": [
+      "0bff6309-0088-59da-a973-aa5ac9740f24",
+      "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirmations",
+      "ev:result",
+      "ev:confirm-retest"
+    ],
+    "targetSlices": [
+      "confirmConfirmationRetest"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-qualify.bru",
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-offer.bru",
+      "00-smoke/flow-001/004-discover.bru",
+      "00-smoke/flow-001/005-agreement.bru",
+      "00-smoke/flow-001/006-discover.bru",
+      "00-smoke/flow-001/007-handoff.bru",
+      "00-smoke/flow-001/008-discover.bru",
+      "00-smoke/flow-001/009-custody.bru",
+      "00-smoke/flow-001/010-handoff.bru",
+      "00-smoke/flow-001/011-discover.bru",
+      "00-smoke/flow-001/012-run.bru",
+      "00-smoke/flow-001/013-report.bru",
+      "00-smoke/flow-001/014-run.bru",
+      "00-smoke/flow-001/015-discover.bru",
+      "00-smoke/flow-001/016-retest.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-qualify.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-offer.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-agreement.bru 00-smoke/flow-001/006-discover.bru 00-smoke/flow-001/007-handoff.bru 00-smoke/flow-001/008-discover.bru 00-smoke/flow-001/009-custody.bru 00-smoke/flow-001/010-handoff.bru 00-smoke/flow-001/011-discover.bru 00-smoke/flow-001/012-run.bru 00-smoke/flow-001/013-report.bru 00-smoke/flow-001/014-run.bru 00-smoke/flow-001/015-discover.bru 00-smoke/flow-001/016-retest.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "rule__rule.retest-with-original-sample__wrong-retest-sample",
+        "folder": "20-rule-counterexamples/flow-003",
+        "origin": "rule_counterexample",
+        "ruleRef": "rule.retest-with-original-sample",
+        "key": "wrong-retest-sample",
+        "title": "异议窗口内换样也不能复检",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#retest",
+        "stepCount": 16,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples/flow-003 --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__retest__auth-forbidden-role",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__retest__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#retest",
+        "stepCount": 16,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__retest__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__http__retest__route.request.6a5c8a15-f655-55c5-a295-2add0a454156__auth-unauthenticated",
+        "folder": "30-derived-neg/disputed-retest-flow__http__retest__route.request.6a5c8a15-f655-55c5-a295-2add0a454156__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.6a5c8a15-f655-55c5-a295-2add0a454156",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#retest",
+        "stepCount": 16,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__http__retest__route.request.6a5c8a15-f655-55c5-a295-2add0a454156__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__retest__input-missing-required-reason",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__retest__input-missing-required-reason",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "reason",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#retest",
+        "stepCount": 16,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__retest__input-missing-required-reason --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__retest__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__retest__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#retest",
+        "stepCount": 16,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__retest__input-forbidden-field-expired_at --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__retest__state-duplicate-singleton",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__retest__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "6a5c8a15-f655-55c5-a295-2add0a454156",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#retest",
+        "stepCount": 17,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__retest__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

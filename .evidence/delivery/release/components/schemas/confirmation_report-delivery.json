@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-09-06T11:00:00Z",
+      "id": "standard-test-report-received",
+      "original_report_digest": "sha256-31741c5f3ff05834349a6ac166101a595c4405502c26c98e2a3c5de869f7bc1a"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "original_report_digest": {
+      "description": "已签收的原报告摘要",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "original_report_digest",
+    "_links"
+  ],
+  "type": "object"
+}

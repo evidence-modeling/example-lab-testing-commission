@@ -1,0 +1,61 @@
+{
+  "type": "entity",
+  "id": "ce85d33e-f6f0-5987-a4f0-82992b782da9",
+  "category": "evidence",
+  "kind": "rfp",
+  "key": "rfp.testing-inquiry",
+  "name": "Testing Inquiry",
+  "label": "检测资质征询",
+  "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+  "subjectMatter": "service",
+  "responsibleRoleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "提交时间",
+      "meaning": "提交时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "start",
+      "keyData": true
+    },
+    {
+      "name": "expired_at",
+      "label": "截至时间",
+      "meaning": "截至时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "deadline",
+      "keyData": true,
+      "derivedByRuleRef": "rule.inquiry-deadline"
+    },
+    {
+      "name": "sample_id",
+      "label": "样品编号",
+      "meaning": "样品编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "method",
+      "label": "检测项目",
+      "meaning": "检测项目",
+      "valueType": "string",
+      "required": true
+    },
+    {
+      "name": "qualification_ref",
+      "label": "有效资质归档编号",
+      "meaning": "有效资质归档编号",
+      "valueType": "id",
+      "required": true
+    }
+  ]
+}

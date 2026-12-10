@@ -1,0 +1,33 @@
+{
+  "description": "委托方签收并保留原报告摘要。",
+  "summary": "standard-test-report#received",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/test-commissions/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/report-delivery-requests/{reportDeliveryRequestId}",
+          "name": "request.report-delivery",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-09-06T11:00:00Z",
+    "id": "standard-test-report-received",
+    "original_report_digest": "sha256-31741c5f3ff05834349a6ac166101a595c4405502c26c98e2a3c5de869f7bc1a"
+  }
+}

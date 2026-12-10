@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.offer-deadline",
+  "kind": "derivation",
+  "label": "检测项确认当天有效",
+  "description": "检测项确认当天有效",
+  "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+  "bindings": {
+    "offer": {
+      "ref": "16b25794-b3ee-5899-ae02-08cf03290850"
+    }
+  },
+  "expression": "offer.started_at + duration('24h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+    "attribute": "expired_at"
+  }
+}

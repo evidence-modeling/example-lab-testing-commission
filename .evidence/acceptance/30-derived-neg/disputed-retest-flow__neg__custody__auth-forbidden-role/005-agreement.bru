@@ -1,0 +1,109 @@
+meta {
+  name: disputed-retest-flow#agreement
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: b6f439f4-a624-51d1-a03a-7982725382e6
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_25_5_1: res.body?.id
+  address_25_5: req.getUrl()
+  address_25_5_1: res.getHeader("location")
+  identity_25_5: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.method: eq "electrical-safety"
+  res.body?.sample_id: eq "fixture-unit-2030"
+  res.body?.signed_at: eq "2026-09-01T11:00:00Z"
+}
+
+script:pre-request {
+  const value = bru.getVar("address_25_4_1");
+  const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
+  const templated = link?.templated === true;
+  let href = link?.href;
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:sign-test-commission target");
+  if (templated) {
+    const parameters = {"inquiryId":"capture_25_1_1"};
+    href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
+      const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
+      if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
+      return encodeURIComponent(value);
+    });
+  }
+  const base = bru.getVar("address_25_4");
+  const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
+  if (!origin) throw new Error("Missing upstream request URL");
+  if (/^https?:\/\//i.test(href)) req.setUrl(href);
+  else if (href.startsWith("//")) req.setUrl(origin.split(":")[0] + ":" + href);
+  else if (href.startsWith("/")) req.setUrl(origin + href);
+  else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
+  else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
+  else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
+  const originOf = value => /^https?:\/\/[^/\s?#]+/i.exec(value)?.[0].toLowerCase();
+  if (originOf(req.getUrl()) !== originOf(bru.getEnvVar("host"))) throw new Error("Unconfigured HTTP origin in navigation");
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:proposal", function () {
+    const value = res.body?._links?.["ev:proposal"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-lab-test is absent", function () {
+    expect(res.body?._links?.["ev:request-lab-test"]).to.equal(undefined);
+  });
+  test("HAL link ev:request-report-delivery is absent", function () {
+    expect(res.body?._links?.["ev:request-report-delivery"]).to.equal(undefined);
+  });
+  test("HAL link ev:request-retest is absent", function () {
+    expect(res.body?._links?.["ev:request-retest"]).to.equal(undefined);
+  });
+  test("HAL link ev:request-sample-handoff is absent", function () {
+    expect(res.body?._links?.["ev:request-sample-handoff"]).to.equal(undefined);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

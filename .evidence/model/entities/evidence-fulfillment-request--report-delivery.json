@@ -1,0 +1,40 @@
+{
+  "type": "entity",
+  "id": "ac006dca-d119-5d50-a69a-bb49b604d085",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "key": "request.report-delivery",
+  "name": "Report Delivery Request",
+  "label": "报告签收申请",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "responsibleRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+  "fulfillmentAction": "确认收到报告，保留原档案摘要",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.report-delivery-deadline"
+    }
+  ]
+}

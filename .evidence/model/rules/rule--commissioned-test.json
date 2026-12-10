@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.commissioned-test",
+  "kind": "derivation",
+  "label": "合规检测项目来自前置征询",
+  "description": "合规检测项目来自前置征询",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "inquiry": {
+      "ref": "ce85d33e-f6f0-5987-a4f0-82992b782da9"
+    }
+  },
+  "expression": "inquiry.method",
+  "resultType": "string",
+  "target": {
+    "entityRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+    "attribute": "method"
+  }
+}

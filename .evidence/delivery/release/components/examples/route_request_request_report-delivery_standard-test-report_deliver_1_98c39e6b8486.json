@@ -1,0 +1,42 @@
+{
+  "description": "实验室申请委托方签收正式报告。",
+  "summary": "standard-test-report#deliver",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-report-delivery": {
+        "href": "/test-commissions/{contractId}/report-delivery/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/test-commissions/{contractId}/report-delivery/confirmation",
+          "name": "confirmation.report-delivery",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/test-commissions/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+        "name": "confirmation.report-delivery",
+        "templated": true
+      },
+      "self": {
+        "href": "/report-delivery-requests/{reportDeliveryRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-09-07T10:00:00Z",
+    "id": "standard-test-report-deliver",
+    "started_at": "2026-09-06T10:00:00Z"
+  }
+}

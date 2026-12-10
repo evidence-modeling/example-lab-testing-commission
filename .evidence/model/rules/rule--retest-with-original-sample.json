@@ -1,0 +1,37 @@
+{
+  "type": "rule",
+  "id": "rule.retest-with-original-sample",
+  "kind": "precondition",
+  "label": "复检样品与原样一致，且仍在七天异议窗口",
+  "description": "复检样品与原样一致，且仍在七天异议窗口",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "retest": {
+      "ref": "6a5c8a15-f655-55c5-a295-2add0a454156"
+    },
+    "report": {
+      "ref": "0bff6309-0088-59da-a973-aa5ac9740f24"
+    },
+    "asOf": {
+      "type": "timestamp"
+    }
+  },
+  "expression": "retest.sample_id == report.sample_id && asOf <= report.confirmed_at + duration('168h')",
+  "resultType": "bool",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "6a5c8a15-f655-55c5-a295-2add0a454156"
+  },
+  "counterexamples": [
+    {
+      "id": "wrong-retest-sample",
+      "title": "异议窗口内换样也不能复检",
+      "storyId": "disputed-retest-flow",
+      "atStepId": "retest",
+      "inputs": {
+        "sample_id": "unrelated-sample"
+      },
+      "expectedStatus": 409
+    }
+  ]
+}

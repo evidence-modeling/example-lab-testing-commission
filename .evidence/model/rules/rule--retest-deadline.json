@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.retest-deadline",
+  "kind": "derivation",
+  "label": "异议复检申请的办理时限",
+  "description": "异议复检申请的办理时限",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "request": {
+      "ref": "6a5c8a15-f655-55c5-a295-2add0a454156"
+    }
+  },
+  "expression": "request.started_at + duration('168h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+    "attribute": "expired_at"
+  }
+}

@@ -1,0 +1,36 @@
+meta {
+  name: disputed-retest-flow__neg__revised__state-duplicate-singleton#reject
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_61_5_1}}/retest/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0442fa81-2ad5-5afa-a9c5-7595d8264b60
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_9}}
+}
+
+body:json {
+  {
+    "report_digest": "sha256-5e829347f6cbacf385ec5e6a8c9c1a73210b2d196a85be110f498698771583d1",
+    "report_ref": "report-3133-retest"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

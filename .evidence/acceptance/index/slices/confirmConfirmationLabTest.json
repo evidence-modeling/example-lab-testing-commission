@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "confirmConfirmationLabTest",
+  "tier": "smoke",
+  "dependsOn": [
+    "requestRequestLabTest"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "disputed-retest-flow",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 13,
+    "stepRef": "disputed-retest-flow#report",
+    "bruFile": "00-smoke/flow-001/013-report.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24",
+      "operation": ".evidence/delivery/release/paths/test-commissions--contractId--lab-test--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_lab-test.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.0bff6309-0088-59da-a973-aa5ac9740f24",
+      "operation": ".evidence/delivery/release/paths/lab-test-confirmations--labTestConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_lab-test.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.report-issued",
+        "file": ".evidence/model/rules/rule--report-issued.json"
+      },
+      {
+        "id": "rule.tested-sample",
+        "file": ".evidence/model/rules/rule--tested-sample.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.fe543269-5066-5b8b-a39e-4dffe02de955"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+    "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+    "purpose": "confirm",
+    "allowedRoles": [
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "0442fa81-2ad5-5afa-a9c5-7595d8264b60"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "sample_id",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "fa194860-eeb4-501e-a089-e48a591bc8e3"
+        ],
+        "entityRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "fe543269-5066-5b8b-a39e-4dffe02de955"
+    ],
+    "causalPredecessors": [
+      "fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "fe543269-5066-5b8b-a39e-4dffe02de955"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:request",
+      "ev:request-retest",
+      "ev:request-report-delivery"
+    ],
+    "targetSlices": [
+      "requestRequestReportDelivery",
+      "requestRequestRetest"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-qualify.bru",
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-offer.bru",
+      "00-smoke/flow-001/004-discover.bru",
+      "00-smoke/flow-001/005-agreement.bru",
+      "00-smoke/flow-001/006-discover.bru",
+      "00-smoke/flow-001/007-handoff.bru",
+      "00-smoke/flow-001/008-discover.bru",
+      "00-smoke/flow-001/009-custody.bru",
+      "00-smoke/flow-001/010-handoff.bru",
+      "00-smoke/flow-001/011-discover.bru",
+      "00-smoke/flow-001/012-run.bru",
+      "00-smoke/flow-001/013-report.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-qualify.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-offer.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-agreement.bru 00-smoke/flow-001/006-discover.bru 00-smoke/flow-001/007-handoff.bru 00-smoke/flow-001/008-discover.bru 00-smoke/flow-001/009-custody.bru 00-smoke/flow-001/010-handoff.bru 00-smoke/flow-001/011-discover.bru 00-smoke/flow-001/012-run.bru 00-smoke/flow-001/013-report.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "disputed-retest-flow__neg__report__auth-forbidden-role",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__report__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "b1995222-aa53-5624-a792-7c50f0e1c871",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#report",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__report__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__http__report__route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24__auth-unauthenticated",
+        "folder": "30-derived-neg/disputed-retest-flow__http__report__route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#report",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__http__report__route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__report__input-missing-required-report_digest",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__report__input-missing-required-report_digest",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "report_digest",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#report",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__report__input-missing-required-report_digest --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__report__input-forbidden-field-sample_id",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__report__input-forbidden-field-sample_id",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "sample_id",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#report",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__report__input-forbidden-field-sample_id --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__report__state-duplicate-singleton",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__report__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "0bff6309-0088-59da-a973-aa5ac9740f24",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#report",
+        "stepCount": 14,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__report__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

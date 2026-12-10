@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "3.0",
+  "paths": {
+    "workspaceIndexFile": ".evidence/INDEX.md",
+    "acceptanceDir": ".evidence/acceptance",
+    "releaseDir": ".evidence/delivery/release",
+    "openapiEntryFile": ".evidence/delivery/release/openapi.json",
+    "openapiPathsDir": ".evidence/delivery/release/paths",
+    "openapiSchemasDir": ".evidence/delivery/release/components/schemas",
+    "topologyFile": ".evidence/delivery/release/topology.json",
+    "rulesDir": ".evidence/model/rules",
+    "manifestFile": ".evidence/acceptance/index/manifest.json",
+    "triageFile": ".evidence/acceptance/index/triage.json"
+  },
+  "model": {
+    "id": "lab-testing-commission",
+    "name": "第三方合规检测委托",
+    "version": "1.0.0",
+    "digest": "sha256:bbb8805e9e1a87f0a2ad506a5b2378833900cfd303285b6793b3f05f3a392fa4",
+    "mediaType": "application/hal+json"
+  },
+  "env": {
+    "host": "http://localhost:8080",
+    "environment": "test"
+  },
+  "contexts": [
+    {
+      "id": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "kind": "fulfillment",
+      "name": "合规检测委托协议",
+      "routeCount": 25
+    },
+    {
+      "id": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "kind": "channel",
+      "name": "检测资质初审",
+      "routeCount": 7
+    }
+  ],
+  "tierCounts": {
+    "smoke": 1,
+    "happy": 1,
+    "rule_counterexample": 3,
+    "derived_negative": 58
+  },
+  "contract": {
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "avoidLoadingFullFiles": [
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "requestContextHeaders": {
+      "scheme": "header",
+      "auth": [
+        "x-evidence-role",
+        "x-evidence-actor"
+      ],
+      "asOf": "x-evidence-asof"
+    },
+    "nativeOnlyChecks": [
+      "idempotency.replay",
+      "idempotency.conflict",
+      "cache.conditional_get",
+      "concurrency.singleton_race"
+    ],
+    "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "pipelineOrder": [
+      {
+        "step": 1,
+        "check": "route_match",
+        "status": 404,
+        "code": "route.missing"
+      },
+      {
+        "step": 2,
+        "check": "role_auth",
+        "status": [
+          401,
+          403
+        ],
+        "code": "role.forbidden",
+        "error": "role.forbidden"
+      },
+      {
+        "step": 3,
+        "check": "forbidden_fields",
+        "status": 422,
+        "code": "input.forbiddenField",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 4,
+        "check": "schema_validation",
+        "status": 422,
+        "code": "input.invalid",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 5,
+        "check": "parent_and_state",
+        "status": [
+          404,
+          409
+        ],
+        "codes": [
+          "resource.missing",
+          "state.conflict"
+        ]
+      },
+      {
+        "step": 6,
+        "check": "rules_and_capabilities",
+        "status": [
+          409,
+          422,
+          502,
+          503
+        ],
+        "codes": [
+          "guard.rejected",
+          "invariant.violated",
+          "derivation.failed",
+          "capability.rejected",
+          "capability.contractViolation",
+          "capability.missingProvider"
+        ]
+      }
+    ],
+    "hypermedia": {
+      "mediaType": "application/hal+json",
+      "actionContainer": "_links",
+      "curie": {
+        "name": "ev",
+        "href": "https://evidence.local/rels/{rel}",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ]
+    },
+    "backend": {
+      "immutability": "Append immutable business evidence. Record exceptions as new compensation or handoff facts, never edits to history.",
+      "instanceOwnership": "Bind the authenticated caller to the parties of the specific contract or inquiry. Verify parent-child ownership and keep causal parent instance IDs for navigation.",
+      "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
+      "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
+      "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
+      "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
+    }
+  },
+  "domainResources": {
+    "contexts": [],
+    "routes": [],
+    "seeds": []
+  },
+  "slices": [
+    {
+      "sliceKey": "confirmConfirmationLabTest",
+      "routeId": "route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24",
+      "method": "POST",
+      "path": "/test-commissions/{contractId}/lab-test/confirmation",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestLabTest"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:10767a4aa14bc0f0578fd8dc7c2fcf9975116cf3ce7f1cc3facedafa660cd6b9",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationLabTest.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationReportDelivery",
+      "routeId": "route.confirm.d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+      "method": "POST",
+      "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestReportDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:74f2690dc440964ba4099846b91b31fcc4146f7c79bc345e4062ae03255d4eb4",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationReportDelivery.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationRetest",
+      "routeId": "route.confirm.7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "method": "POST",
+      "path": "/test-commissions/{contractId}/retest/confirmation",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestRetest"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:83b8c0054366fe8f7029f73fb6a0415565bef492e167fdfd12bb5b98b52581a1",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationRetest.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationSampleHandoff",
+      "routeId": "route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "method": "POST",
+      "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestSampleHandoff"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:3c000f5470d1b1fa760ac0015cd0c0b3e32a13b859f9e48d3ca2dc2a7bab1289",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationSampleHandoff.json"
+    },
+    {
+      "sliceKey": "openRfpTestingInquiry",
+      "routeId": "route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "method": "POST",
+      "path": "/testing-inquiries",
+      "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:49d2de59b162b18998914e7b7baace5747695b7324278128df8a6465696c8fce",
+      "file": ".evidence/acceptance/index/slices/openRfpTestingInquiry.json"
+    },
+    {
+      "sliceKey": "proposeProposalTestingOffer",
+      "routeId": "route.propose.16b25794-b3ee-5899-ae02-08cf03290850",
+      "method": "POST",
+      "path": "/testing-inquiries/{inquiryId}/testing-offer",
+      "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpTestingInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:96aff84a4f193cc989c0ed3fb94c51336a3b64ca17464af23b43de77ef60a3d9",
+      "file": ".evidence/acceptance/index/slices/proposeProposalTestingOffer.json"
+    },
+    {
+      "sliceKey": "requestRequestLabTest",
+      "routeId": "route.request.fe543269-5066-5b8b-a39e-4dffe02de955",
+      "method": "POST",
+      "path": "/test-commissions/{contractId}/lab-test",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationSampleHandoff"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f9251bf56d3998f7e01f143bbe09c16872f00fc5813c44ccbca06ddce1607c70",
+      "file": ".evidence/acceptance/index/slices/requestRequestLabTest.json"
+    },
+    {
+      "sliceKey": "requestRequestReportDelivery",
+      "routeId": "route.request.ac006dca-d119-5d50-a69a-bb49b604d085",
+      "method": "POST",
+      "path": "/test-commissions/{contractId}/report-delivery",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationLabTest"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:029f6e01722fd39e6696b318c023d24b84707f068c92bc3a7780c326474f0f69",
+      "file": ".evidence/acceptance/index/slices/requestRequestReportDelivery.json"
+    },
+    {
+      "sliceKey": "requestRequestRetest",
+      "routeId": "route.request.6a5c8a15-f655-55c5-a295-2add0a454156",
+      "method": "POST",
+      "path": "/test-commissions/{contractId}/retest",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationLabTest"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d108b54a0ef3124fe24d2d4706e3c448b1756126a60d123af06d7d97a55f0f74",
+      "file": ".evidence/acceptance/index/slices/requestRequestRetest.json"
+    },
+    {
+      "sliceKey": "requestRequestSampleHandoff",
+      "routeId": "route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "method": "POST",
+      "path": "/test-commissions/{contractId}/sample-handoff",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "smoke",
+      "dependsOn": [
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:126176dc29e2e710b577be5e1f8c0958a7e6639dd56a27785e36b076c3b15373",
+      "file": ".evidence/acceptance/index/slices/requestRequestSampleHandoff.json"
+    },
+    {
+      "sliceKey": "sign-from-proposal.testing-offerContractTestCommission",
+      "routeId": "route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "method": "POST",
+      "path": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+      "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "tier": "smoke",
+      "dependsOn": [
+        "proposeProposalTestingOffer"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:95e79337c9cc44043eca6ee03a908af4dd8cc7acd128174e0a7099e94ddb0168",
+      "file": ".evidence/acceptance/index/slices/sign-from-proposal.testing-offerContractTestCommission.json"
+    }
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "ruleCounterexamples": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples -r --env test)",
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 20-rule-counterexamples 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 confirmation.lab-test.sample_id、confirmation.report-delivery.original_report_digest、confirmation.retest.sample_id、confirmation.retest.original_report_digest、confirmation.sample-handoff.sample_id、request.lab-test.expired_at、request.report-delivery.expired_at、request.retest.expired_at、request.sample-handoff.expired_at、contract.test-commission.sample_id、contract.test-commission.method、rfp.testing-inquiry.expired_at、proposal.testing-offer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。",
+    "Native Bruno checks the scripted requests and the 202 response; verify asynchronous polling and result links separately when the flow does not include them."
+  ]
+}

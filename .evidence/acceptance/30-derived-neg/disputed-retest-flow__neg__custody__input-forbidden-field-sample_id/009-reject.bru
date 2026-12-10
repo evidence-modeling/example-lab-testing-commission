@@ -1,0 +1,36 @@
+meta {
+  name: disputed-retest-flow__neg__custody__input-forbidden-field-sample_id#reject
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_28_5_1}}/sample-handoff/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: dc6b4031-77aa-521b-a5d6-6f9d9ae24848
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {
+    "sample_id": "forged-value",
+    "seal_ref": "seal-334"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

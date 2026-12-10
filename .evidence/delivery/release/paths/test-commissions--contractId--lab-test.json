@@ -1,0 +1,226 @@
+{
+  "get": {
+    "operationId": "read-from-contract.test-commissionRequestLabTest",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_read-from-contract_test-commission_request_lab-test_disputed-retest-flow_run_1": {
+                "$ref": "../components/examples/route_read-from-contract_test-commission_request_lab-test_disputed-retest-flow_run_1_40317da70e2e.json"
+              },
+              "route_read-from-contract_test-commission_request_lab-test_standard-test-report_run_2": {
+                "$ref": "../components/examples/route_read-from-contract_test-commission_request_lab-test_standard-test-report_run_2_59131174dae2.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_lab-test.json"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "读取资源详情",
+    "tags": [
+      "flow:queries"
+    ]
+  },
+  "post": {
+    "operationId": "requestRequestLabTest",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_lab-test_disputed-retest-flow_run_1": {
+              "$ref": "../components/examples/route_request_request_lab-test_disputed-retest-flow_run_1_d3967a817f29.json"
+            },
+            "route_request_request_lab-test_standard-test-report_run_2": {
+              "$ref": "../components/examples/route_request_request_lab-test_standard-test-report_run_2_762f56b8c737.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "202": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_lab-test_disputed-retest-flow_run_1": {
+                "$ref": "../components/examples/route_request_request_lab-test_disputed-retest-flow_run_1_4841de582bfe.json"
+              },
+              "route_request_request_lab-test_standard-test-report_run_2": {
+                "$ref": "../components/examples/route_request_request_lab-test_standard-test-report_run_2_04b49ef69979.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_lab-test.json"
+            }
+          }
+        },
+        "description": "已受理处理；读取请求以跟踪结果",
+        "headers": {
+          "Location": {
+            "description": "已受理请求的查询地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "发起合规检测申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

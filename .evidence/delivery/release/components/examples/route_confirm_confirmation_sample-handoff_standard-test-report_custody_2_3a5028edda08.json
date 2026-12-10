@@ -1,0 +1,38 @@
+{
+  "description": "实验室按清单查对样品并登记封签。",
+  "summary": "standard-test-report#custody",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/test-commissions/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/sample-handoff-requests/{sampleHandoffRequestId}",
+          "name": "request.sample-handoff",
+          "templated": true
+        }
+      ],
+      "ev:request-lab-test": {
+        "href": "/test-commissions/{contractId}/lab-test",
+        "templated": true
+      },
+      "self": {
+        "href": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-09-02T10:00:00Z",
+    "id": "standard-test-report-custody",
+    "sample_id": "fixture-unit-2030",
+    "seal_ref": "seal-334"
+  }
+}

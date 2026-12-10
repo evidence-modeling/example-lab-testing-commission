@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.sample-handoff-deadline",
+  "kind": "derivation",
+  "label": "采样交接申请的办理时限",
+  "description": "采样交接申请的办理时限",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "request": {
+      "ref": "d8b8a3d0-7890-5661-a81c-ffba7a61582a"
+    }
+  },
+  "expression": "request.started_at + duration('24h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+    "attribute": "expired_at"
+  }
+}

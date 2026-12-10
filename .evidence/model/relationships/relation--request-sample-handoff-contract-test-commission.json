@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.sample-handoff-contract.test-commission",
+  "kind": "references",
+  "sourceRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+  "targetRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+  "label": "依据上游凭证发出采样交接申请",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

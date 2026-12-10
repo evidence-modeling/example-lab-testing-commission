@@ -1,0 +1,37 @@
+meta {
+  name: rule__rule.retest-with-original-sample__wrong-retest-sample#reject
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_5_5_1}}/retest
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: b1995222-aa53-5624-a792-7c50f0e1c871
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {
+    "reason": "申请复核异常读数",
+    "sample_id": "unrelated-sample"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "guard.rejected"
+  res.body?.failedRuleRef: eq "rule.retest-with-original-sample"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

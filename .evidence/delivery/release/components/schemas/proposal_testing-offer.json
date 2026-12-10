@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/testing-offers/{testingOfferId}",
+          "templated": true
+        }
+      },
+      "approved": true,
+      "expired_at": "2026-09-02T10:00:00Z",
+      "id": "disputed-retest-flow-offer",
+      "started_at": "2026-09-01T10:00:00Z",
+      "verified_qualification_ref": "qualification-2030"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/testing-offers/{testingOfferId}",
+          "templated": true
+        }
+      },
+      "approved": true,
+      "expired_at": "2026-09-02T10:00:00Z",
+      "id": "standard-test-report-offer",
+      "started_at": "2026-09-01T10:00:00Z",
+      "verified_qualification_ref": "qualification-2030"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "approved": {
+      "description": "资质是否通过",
+      "type": "boolean"
+    },
+    "expired_at": {
+      "description": "截至时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "提交时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "verified_qualification_ref": {
+      "description": "复核的资质编号",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "approved",
+    "verified_qualification_ref",
+    "_links"
+  ],
+  "type": "object"
+}

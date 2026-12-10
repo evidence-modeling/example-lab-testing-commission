@@ -1,0 +1,35 @@
+meta {
+  name: disputed-retest-flow__neg__agreement__input-forbidden-field-sample_id#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/testing-inquiries/{{capture_18_1_1}}/testing-offer/test-commissions
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: b6f439f4-a624-51d1-a03a-7982725382e6
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "sample_id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

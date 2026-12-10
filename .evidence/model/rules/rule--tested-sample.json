@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.tested-sample",
+  "kind": "derivation",
+  "label": "签发报告沿用交接时的样品编号",
+  "description": "签发报告沿用交接时的样品编号",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "received": {
+      "ref": "1d4cb15f-bdd8-5718-a974-4432732efbf3"
+    }
+  },
+  "expression": "received.sample_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+    "attribute": "sample_id"
+  }
+}

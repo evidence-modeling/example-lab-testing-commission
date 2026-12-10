@@ -1,0 +1,48 @@
+{
+  "type": "entity",
+  "id": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+  "category": "evidence",
+  "kind": "contract",
+  "key": "contract.test-commission",
+  "name": "Testing Commission",
+  "label": "合规检测委托协议",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "roleRefs": [
+    "b1995222-aa53-5624-a792-7c50f0e1c871",
+    "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签订时间",
+      "meaning": "签订时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "sample_id",
+      "label": "样品编号",
+      "meaning": "样品编号",
+      "valueType": "id",
+      "required": true,
+      "derivedByRuleRef": "rule.commissioned-sample"
+    },
+    {
+      "name": "method",
+      "label": "约定检测项目",
+      "meaning": "约定检测项目",
+      "valueType": "string",
+      "required": true,
+      "derivedByRuleRef": "rule.commissioned-test"
+    }
+  ]
+}

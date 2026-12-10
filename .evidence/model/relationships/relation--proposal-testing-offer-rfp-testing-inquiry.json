@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.proposal.testing-offer-rfp.testing-inquiry",
+  "kind": "references",
+  "sourceRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+  "targetRef": "ce85d33e-f6f0-5987-a4f0-82992b782da9",
+  "label": "审核待检样品和资质材料",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

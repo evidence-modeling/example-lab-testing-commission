@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.retested-sample",
+  "kind": "derivation",
+  "label": "复检报告沿用初检样品编号",
+  "description": "复检报告沿用初检样品编号",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "report": {
+      "ref": "0bff6309-0088-59da-a973-aa5ac9740f24"
+    }
+  },
+  "expression": "report.sample_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
+    "attribute": "sample_id"
+  }
+}

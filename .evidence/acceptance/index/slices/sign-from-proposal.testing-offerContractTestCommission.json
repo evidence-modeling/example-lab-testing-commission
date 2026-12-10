@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "sign-from-proposal.testing-offerContractTestCommission",
+  "tier": "smoke",
+  "dependsOn": [
+    "proposeProposalTestingOffer"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "disputed-retest-flow",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 5,
+    "stepRef": "disputed-retest-flow#agreement",
+    "bruFile": "00-smoke/flow-001/005-agreement.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "operation": ".evidence/delivery/release/paths/testing-inquiries--inquiryId--testing-offer--test-commissions.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_test-commission.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "operation": ".evidence/delivery/release/paths/test-commissions--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_test-commission.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.approved-before-signing",
+        "file": ".evidence/model/rules/rule--approved-before-signing.json"
+      },
+      {
+        "id": "rule.commissioned-sample",
+        "file": ".evidence/model/rules/rule--commissioned-sample.json"
+      },
+      {
+        "id": "rule.commissioned-test",
+        "file": ".evidence/model/rules/rule--commissioned-test.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.ce85d33e-f6f0-5987-a4f0-82992b782da9"
+      ],
+      "variationPointIds": [
+        "vp.channel.4e3348ea-2ee6-514f-abe1-e97fa6b7a833.803bbeac-8fdd-598d-a038-316de4ce310e"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+    "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+    "purpose": "sign",
+    "allowedRoles": [
+      "b6f439f4-a624-51d1-a03a-7982725382e6"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "signed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "sample_id",
+        "reason": "derived"
+      },
+      {
+        "name": "method",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "ce85d33e-f6f0-5987-a4f0-82992b782da9"
+        ],
+        "entityRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "16b25794-b3ee-5899-ae02-08cf03290850",
+      "ce85d33e-f6f0-5987-a4f0-82992b782da9"
+    ],
+    "causalPredecessors": [
+      "16b25794-b3ee-5899-ae02-08cf03290850",
+      "ce85d33e-f6f0-5987-a4f0-82992b782da9"
+    ],
+    "capabilities": [],
+    "channelBasisRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+    "readAllowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:proposal",
+      "ev:request-retest",
+      "ev:request-sample-handoff",
+      "ev:child-lab-test",
+      "ev:child-report-delivery",
+      "ev:child-retest",
+      "ev:child-sample-handoff",
+      "ev:request-lab-test",
+      "ev:request-report-delivery"
+    ],
+    "targetSlices": [
+      "requestRequestLabTest",
+      "requestRequestReportDelivery",
+      "requestRequestRetest",
+      "requestRequestSampleHandoff"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-qualify.bru",
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-offer.bru",
+      "00-smoke/flow-001/004-discover.bru",
+      "00-smoke/flow-001/005-agreement.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-qualify.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-offer.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-agreement.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "disputed-retest-flow__neg__agreement__auth-forbidden-role",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__agreement__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#agreement",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__agreement__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__http__agreement__route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3__auth-unauthenticated",
+        "folder": "30-derived-neg/disputed-retest-flow__http__agreement__route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#agreement",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__http__agreement__route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__agreement__input-forbidden-field-sample_id",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__agreement__input-forbidden-field-sample_id",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "sample_id",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#agreement",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__agreement__input-forbidden-field-sample_id --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

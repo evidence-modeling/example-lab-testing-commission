@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.client-role.client",
+  "kind": "plays_role",
+  "sourceRef": "7a104569-a4b3-5a84-a496-2c821e3237e3",
+  "targetRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+  "label": "以委托方身份履约"
+}

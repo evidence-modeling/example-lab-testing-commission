@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.lab-role.qualification-reviewer",
+  "kind": "plays_role",
+  "sourceRef": "4ebceccf-a642-510f-a211-7a7ff083efb4",
+  "targetRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+  "label": "核验检测委托资质"
+}

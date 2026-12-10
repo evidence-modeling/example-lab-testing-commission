@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.lab-role.lab",
+  "kind": "plays_role",
+  "sourceRef": "4ebceccf-a642-510f-a211-7a7ff083efb4",
+  "targetRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+  "label": "以实验室身份履约"
+}

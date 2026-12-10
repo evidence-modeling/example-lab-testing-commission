@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-09-02T10:00:00Z",
+      "id": "disputed-retest-flow-custody",
+      "sample_id": "fixture-unit-2030",
+      "seal_ref": "seal-334"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-09-02T10:00:00Z",
+      "id": "standard-test-report-custody",
+      "sample_id": "fixture-unit-2030",
+      "seal_ref": "seal-334"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "sample_id": {
+      "description": "样品编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "seal_ref": {
+      "description": "样品封签编号",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "sample_id",
+    "seal_ref",
+    "_links"
+  ],
+  "type": "object"
+}

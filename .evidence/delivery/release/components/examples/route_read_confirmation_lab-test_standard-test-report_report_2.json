@@ -1,0 +1,24 @@
+{
+  "description": "实验室回调网关签发检测报告，委托方从任务的结果链接读取报告。",
+  "summary": "standard-test-report#report",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/lab-test-confirmations/{labTestConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-09-06T09:00:00Z",
+    "id": "standard-test-report-report",
+    "report_digest": "sha256-31741c5f3ff05834349a6ac166101a595c4405502c26c98e2a3c5de869f7bc1a",
+    "report_ref": "report-3133",
+    "sample_id": "fixture-unit-2030"
+  }
+}

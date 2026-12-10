@@ -1,0 +1,34 @@
+meta {
+  name: rule__rule.custody-before-test__missing-custody#reject
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_4_5_1}}/lab-test
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: b1995222-aa53-5624-a792-7c50f0e1c871
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "guard.rejected"
+  res.body?.failedRuleRef: eq "rule.custody-before-test"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

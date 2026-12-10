@@ -1,0 +1,41 @@
+{
+  "type": "entity",
+  "id": "fe543269-5066-5b8b-a39e-4dffe02de955",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "key": "request.lab-test",
+  "name": "Lab Test Request",
+  "label": "合规检测申请",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "responsibleRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+  "fulfillmentAction": "执行约定的电气安全检测并异步返回报告",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.lab-test-deadline"
+    }
+  ],
+  "asyncAcceptance": true
+}

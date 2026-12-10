@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.retest-is-distinct",
+  "kind": "invariant",
+  "label": "复检报告必须追加新档案，不能复用原报告编号或摘要",
+  "description": "复检报告必须追加新档案，不能复用原报告编号或摘要",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "report": {
+      "ref": "0bff6309-0088-59da-a973-aa5ac9740f24"
+    },
+    "revised": {
+      "ref": "7758a1e7-2ecf-5928-aa63-3a2914fab686"
+    }
+  },
+  "expression": "report.report_ref != revised.report_ref && report.report_digest != revised.report_digest",
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686"
+  }
+}

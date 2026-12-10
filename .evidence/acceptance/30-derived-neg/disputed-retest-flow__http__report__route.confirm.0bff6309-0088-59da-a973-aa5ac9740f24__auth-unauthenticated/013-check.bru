@@ -1,0 +1,42 @@
+meta {
+  name: disputed-retest-flow__http__report__route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24__auth-unauthenticated#check
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_35_5_1}}/lab-test/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {
+    "report_digest": "sha256-31741c5f3ff05834349a6ac166101a595c4405502c26c98e2a3c5de869f7bc1a",
+    "report_ref": "report-3133"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("HAL link ev:request-report-delivery is absent", function () {
+    expect(res.body?._links?.["ev:request-report-delivery"]).to.equal(undefined);
+  });
+  test("HAL link ev:request-retest is absent", function () {
+    expect(res.body?._links?.["ev:request-retest"]).to.equal(undefined);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

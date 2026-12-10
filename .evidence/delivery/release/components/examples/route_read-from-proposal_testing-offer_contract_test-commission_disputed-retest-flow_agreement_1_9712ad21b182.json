@@ -1,0 +1,36 @@
+{
+  "description": "双方签署检测委托，项目及样品编号不允许客户端改写。",
+  "summary": "disputed-retest-flow#agreement",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request-lab-test": {
+        "href": "/test-commissions/{contractId}/lab-test",
+        "templated": true
+      },
+      "ev:request-report-delivery": {
+        "href": "/test-commissions/{contractId}/report-delivery",
+        "templated": true
+      },
+      "ev:request-retest": {
+        "href": "/test-commissions/{contractId}/retest",
+        "templated": true
+      },
+      "ev:request-sample-handoff": {
+        "href": "/test-commissions/{contractId}/sample-handoff",
+        "templated": true
+      },
+      "self": {
+        "href": "/test-commissions/{contractId}",
+        "templated": true
+      }
+    },
+    "id": "disputed-retest-flow-agreement"
+  }
+}

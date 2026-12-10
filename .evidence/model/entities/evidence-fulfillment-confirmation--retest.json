@@ -1,0 +1,60 @@
+{
+  "type": "entity",
+  "id": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "key": "confirmation.retest",
+  "name": "Signed Retest Report",
+  "label": "签发复检报告",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "responsibleRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "sample_id",
+      "label": "样品编号",
+      "meaning": "样品编号",
+      "valueType": "id",
+      "required": true,
+      "derivedByRuleRef": "rule.retested-sample"
+    },
+    {
+      "name": "original_report_digest",
+      "label": "原报告摘要",
+      "meaning": "原报告摘要",
+      "valueType": "string",
+      "required": true,
+      "derivedByRuleRef": "rule.original-report-digest"
+    },
+    {
+      "name": "report_ref",
+      "label": "复检报告档案编号",
+      "meaning": "复检报告档案编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "report_digest",
+      "label": "复检报告摘要",
+      "meaning": "复检报告摘要",
+      "valueType": "string",
+      "required": true
+    }
+  ],
+  "callbackRoleRefs": ["0442fa81-2ad5-5afa-a9c5-7595d8264b60"]
+}

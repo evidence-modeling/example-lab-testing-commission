@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+  "category": "role",
+  "kind": "party",
+  "key": "role.qualification-reviewer",
+  "name": "Qualification Reviewer",
+  "label": "资质审核员",
+  "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833"
+}

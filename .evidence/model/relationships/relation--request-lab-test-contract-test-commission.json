@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.lab-test-contract.test-commission",
+  "kind": "references",
+  "sourceRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+  "targetRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+  "label": "依据上游凭证发出合规检测申请",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

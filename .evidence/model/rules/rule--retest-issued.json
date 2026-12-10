@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.retest-issued",
+  "kind": "completion",
+  "label": "复检报告须在任务有效期内签发",
+  "description": "复检报告须在任务有效期内签发",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "revised": {
+      "ref": "7758a1e7-2ecf-5928-aa63-3a2914fab686"
+    },
+    "retest": {
+      "ref": "6a5c8a15-f655-55c5-a295-2add0a454156"
+    }
+  },
+  "expression": "revised.confirmed_at <= retest.expired_at",
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
+    "requestRef": "6a5c8a15-f655-55c5-a295-2add0a454156"
+  }
+}

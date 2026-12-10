@@ -1,0 +1,92 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/testing-inquiries/{inquiryId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-09-02T09:00:00Z",
+      "id": "disputed-retest-flow-qualify",
+      "method": "electrical-safety",
+      "qualification_ref": "qualification-2030",
+      "sample_id": "fixture-unit-2030",
+      "started_at": "2026-09-01T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/testing-inquiries/{inquiryId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-09-02T09:00:00Z",
+      "id": "standard-test-report-qualify",
+      "method": "electrical-safety",
+      "qualification_ref": "qualification-2030",
+      "sample_id": "fixture-unit-2030",
+      "started_at": "2026-09-01T09:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截至时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "method": {
+      "description": "检测项目",
+      "type": "string"
+    },
+    "qualification_ref": {
+      "description": "有效资质归档编号",
+      "type": "string"
+    },
+    "sample_id": {
+      "description": "样品编号",
+      "type": "string"
+    },
+    "started_at": {
+      "description": "提交时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "sample_id",
+    "method",
+    "qualification_ref",
+    "_links"
+  ],
+  "type": "object"
+}

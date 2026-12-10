@@ -1,0 +1,33 @@
+{
+  "type": "rule",
+  "id": "rule.custody-before-test",
+  "kind": "precondition",
+  "label": "缺少签约样品的交接凭证不能开始检测",
+  "description": "缺少签约样品的交接凭证不能开始检测",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "custodies": {
+      "ref": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "cardinality": "many"
+    },
+    "commission": {
+      "ref": "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    }
+  },
+  "expression": "custodies.exists(s,s.sample_id == commission.sample_id)",
+  "resultType": "bool",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "fe543269-5066-5b8b-a39e-4dffe02de955"
+  },
+  "counterexamples": [
+    {
+      "id": "missing-custody",
+      "title": "没有采样交接凭证时禁止创建检测任务",
+      "storyId": "standard-test-report",
+      "atStepId": "run",
+      "basedOn": ["agreement"],
+      "expectedStatus": 409
+    }
+  ]
+}

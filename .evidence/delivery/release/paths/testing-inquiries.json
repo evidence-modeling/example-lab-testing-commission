@@ -1,0 +1,134 @@
+{
+  "post": {
+    "operationId": "openRfpTestingInquiry",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1": {
+              "$ref": "../components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1_5cf0f0178d2a.json"
+            },
+            "route_open_rfp_testing-inquiry_standard-test-report_qualify_2": {
+              "$ref": "../components/examples/route_open_rfp_testing-inquiry_standard-test-report_qualify_2_a726250ff446.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "method": {
+                "description": "检测项目",
+                "type": "string"
+              },
+              "qualification_ref": {
+                "description": "有效资质归档编号",
+                "type": "string"
+              },
+              "sample_id": {
+                "description": "样品编号",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sample_id",
+              "method",
+              "qualification_ref"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1": {
+                "$ref": "../components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1_ea3d1571acdc.json"
+              },
+              "route_open_rfp_testing-inquiry_standard-test-report_qualify_2": {
+                "$ref": "../components/examples/route_open_rfp_testing-inquiry_standard-test-report_qualify_2_7eaaf308a70b.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/rfp_testing-inquiry.json"
+            }
+          }
+        },
+        "description": "发起检测资质征询",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "发起检测资质征询",
+    "tags": [
+      "flow:pre_contract"
+    ]
+  }
+}

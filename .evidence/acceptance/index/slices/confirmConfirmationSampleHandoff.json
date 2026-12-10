@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "confirmConfirmationSampleHandoff",
+  "tier": "smoke",
+  "dependsOn": [
+    "requestRequestSampleHandoff"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "disputed-retest-flow",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 9,
+    "stepRef": "disputed-retest-flow#custody",
+    "bruFile": "00-smoke/flow-001/009-custody.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "operation": ".evidence/delivery/release/paths/test-commissions--contractId--sample-handoff--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_sample-handoff.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "operation": ".evidence/delivery/release/paths/sample-handoff-confirmations--sampleHandoffConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_sample-handoff.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.handoff-complete",
+        "file": ".evidence/model/rules/rule--handoff-complete.json"
+      },
+      {
+        "id": "rule.handoff-sample",
+        "file": ".evidence/model/rules/rule--handoff-sample.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.d8b8a3d0-7890-5661-a81c-ffba7a61582a"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+    "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+    "purpose": "confirm",
+    "allowedRoles": [
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "sample_id",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "fa194860-eeb4-501e-a089-e48a591bc8e3"
+        ],
+        "entityRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    ],
+    "causalPredecessors": [
+      "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:request",
+      "ev:request-lab-test"
+    ],
+    "targetSlices": [
+      "requestRequestLabTest"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-qualify.bru",
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-offer.bru",
+      "00-smoke/flow-001/004-discover.bru",
+      "00-smoke/flow-001/005-agreement.bru",
+      "00-smoke/flow-001/006-discover.bru",
+      "00-smoke/flow-001/007-handoff.bru",
+      "00-smoke/flow-001/008-discover.bru",
+      "00-smoke/flow-001/009-custody.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-qualify.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-offer.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-agreement.bru 00-smoke/flow-001/006-discover.bru 00-smoke/flow-001/007-handoff.bru 00-smoke/flow-001/008-discover.bru 00-smoke/flow-001/009-custody.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "disputed-retest-flow__neg__custody__auth-forbidden-role",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__custody__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "b1995222-aa53-5624-a792-7c50f0e1c871",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#custody",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__custody__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__http__custody__route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3__auth-unauthenticated",
+        "folder": "30-derived-neg/disputed-retest-flow__http__custody__route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#custody",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__http__custody__route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__custody__input-missing-required-seal_ref",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__custody__input-missing-required-seal_ref",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "seal_ref",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#custody",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__custody__input-missing-required-seal_ref --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__custody__input-forbidden-field-sample_id",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__custody__input-forbidden-field-sample_id",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "sample_id",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#custody",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__custody__input-forbidden-field-sample_id --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__custody__state-duplicate-singleton",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__custody__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#custody",
+        "stepCount": 10,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__custody__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

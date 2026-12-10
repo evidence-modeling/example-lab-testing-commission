@@ -1,0 +1,25 @@
+{
+  "description": "网关提交独立复检报告，记录原报告摘要及同一件样品编号。",
+  "summary": "disputed-retest-flow#revised",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/retest-confirmations/{retestConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-09-12T09:00:00Z",
+    "id": "disputed-retest-flow-revised",
+    "original_report_digest": "sha256-31741c5f3ff05834349a6ac166101a595c4405502c26c98e2a3c5de869f7bc1a",
+    "report_digest": "sha256-5e829347f6cbacf385ec5e6a8c9c1a73210b2d196a85be110f498698771583d1",
+    "report_ref": "report-3133-retest",
+    "sample_id": "fixture-unit-2030"
+  }
+}

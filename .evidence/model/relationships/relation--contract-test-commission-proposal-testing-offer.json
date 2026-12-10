@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.contract.test-commission-proposal.testing-offer",
+  "kind": "references",
+  "sourceRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+  "targetRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+  "label": "资质通过后根据确认签约",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

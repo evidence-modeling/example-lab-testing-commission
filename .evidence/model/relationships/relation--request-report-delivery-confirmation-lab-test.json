@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.report-delivery-confirmation.lab-test",
+  "kind": "references",
+  "sourceRef": "ac006dca-d119-5d50-a69a-bb49b604d085",
+  "targetRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+  "label": "签收指向不可覆盖的原检测报告",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

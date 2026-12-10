@@ -1,0 +1,33 @@
+meta {
+  name: disputed-retest-flow__http__revised__route.confirm.7758a1e7-2ecf-5928-aa63-3a2914fab686__auth-unauthenticated#check
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_51_5_1}}/retest/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_9}}
+}
+
+body:json {
+  {
+    "report_digest": "sha256-5e829347f6cbacf385ec5e6a8c9c1a73210b2d196a85be110f498698771583d1",
+    "report_ref": "report-3133-retest"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.client-role.testing-applicant",
+  "kind": "plays_role",
+  "sourceRef": "7a104569-a4b3-5a84-a496-2c821e3237e3",
+  "targetRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
+  "label": "以委托单位名义申报"
+}

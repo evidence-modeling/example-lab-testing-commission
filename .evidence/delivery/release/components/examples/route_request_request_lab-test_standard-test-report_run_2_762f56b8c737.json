@@ -1,0 +1,5 @@
+{
+  "description": "检测申请受理后返回 202，样品进入七天检测窗口。",
+  "summary": "standard-test-report#run",
+  "value": {}
+}

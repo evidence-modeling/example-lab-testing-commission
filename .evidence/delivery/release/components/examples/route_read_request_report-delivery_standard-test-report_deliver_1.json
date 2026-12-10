@@ -1,0 +1,22 @@
+{
+  "description": "实验室申请委托方签收正式报告。",
+  "summary": "standard-test-report#deliver",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/report-delivery-requests/{reportDeliveryRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-09-07T10:00:00Z",
+    "id": "standard-test-report-deliver",
+    "started_at": "2026-09-06T10:00:00Z"
+  }
+}

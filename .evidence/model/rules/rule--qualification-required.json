@@ -1,0 +1,34 @@
+{
+  "type": "rule",
+  "id": "rule.qualification-required",
+  "kind": "precondition",
+  "label": "只有已归档有效资质的电气安全检测可通过初审",
+  "description": "只有已归档有效资质的电气安全检测可通过初审",
+  "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+  "bindings": {
+    "inquiry": {
+      "ref": "ce85d33e-f6f0-5987-a4f0-82992b782da9"
+    },
+    "offer": {
+      "ref": "16b25794-b3ee-5899-ae02-08cf03290850"
+    }
+  },
+  "expression": "!offer.approved || (offer.verified_qualification_ref == inquiry.qualification_ref && inquiry.qualification_ref.startsWith(\"qualification-\") && inquiry.method == \"electrical-safety\")",
+  "resultType": "bool",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "16b25794-b3ee-5899-ae02-08cf03290850"
+  },
+  "counterexamples": [
+    {
+      "id": "unverified-qualification",
+      "title": "审批引用的资质编号不符时拒绝通过",
+      "storyId": "standard-test-report",
+      "atStepId": "offer",
+      "inputs": {
+        "verified_qualification_ref": "unverified"
+      },
+      "expectedStatus": 409
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "category": "context",
+  "kind": "contract",
+  "key": "context.test-commission",
+  "name": "Testing Commission",
+  "label": "合规检测委托协议",
+  "rootRefs": ["fa194860-eeb4-501e-a089-e48a591bc8e3"]
+}

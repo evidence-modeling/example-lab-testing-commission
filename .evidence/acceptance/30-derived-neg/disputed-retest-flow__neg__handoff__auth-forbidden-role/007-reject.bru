@@ -1,0 +1,33 @@
+meta {
+  name: disputed-retest-flow__neg__handoff__auth-forbidden-role#reject
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_20_5_1}}/sample-handoff
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: dc6b4031-77aa-521b-a5d6-6f9d9ae24848
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

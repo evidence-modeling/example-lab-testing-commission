@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
+  "category": "role",
+  "kind": "third_party",
+  "key": "role.lab-gateway",
+  "name": "Lab Gateway",
+  "label": "实验室回调网关",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e"
+}

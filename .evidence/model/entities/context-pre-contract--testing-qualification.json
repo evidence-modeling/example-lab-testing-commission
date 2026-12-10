@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+  "category": "context",
+  "kind": "pre_contract",
+  "key": "context.testing-qualification",
+  "name": "Testing Qualification",
+  "label": "检测资质初审",
+  "rootRefs": ["ce85d33e-f6f0-5987-a4f0-82992b782da9"]
+}

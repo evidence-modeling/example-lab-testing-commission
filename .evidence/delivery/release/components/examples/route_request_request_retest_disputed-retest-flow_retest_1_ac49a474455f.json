@@ -1,0 +1,8 @@
+{
+  "description": "委托方在七天内提出读数异议并引用原封签样品。",
+  "summary": "disputed-retest-flow#retest",
+  "value": {
+    "reason": "申请复核异常读数",
+    "sample_id": "fixture-unit-2030"
+  }
+}

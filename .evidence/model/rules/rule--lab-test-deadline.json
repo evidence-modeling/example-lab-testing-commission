@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.lab-test-deadline",
+  "kind": "derivation",
+  "label": "合规检测申请的办理时限",
+  "description": "合规检测申请的办理时限",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "request": {
+      "ref": "fe543269-5066-5b8b-a39e-4dffe02de955"
+    }
+  },
+  "expression": "request.started_at + duration('168h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+    "attribute": "expired_at"
+  }
+}

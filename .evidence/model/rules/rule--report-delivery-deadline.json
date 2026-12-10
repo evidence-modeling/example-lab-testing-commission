@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.report-delivery-deadline",
+  "kind": "derivation",
+  "label": "报告签收申请的办理时限",
+  "description": "报告签收申请的办理时限",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "request": {
+      "ref": "ac006dca-d119-5d50-a69a-bb49b604d085"
+    }
+  },
+  "expression": "request.started_at + duration('24h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "ac006dca-d119-5d50-a69a-bb49b604d085",
+    "attribute": "expired_at"
+  }
+}

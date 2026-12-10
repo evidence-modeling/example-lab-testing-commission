@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.commissioned-sample",
+  "kind": "derivation",
+  "label": "合同只允许引用已核对的样品",
+  "description": "合同只允许引用已核对的样品",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "inquiry": {
+      "ref": "ce85d33e-f6f0-5987-a4f0-82992b782da9"
+    }
+  },
+  "expression": "inquiry.sample_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+    "attribute": "sample_id"
+  }
+}

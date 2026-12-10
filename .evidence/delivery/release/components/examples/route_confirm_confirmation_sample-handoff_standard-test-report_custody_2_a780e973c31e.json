@@ -1,0 +1,7 @@
+{
+  "description": "实验室按清单查对样品并登记封签。",
+  "summary": "standard-test-report#custody",
+  "value": {
+    "seal_ref": "seal-334"
+  }
+}

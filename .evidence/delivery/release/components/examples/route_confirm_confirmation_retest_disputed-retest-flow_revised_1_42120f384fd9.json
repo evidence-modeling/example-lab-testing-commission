@@ -1,0 +1,8 @@
+{
+  "description": "网关提交独立复检报告，记录原报告摘要及同一件样品编号。",
+  "summary": "disputed-retest-flow#revised",
+  "value": {
+    "report_digest": "sha256-5e829347f6cbacf385ec5e6a8c9c1a73210b2d196a85be110f498698771583d1",
+    "report_ref": "report-3133-retest"
+  }
+}

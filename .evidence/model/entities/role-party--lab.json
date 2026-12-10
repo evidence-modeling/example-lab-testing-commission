@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+  "category": "role",
+  "kind": "party",
+  "key": "role.lab",
+  "name": "Lab Operator",
+  "label": "实验室",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e"
+}

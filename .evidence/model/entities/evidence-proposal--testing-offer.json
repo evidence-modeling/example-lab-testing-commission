@@ -1,0 +1,53 @@
+{
+  "type": "entity",
+  "id": "16b25794-b3ee-5899-ae02-08cf03290850",
+  "category": "evidence",
+  "kind": "proposal",
+  "key": "proposal.testing-offer",
+  "name": "Testing Qualification Offer",
+  "label": "资质及检测项确认",
+  "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+  "responsibleRoleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "提交时间",
+      "meaning": "提交时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "start",
+      "keyData": true
+    },
+    {
+      "name": "expired_at",
+      "label": "截至时间",
+      "meaning": "截至时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "deadline",
+      "keyData": true,
+      "derivedByRuleRef": "rule.offer-deadline"
+    },
+    {
+      "name": "approved",
+      "label": "资质是否通过",
+      "meaning": "资质是否通过",
+      "valueType": "bool",
+      "required": true
+    },
+    {
+      "name": "verified_qualification_ref",
+      "label": "复核的资质编号",
+      "meaning": "复核的资质编号",
+      "valueType": "id",
+      "required": true
+    }
+  ]
+}

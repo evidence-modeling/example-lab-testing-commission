@@ -1,0 +1,22 @@
+{
+  "description": "检测申请受理后返回 202，样品进入七天检测窗口。",
+  "summary": "standard-test-report#run",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/lab-test-requests/{labTestRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-09-09T11:00:00Z",
+    "id": "standard-test-report-run",
+    "started_at": "2026-09-02T11:00:00Z"
+  }
+}

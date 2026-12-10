@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.handoff-sample",
+  "kind": "derivation",
+  "label": "交接须用签约样品编号",
+  "description": "交接须用签约样品编号",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "commission": {
+      "ref": "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    }
+  },
+  "expression": "commission.sample_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+    "attribute": "sample_id"
+  }
+}

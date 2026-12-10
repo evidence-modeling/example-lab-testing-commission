@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.handoff-complete",
+  "kind": "completion",
+  "label": "封签后登记受理交接",
+  "description": "封签后登记受理交接",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "bindings": {
+    "received": {
+      "ref": "1d4cb15f-bdd8-5718-a974-4432732efbf3"
+    },
+    "custody": {
+      "ref": "d8b8a3d0-7890-5661-a81c-ffba7a61582a"
+    }
+  },
+  "expression": "received.confirmed_at <= custody.expired_at",
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+    "requestRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a"
+  }
+}

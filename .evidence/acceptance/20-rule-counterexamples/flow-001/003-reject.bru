@@ -1,0 +1,37 @@
+meta {
+  name: rule__rule.qualification-required__unverified-qualification#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/testing-inquiries/{{capture_3_1_1}}/testing-offer
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: abbe52c7-6776-58de-aaf5-4d065c97ac92
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "approved": true,
+    "verified_qualification_ref": "unverified"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "guard.rejected"
+  res.body?.failedRuleRef: eq "rule.qualification-required"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

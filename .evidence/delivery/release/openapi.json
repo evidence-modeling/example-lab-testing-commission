@@ -1,0 +1,440 @@
+{
+  "components": {
+    "examples": {
+      "route_confirm_confirmation_lab-test_disputed-retest-flow_report_1_b2521839d756": {
+        "$ref": "./components/examples/route_confirm_confirmation_lab-test_disputed-retest-flow_report_1_b2521839d756.json"
+      },
+      "route_confirm_confirmation_lab-test_disputed-retest-flow_report_1_b38d289277b4": {
+        "$ref": "./components/examples/route_confirm_confirmation_lab-test_disputed-retest-flow_report_1_b38d289277b4.json"
+      },
+      "route_confirm_confirmation_lab-test_standard-test-report_report_2_387a34839f78": {
+        "$ref": "./components/examples/route_confirm_confirmation_lab-test_standard-test-report_report_2_387a34839f78.json"
+      },
+      "route_confirm_confirmation_lab-test_standard-test-report_report_2_e86eccc783c6": {
+        "$ref": "./components/examples/route_confirm_confirmation_lab-test_standard-test-report_report_2_e86eccc783c6.json"
+      },
+      "route_confirm_confirmation_report-delivery_standard-test-report_received_1_9eb4dda0c456": {
+        "$ref": "./components/examples/route_confirm_confirmation_report-delivery_standard-test-report_received_1_9eb4dda0c456.json"
+      },
+      "route_confirm_confirmation_report-delivery_standard-test-report_received_1_b4143777c37e": {
+        "$ref": "./components/examples/route_confirm_confirmation_report-delivery_standard-test-report_received_1_b4143777c37e.json"
+      },
+      "route_confirm_confirmation_retest_disputed-retest-flow_revised_1_28c8350b869b": {
+        "$ref": "./components/examples/route_confirm_confirmation_retest_disputed-retest-flow_revised_1_28c8350b869b.json"
+      },
+      "route_confirm_confirmation_retest_disputed-retest-flow_revised_1_42120f384fd9": {
+        "$ref": "./components/examples/route_confirm_confirmation_retest_disputed-retest-flow_revised_1_42120f384fd9.json"
+      },
+      "route_confirm_confirmation_sample-handoff_disputed-retest-flow_custody_1_1116aa0c493a": {
+        "$ref": "./components/examples/route_confirm_confirmation_sample-handoff_disputed-retest-flow_custody_1_1116aa0c493a.json"
+      },
+      "route_confirm_confirmation_sample-handoff_disputed-retest-flow_custody_1_b7a91da61640": {
+        "$ref": "./components/examples/route_confirm_confirmation_sample-handoff_disputed-retest-flow_custody_1_b7a91da61640.json"
+      },
+      "route_confirm_confirmation_sample-handoff_standard-test-report_custody_2_3a5028edda08": {
+        "$ref": "./components/examples/route_confirm_confirmation_sample-handoff_standard-test-report_custody_2_3a5028edda08.json"
+      },
+      "route_confirm_confirmation_sample-handoff_standard-test-report_custody_2_a780e973c31e": {
+        "$ref": "./components/examples/route_confirm_confirmation_sample-handoff_standard-test-report_custody_2_a780e973c31e.json"
+      },
+      "route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1_5cf0f0178d2a": {
+        "$ref": "./components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1_5cf0f0178d2a.json"
+      },
+      "route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1_ea3d1571acdc": {
+        "$ref": "./components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1_ea3d1571acdc.json"
+      },
+      "route_open_rfp_testing-inquiry_standard-test-report_qualify_2_7eaaf308a70b": {
+        "$ref": "./components/examples/route_open_rfp_testing-inquiry_standard-test-report_qualify_2_7eaaf308a70b.json"
+      },
+      "route_open_rfp_testing-inquiry_standard-test-report_qualify_2_a726250ff446": {
+        "$ref": "./components/examples/route_open_rfp_testing-inquiry_standard-test-report_qualify_2_a726250ff446.json"
+      },
+      "route_propose_proposal_testing-offer_disputed-retest-flow_offer_1_036f8aaea3c9": {
+        "$ref": "./components/examples/route_propose_proposal_testing-offer_disputed-retest-flow_offer_1_036f8aaea3c9.json"
+      },
+      "route_propose_proposal_testing-offer_disputed-retest-flow_offer_1_9543f34b104d": {
+        "$ref": "./components/examples/route_propose_proposal_testing-offer_disputed-retest-flow_offer_1_9543f34b104d.json"
+      },
+      "route_propose_proposal_testing-offer_standard-test-report_offer_2_cef9a4176d7b": {
+        "$ref": "./components/examples/route_propose_proposal_testing-offer_standard-test-report_offer_2_cef9a4176d7b.json"
+      },
+      "route_propose_proposal_testing-offer_standard-test-report_offer_2_eb5a25ff98ed": {
+        "$ref": "./components/examples/route_propose_proposal_testing-offer_standard-test-report_offer_2_eb5a25ff98ed.json"
+      },
+      "route_read-from-contract_test-commission_request_lab-test_disputed-retest-flow_run_1_40317da70e2e": {
+        "$ref": "./components/examples/route_read-from-contract_test-commission_request_lab-test_disputed-retest-flow_run_1_40317da70e2e.json"
+      },
+      "route_read-from-contract_test-commission_request_lab-test_standard-test-report_run_2_59131174dae2": {
+        "$ref": "./components/examples/route_read-from-contract_test-commission_request_lab-test_standard-test-report_run_2_59131174dae2.json"
+      },
+      "route_read-from-contract_test-commission_request_report-delivery_standard-test-report_deliver_1_081cea24726f": {
+        "$ref": "./components/examples/route_read-from-contract_test-commission_request_report-delivery_standard-test-report_deliver_1_081cea24726f.json"
+      },
+      "route_read-from-contract_test-commission_request_retest_disputed-retest-flow_retest_1_03a7141000fb": {
+        "$ref": "./components/examples/route_read-from-contract_test-commission_request_retest_disputed-retest-flow_retest_1_03a7141000fb.json"
+      },
+      "route_read-from-contract_test-commission_request_sample-handoff_disputed-retest-flow_handoff_1_0093a1d5b9aa": {
+        "$ref": "./components/examples/route_read-from-contract_test-commission_request_sample-handoff_disputed-retest-flow_handoff_1_0093a1d5b9aa.json"
+      },
+      "route_read-from-contract_test-commission_request_sample-handoff_standard-test-report_handoff_2_f74ef7c0d2a0": {
+        "$ref": "./components/examples/route_read-from-contract_test-commission_request_sample-handoff_standard-test-report_handoff_2_f74ef7c0d2a0.json"
+      },
+      "route_read-from-proposal_testing-offer_contract_test-commission_disputed-retest-flow_agreement_1_9712ad21b182": {
+        "$ref": "./components/examples/route_read-from-proposal_testing-offer_contract_test-commission_disputed-retest-flow_agreement_1_9712ad21b182.json"
+      },
+      "route_read-from-proposal_testing-offer_contract_test-commission_standard-test-report_agreement_2_158d4028798d": {
+        "$ref": "./components/examples/route_read-from-proposal_testing-offer_contract_test-commission_standard-test-report_agreement_2_158d4028798d.json"
+      },
+      "route_read-from-request_lab-test_confirmation_lab-test_disputed-retest-flow_report_1_de5b11910280": {
+        "$ref": "./components/examples/route_read-from-request_lab-test_confirmation_lab-test_disputed-retest-flow_report_1_de5b11910280.json"
+      },
+      "route_read-from-request_lab-test_confirmation_lab-test_standard-test-report_report_2_66f6932a5f2e": {
+        "$ref": "./components/examples/route_read-from-request_lab-test_confirmation_lab-test_standard-test-report_report_2_66f6932a5f2e.json"
+      },
+      "route_read-from-request_report-delivery_confirmation_report-delivery_standard-test-report_received_1_257f2cf0af40": {
+        "$ref": "./components/examples/route_read-from-request_report-delivery_confirmation_report-delivery_standard-test-report_received_1_257f2cf0af40.json"
+      },
+      "route_read-from-request_retest_confirmation_retest_disputed-retest-flow_revised_1_e9396df7d088": {
+        "$ref": "./components/examples/route_read-from-request_retest_confirmation_retest_disputed-retest-flow_revised_1_e9396df7d088.json"
+      },
+      "route_read-from-request_sample-handoff_confirmation_sample-handoff_disputed-retest-flow_custody_1_ad360b943abf": {
+        "$ref": "./components/examples/route_read-from-request_sample-handoff_confirmation_sample-handoff_disputed-retest-flow_custody_1_ad360b943abf.json"
+      },
+      "route_read-from-request_sample-handoff_confirmation_sample-handoff_standard-test-report_custody_2_8db39a6874c2": {
+        "$ref": "./components/examples/route_read-from-request_sample-handoff_confirmation_sample-handoff_standard-test-report_custody_2_8db39a6874c2.json"
+      },
+      "route_read-from-rfp_testing-inquiry_proposal_testing-offer_disputed-retest-flow_offer_1_243a6d311231": {
+        "$ref": "./components/examples/route_read-from-rfp_testing-inquiry_proposal_testing-offer_disputed-retest-flow_offer_1_243a6d311231.json"
+      },
+      "route_read-from-rfp_testing-inquiry_proposal_testing-offer_standard-test-report_offer_2_55bb3477d48f": {
+        "$ref": "./components/examples/route_read-from-rfp_testing-inquiry_proposal_testing-offer_standard-test-report_offer_2_55bb3477d48f.json"
+      },
+      "route_read_confirmation_lab-test_disputed-retest-flow_report_1": {
+        "$ref": "./components/examples/route_read_confirmation_lab-test_disputed-retest-flow_report_1.json"
+      },
+      "route_read_confirmation_lab-test_disputed-retest-flow_report_1_68af612fe514": {
+        "$ref": "./components/examples/route_read_confirmation_lab-test_disputed-retest-flow_report_1_68af612fe514.json"
+      },
+      "route_read_confirmation_lab-test_standard-test-report_report_2": {
+        "$ref": "./components/examples/route_read_confirmation_lab-test_standard-test-report_report_2.json"
+      },
+      "route_read_confirmation_lab-test_standard-test-report_report_2_0fc1f921a475": {
+        "$ref": "./components/examples/route_read_confirmation_lab-test_standard-test-report_report_2_0fc1f921a475.json"
+      },
+      "route_read_confirmation_report-delivery_standard-test-report_received_1": {
+        "$ref": "./components/examples/route_read_confirmation_report-delivery_standard-test-report_received_1.json"
+      },
+      "route_read_confirmation_report-delivery_standard-test-report_received_1_1f25fa1988ba": {
+        "$ref": "./components/examples/route_read_confirmation_report-delivery_standard-test-report_received_1_1f25fa1988ba.json"
+      },
+      "route_read_confirmation_retest_disputed-retest-flow_revised_1": {
+        "$ref": "./components/examples/route_read_confirmation_retest_disputed-retest-flow_revised_1.json"
+      },
+      "route_read_confirmation_retest_disputed-retest-flow_revised_1_713bc248cc10": {
+        "$ref": "./components/examples/route_read_confirmation_retest_disputed-retest-flow_revised_1_713bc248cc10.json"
+      },
+      "route_read_confirmation_sample-handoff_disputed-retest-flow_custody_1": {
+        "$ref": "./components/examples/route_read_confirmation_sample-handoff_disputed-retest-flow_custody_1.json"
+      },
+      "route_read_confirmation_sample-handoff_disputed-retest-flow_custody_1_58ac691ea357": {
+        "$ref": "./components/examples/route_read_confirmation_sample-handoff_disputed-retest-flow_custody_1_58ac691ea357.json"
+      },
+      "route_read_confirmation_sample-handoff_standard-test-report_custody_2": {
+        "$ref": "./components/examples/route_read_confirmation_sample-handoff_standard-test-report_custody_2.json"
+      },
+      "route_read_confirmation_sample-handoff_standard-test-report_custody_2_cd4b5d9eda20": {
+        "$ref": "./components/examples/route_read_confirmation_sample-handoff_standard-test-report_custody_2_cd4b5d9eda20.json"
+      },
+      "route_read_contract_test-commission_disputed-retest-flow_agreement_1": {
+        "$ref": "./components/examples/route_read_contract_test-commission_disputed-retest-flow_agreement_1.json"
+      },
+      "route_read_contract_test-commission_disputed-retest-flow_agreement_1_6acb983ddf52": {
+        "$ref": "./components/examples/route_read_contract_test-commission_disputed-retest-flow_agreement_1_6acb983ddf52.json"
+      },
+      "route_read_contract_test-commission_standard-test-report_agreement_2": {
+        "$ref": "./components/examples/route_read_contract_test-commission_standard-test-report_agreement_2.json"
+      },
+      "route_read_contract_test-commission_standard-test-report_agreement_2_5774990df1cc": {
+        "$ref": "./components/examples/route_read_contract_test-commission_standard-test-report_agreement_2_5774990df1cc.json"
+      },
+      "route_read_proposal_testing-offer_disputed-retest-flow_offer_1": {
+        "$ref": "./components/examples/route_read_proposal_testing-offer_disputed-retest-flow_offer_1.json"
+      },
+      "route_read_proposal_testing-offer_disputed-retest-flow_offer_1_63ffe7cf947b": {
+        "$ref": "./components/examples/route_read_proposal_testing-offer_disputed-retest-flow_offer_1_63ffe7cf947b.json"
+      },
+      "route_read_proposal_testing-offer_standard-test-report_offer_2": {
+        "$ref": "./components/examples/route_read_proposal_testing-offer_standard-test-report_offer_2.json"
+      },
+      "route_read_proposal_testing-offer_standard-test-report_offer_2_79f669bd6498": {
+        "$ref": "./components/examples/route_read_proposal_testing-offer_standard-test-report_offer_2_79f669bd6498.json"
+      },
+      "route_read_request_lab-test_disputed-retest-flow_run_1": {
+        "$ref": "./components/examples/route_read_request_lab-test_disputed-retest-flow_run_1.json"
+      },
+      "route_read_request_lab-test_disputed-retest-flow_run_1_0120c1b71fe0": {
+        "$ref": "./components/examples/route_read_request_lab-test_disputed-retest-flow_run_1_0120c1b71fe0.json"
+      },
+      "route_read_request_lab-test_standard-test-report_run_2": {
+        "$ref": "./components/examples/route_read_request_lab-test_standard-test-report_run_2.json"
+      },
+      "route_read_request_lab-test_standard-test-report_run_2_d4d2ac05b2fd": {
+        "$ref": "./components/examples/route_read_request_lab-test_standard-test-report_run_2_d4d2ac05b2fd.json"
+      },
+      "route_read_request_report-delivery_standard-test-report_deliver_1": {
+        "$ref": "./components/examples/route_read_request_report-delivery_standard-test-report_deliver_1.json"
+      },
+      "route_read_request_report-delivery_standard-test-report_deliver_1_d42b204ca9cd": {
+        "$ref": "./components/examples/route_read_request_report-delivery_standard-test-report_deliver_1_d42b204ca9cd.json"
+      },
+      "route_read_request_retest_disputed-retest-flow_retest_1": {
+        "$ref": "./components/examples/route_read_request_retest_disputed-retest-flow_retest_1.json"
+      },
+      "route_read_request_retest_disputed-retest-flow_retest_1_4a14d29fe630": {
+        "$ref": "./components/examples/route_read_request_retest_disputed-retest-flow_retest_1_4a14d29fe630.json"
+      },
+      "route_read_request_sample-handoff_disputed-retest-flow_handoff_1": {
+        "$ref": "./components/examples/route_read_request_sample-handoff_disputed-retest-flow_handoff_1.json"
+      },
+      "route_read_request_sample-handoff_disputed-retest-flow_handoff_1_104010d3f678": {
+        "$ref": "./components/examples/route_read_request_sample-handoff_disputed-retest-flow_handoff_1_104010d3f678.json"
+      },
+      "route_read_request_sample-handoff_standard-test-report_handoff_2": {
+        "$ref": "./components/examples/route_read_request_sample-handoff_standard-test-report_handoff_2.json"
+      },
+      "route_read_request_sample-handoff_standard-test-report_handoff_2_e7da594c6d2d": {
+        "$ref": "./components/examples/route_read_request_sample-handoff_standard-test-report_handoff_2_e7da594c6d2d.json"
+      },
+      "route_read_rfp_testing-inquiry_disputed-retest-flow_qualify_1": {
+        "$ref": "./components/examples/route_read_rfp_testing-inquiry_disputed-retest-flow_qualify_1.json"
+      },
+      "route_read_rfp_testing-inquiry_disputed-retest-flow_qualify_1_b683634aec24": {
+        "$ref": "./components/examples/route_read_rfp_testing-inquiry_disputed-retest-flow_qualify_1_b683634aec24.json"
+      },
+      "route_read_rfp_testing-inquiry_standard-test-report_qualify_2": {
+        "$ref": "./components/examples/route_read_rfp_testing-inquiry_standard-test-report_qualify_2.json"
+      },
+      "route_read_rfp_testing-inquiry_standard-test-report_qualify_2_965314c5d964": {
+        "$ref": "./components/examples/route_read_rfp_testing-inquiry_standard-test-report_qualify_2_965314c5d964.json"
+      },
+      "route_request_request_lab-test_disputed-retest-flow_run_1_4841de582bfe": {
+        "$ref": "./components/examples/route_request_request_lab-test_disputed-retest-flow_run_1_4841de582bfe.json"
+      },
+      "route_request_request_lab-test_disputed-retest-flow_run_1_d3967a817f29": {
+        "$ref": "./components/examples/route_request_request_lab-test_disputed-retest-flow_run_1_d3967a817f29.json"
+      },
+      "route_request_request_lab-test_standard-test-report_run_2_04b49ef69979": {
+        "$ref": "./components/examples/route_request_request_lab-test_standard-test-report_run_2_04b49ef69979.json"
+      },
+      "route_request_request_lab-test_standard-test-report_run_2_762f56b8c737": {
+        "$ref": "./components/examples/route_request_request_lab-test_standard-test-report_run_2_762f56b8c737.json"
+      },
+      "route_request_request_report-delivery_standard-test-report_deliver_1_174169f5843d": {
+        "$ref": "./components/examples/route_request_request_report-delivery_standard-test-report_deliver_1_174169f5843d.json"
+      },
+      "route_request_request_report-delivery_standard-test-report_deliver_1_98c39e6b8486": {
+        "$ref": "./components/examples/route_request_request_report-delivery_standard-test-report_deliver_1_98c39e6b8486.json"
+      },
+      "route_request_request_retest_disputed-retest-flow_retest_1_013e6a77c85f": {
+        "$ref": "./components/examples/route_request_request_retest_disputed-retest-flow_retest_1_013e6a77c85f.json"
+      },
+      "route_request_request_retest_disputed-retest-flow_retest_1_ac49a474455f": {
+        "$ref": "./components/examples/route_request_request_retest_disputed-retest-flow_retest_1_ac49a474455f.json"
+      },
+      "route_request_request_sample-handoff_disputed-retest-flow_handoff_1_454a8ccc25d7": {
+        "$ref": "./components/examples/route_request_request_sample-handoff_disputed-retest-flow_handoff_1_454a8ccc25d7.json"
+      },
+      "route_request_request_sample-handoff_disputed-retest-flow_handoff_1_859431b862fd": {
+        "$ref": "./components/examples/route_request_request_sample-handoff_disputed-retest-flow_handoff_1_859431b862fd.json"
+      },
+      "route_request_request_sample-handoff_standard-test-report_handoff_2_8e47c347eafc": {
+        "$ref": "./components/examples/route_request_request_sample-handoff_standard-test-report_handoff_2_8e47c347eafc.json"
+      },
+      "route_request_request_sample-handoff_standard-test-report_handoff_2_c8e05e0d4abe": {
+        "$ref": "./components/examples/route_request_request_sample-handoff_standard-test-report_handoff_2_c8e05e0d4abe.json"
+      },
+      "route_sign-from-proposal_testing-offer_contract_test-commission_disputed-retest-flow_agreement_1_8e57452f0f2a": {
+        "$ref": "./components/examples/route_sign-from-proposal_testing-offer_contract_test-commission_disputed-retest-flow_agreement_1_8e57452f0f2a.json"
+      },
+      "route_sign-from-proposal_testing-offer_contract_test-commission_disputed-retest-flow_agreement_1_bb786efa6c1b": {
+        "$ref": "./components/examples/route_sign-from-proposal_testing-offer_contract_test-commission_disputed-retest-flow_agreement_1_bb786efa6c1b.json"
+      },
+      "route_sign-from-proposal_testing-offer_contract_test-commission_standard-test-report_agreement_2_1de5c73daa04": {
+        "$ref": "./components/examples/route_sign-from-proposal_testing-offer_contract_test-commission_standard-test-report_agreement_2_1de5c73daa04.json"
+      },
+      "route_sign-from-proposal_testing-offer_contract_test-commission_standard-test-report_agreement_2_cfd61882dce2": {
+        "$ref": "./components/examples/route_sign-from-proposal_testing-offer_contract_test-commission_standard-test-report_agreement_2_cfd61882dce2.json"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "$ref": "./components/schemas/ErrorResponse.json"
+      },
+      "HALLink": {
+        "$ref": "./components/schemas/HALLink.json"
+      },
+      "HALLinks": {
+        "$ref": "./components/schemas/HALLinks.json"
+      },
+      "confirmation_lab-test": {
+        "$ref": "./components/schemas/confirmation_lab-test.json"
+      },
+      "confirmation_report-delivery": {
+        "$ref": "./components/schemas/confirmation_report-delivery.json"
+      },
+      "confirmation_retest": {
+        "$ref": "./components/schemas/confirmation_retest.json"
+      },
+      "confirmation_sample-handoff": {
+        "$ref": "./components/schemas/confirmation_sample-handoff.json"
+      },
+      "contract_test-commission": {
+        "$ref": "./components/schemas/contract_test-commission.json"
+      },
+      "proposal_testing-offer": {
+        "$ref": "./components/schemas/proposal_testing-offer.json"
+      },
+      "request_lab-test": {
+        "$ref": "./components/schemas/request_lab-test.json"
+      },
+      "request_report-delivery": {
+        "$ref": "./components/schemas/request_report-delivery.json"
+      },
+      "request_retest": {
+        "$ref": "./components/schemas/request_retest.json"
+      },
+      "request_sample-handoff": {
+        "$ref": "./components/schemas/request_sample-handoff.json"
+      },
+      "rfp_testing-inquiry": {
+        "$ref": "./components/schemas/rfp_testing-inquiry.json"
+      }
+    },
+    "securitySchemes": {
+      "ActorHeader": {
+        "description": "Subject asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-actor",
+        "type": "apiKey"
+      },
+      "RoleHeader": {
+        "description": "Role asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-role",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
+    "title": "第三方合规检测委托",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/lab-test-confirmations/{labTestConfirmationId}": {
+      "$ref": "./paths/lab-test-confirmations--labTestConfirmationId.json"
+    },
+    "/lab-test-requests/{labTestRequestId}": {
+      "$ref": "./paths/lab-test-requests--labTestRequestId.json"
+    },
+    "/report-delivery-confirmations/{reportDeliveryConfirmationId}": {
+      "$ref": "./paths/report-delivery-confirmations--reportDeliveryConfirmationId.json"
+    },
+    "/report-delivery-requests/{reportDeliveryRequestId}": {
+      "$ref": "./paths/report-delivery-requests--reportDeliveryRequestId.json"
+    },
+    "/retest-confirmations/{retestConfirmationId}": {
+      "$ref": "./paths/retest-confirmations--retestConfirmationId.json"
+    },
+    "/retest-requests/{retestRequestId}": {
+      "$ref": "./paths/retest-requests--retestRequestId.json"
+    },
+    "/sample-handoff-confirmations/{sampleHandoffConfirmationId}": {
+      "$ref": "./paths/sample-handoff-confirmations--sampleHandoffConfirmationId.json"
+    },
+    "/sample-handoff-requests/{sampleHandoffRequestId}": {
+      "$ref": "./paths/sample-handoff-requests--sampleHandoffRequestId.json"
+    },
+    "/test-commissions/{contractId}": {
+      "$ref": "./paths/test-commissions--contractId.json"
+    },
+    "/test-commissions/{contractId}/lab-test": {
+      "$ref": "./paths/test-commissions--contractId--lab-test.json"
+    },
+    "/test-commissions/{contractId}/lab-test/confirmation": {
+      "$ref": "./paths/test-commissions--contractId--lab-test--confirmation.json"
+    },
+    "/test-commissions/{contractId}/report-delivery": {
+      "$ref": "./paths/test-commissions--contractId--report-delivery.json"
+    },
+    "/test-commissions/{contractId}/report-delivery/confirmation": {
+      "$ref": "./paths/test-commissions--contractId--report-delivery--confirmation.json"
+    },
+    "/test-commissions/{contractId}/retest": {
+      "$ref": "./paths/test-commissions--contractId--retest.json"
+    },
+    "/test-commissions/{contractId}/retest/confirmation": {
+      "$ref": "./paths/test-commissions--contractId--retest--confirmation.json"
+    },
+    "/test-commissions/{contractId}/sample-handoff": {
+      "$ref": "./paths/test-commissions--contractId--sample-handoff.json"
+    },
+    "/test-commissions/{contractId}/sample-handoff/confirmation": {
+      "$ref": "./paths/test-commissions--contractId--sample-handoff--confirmation.json"
+    },
+    "/testing-inquiries": {
+      "$ref": "./paths/testing-inquiries.json"
+    },
+    "/testing-inquiries/{inquiryId}": {
+      "$ref": "./paths/testing-inquiries--inquiryId.json"
+    },
+    "/testing-inquiries/{inquiryId}/testing-offer": {
+      "$ref": "./paths/testing-inquiries--inquiryId--testing-offer.json"
+    },
+    "/testing-inquiries/{inquiryId}/testing-offer/test-commissions": {
+      "$ref": "./paths/testing-inquiries--inquiryId--testing-offer--test-commissions.json"
+    },
+    "/testing-offers/{testingOfferId}": {
+      "$ref": "./paths/testing-offers--testingOfferId.json"
+    }
+  },
+  "tags": [
+    {
+      "description": "发起征询与提交方案。",
+      "name": "flow:pre_contract",
+      "x-displayName": "签约前征询与提案"
+    },
+    {
+      "description": "签署契约，确立双方权责。",
+      "name": "flow:signing",
+      "x-displayName": "契约签署"
+    },
+    {
+      "description": "发起履约请求与登记确认凭证。",
+      "name": "flow:fulfillment",
+      "x-displayName": "正常履约"
+    },
+    {
+      "description": "读取凭证与领域资源详情、集合及关联台账。",
+      "name": "flow:queries",
+      "x-displayName": "台账与详情查询"
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "正常业务流（Primary Flow）",
+      "tags": [
+        "flow:pre_contract",
+        "flow:signing",
+        "flow:fulfillment"
+      ]
+    },
+    {
+      "name": "查询与台账（Queries）",
+      "tags": [
+        "flow:queries"
+      ]
+    }
+  ]
+}

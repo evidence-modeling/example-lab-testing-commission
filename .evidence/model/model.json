@@ -1,0 +1,10 @@
+{
+  "type": "fm_model",
+  "schemaVersion": "12.0",
+  "id": "lab-testing-commission",
+  "name": "第三方合规检测委托",
+  "description": "先核对委托资质及样品交接，异步回传报告；在异议窗口内引用原件进行复检。",
+  "version": "1.0.0",
+  "ruleLanguage": "CEL",
+  "entryContextRefs": ["803bbeac-8fdd-598d-a038-316de4ce310e"]
+}

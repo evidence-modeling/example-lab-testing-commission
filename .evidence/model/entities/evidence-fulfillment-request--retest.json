@@ -1,0 +1,55 @@
+{
+  "type": "entity",
+  "id": "6a5c8a15-f655-55c5-a295-2add0a454156",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "key": "request.retest",
+  "name": "Retest Request",
+  "label": "异议复检申请",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "responsibleRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+  "fulfillmentAction": "在七天异议窗口内引用原样品复检并签发新报告",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.retest-deadline"
+    },
+    {
+      "name": "sample_id",
+      "label": "样品编号",
+      "meaning": "样品编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "reason",
+      "label": "复检理由",
+      "meaning": "复检理由",
+      "valueType": "string",
+      "required": true
+    }
+  ],
+  "asyncAcceptance": true
+}

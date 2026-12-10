@@ -1,0 +1,40 @@
+{
+  "type": "entity",
+  "id": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "key": "request.sample-handoff",
+  "name": "Sample Handoff Request",
+  "label": "采样交接申请",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "responsibleRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+  "fulfillmentAction": "提交与委托合同一致的电气设备样品",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.sample-handoff-deadline"
+    }
+  ]
+}

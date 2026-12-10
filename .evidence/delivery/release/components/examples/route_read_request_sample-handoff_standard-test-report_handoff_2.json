@@ -1,0 +1,22 @@
+{
+  "description": "委托方提交待检电气设备，申请采样交接。",
+  "summary": "standard-test-report#handoff",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/sample-handoff-requests/{sampleHandoffRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-09-03T09:00:00Z",
+    "id": "standard-test-report-handoff",
+    "started_at": "2026-09-02T09:00:00Z"
+  }
+}

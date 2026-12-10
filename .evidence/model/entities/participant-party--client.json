@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "id": "7a104569-a4b3-5a84-a496-2c821e3237e3",
+  "category": "participant",
+  "kind": "party",
+  "key": "party.client",
+  "name": "Equipment Vendor",
+  "label": "设备委托单位",
+  "contextRef": "fe2837b5-3a56-5457-aa59-7b6ac1955e29",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "编号",
+      "meaning": "编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "名称",
+      "meaning": "名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

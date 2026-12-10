@@ -1,0 +1,35 @@
+meta {
+  name: disputed-retest-flow__neg__report__input-missing-required-report_digest#reject
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_37_5_1}}/lab-test/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0442fa81-2ad5-5afa-a9c5-7595d8264b60
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {
+    "report_ref": "report-3133"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

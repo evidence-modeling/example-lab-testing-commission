@@ -1,0 +1,37 @@
+{
+  "type": "entity",
+  "id": "d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "key": "confirmation.report-delivery",
+  "name": "Report Delivery Receipt",
+  "label": "报告签收回执",
+  "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "responsibleRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "original_report_digest",
+      "label": "已签收的原报告摘要",
+      "meaning": "已签收的原报告摘要",
+      "valueType": "string",
+      "required": true,
+      "derivedByRuleRef": "rule.receipt-digest"
+    }
+  ]
+}

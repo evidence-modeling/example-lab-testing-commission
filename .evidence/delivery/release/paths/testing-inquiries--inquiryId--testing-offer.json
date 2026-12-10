@@ -1,0 +1,239 @@
+{
+  "get": {
+    "operationId": "read-from-rfp.testing-inquiryProposalTestingOffer",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "inquiryId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_read-from-rfp_testing-inquiry_proposal_testing-offer_disputed-retest-flow_offer_1": {
+                "$ref": "../components/examples/route_read-from-rfp_testing-inquiry_proposal_testing-offer_disputed-retest-flow_offer_1_243a6d311231.json"
+              },
+              "route_read-from-rfp_testing-inquiry_proposal_testing-offer_standard-test-report_offer_2": {
+                "$ref": "../components/examples/route_read-from-rfp_testing-inquiry_proposal_testing-offer_standard-test-report_offer_2_55bb3477d48f.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/proposal_testing-offer.json"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "读取资源详情",
+    "tags": [
+      "flow:queries"
+    ]
+  },
+  "post": {
+    "operationId": "proposeProposalTestingOffer",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "inquiryId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_propose_proposal_testing-offer_disputed-retest-flow_offer_1": {
+              "$ref": "../components/examples/route_propose_proposal_testing-offer_disputed-retest-flow_offer_1_9543f34b104d.json"
+            },
+            "route_propose_proposal_testing-offer_standard-test-report_offer_2": {
+              "$ref": "../components/examples/route_propose_proposal_testing-offer_standard-test-report_offer_2_cef9a4176d7b.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "approved": {
+                "description": "资质是否通过",
+                "type": "boolean"
+              },
+              "verified_qualification_ref": {
+                "description": "复核的资质编号",
+                "type": "string"
+              }
+            },
+            "required": [
+              "approved",
+              "verified_qualification_ref"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_propose_proposal_testing-offer_disputed-retest-flow_offer_1": {
+                "$ref": "../components/examples/route_propose_proposal_testing-offer_disputed-retest-flow_offer_1_036f8aaea3c9.json"
+              },
+              "route_propose_proposal_testing-offer_standard-test-report_offer_2": {
+                "$ref": "../components/examples/route_propose_proposal_testing-offer_standard-test-report_offer_2_eb5a25ff98ed.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/proposal_testing-offer.json"
+            }
+          }
+        },
+        "description": "提交资质及检测项确认，回应检测资质征询",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "提交资质及检测项确认，回应检测资质征询",
+    "tags": [
+      "flow:pre_contract"
+    ]
+  }
+}

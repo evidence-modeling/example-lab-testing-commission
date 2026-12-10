@@ -1,0 +1,44 @@
+{
+  "description": "委托方在七天内提出读数异议并引用原封签样品。",
+  "summary": "disputed-retest-flow#retest",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-retest": {
+        "href": "/test-commissions/{contractId}/retest/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/test-commissions/{contractId}/retest/confirmation",
+          "name": "confirmation.retest",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/test-commissions/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/retest-confirmations/{retestConfirmationId}",
+        "name": "confirmation.retest",
+        "templated": true
+      },
+      "self": {
+        "href": "/retest-requests/{retestRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-09-15T09:00:00Z",
+    "id": "disputed-retest-flow-retest",
+    "reason": "申请复核异常读数",
+    "sample_id": "fixture-unit-2030",
+    "started_at": "2026-09-08T09:00:00Z"
+  }
+}

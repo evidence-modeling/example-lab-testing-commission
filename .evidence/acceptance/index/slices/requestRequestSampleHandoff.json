@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "requestRequestSampleHandoff",
+  "tier": "smoke",
+  "dependsOn": [
+    "sign-from-proposal.testing-offerContractTestCommission"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "disputed-retest-flow",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 7,
+    "stepRef": "disputed-retest-flow#handoff",
+    "bruFile": "00-smoke/flow-001/007-handoff.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "operation": ".evidence/delivery/release/paths/test-commissions--contractId--sample-handoff.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_sample-handoff.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "operation": ".evidence/delivery/release/paths/sample-handoff-requests--sampleHandoffRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_sample-handoff.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.sample-handoff-deadline",
+        "file": ".evidence/model/rules/rule--sample-handoff-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.d8b8a3d0-7890-5661-a81c-ffba7a61582a"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+    "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+    "purpose": "request",
+    "allowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "fa194860-eeb4-501e-a089-e48a591bc8e3"
+        ],
+        "entityRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    ],
+    "causalPredecessors": [
+      "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-sample-handoff",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationSampleHandoff"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-qualify.bru",
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-offer.bru",
+      "00-smoke/flow-001/004-discover.bru",
+      "00-smoke/flow-001/005-agreement.bru",
+      "00-smoke/flow-001/006-discover.bru",
+      "00-smoke/flow-001/007-handoff.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-qualify.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-offer.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-agreement.bru 00-smoke/flow-001/006-discover.bru 00-smoke/flow-001/007-handoff.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "disputed-retest-flow__neg__handoff__auth-forbidden-role",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__handoff__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#handoff",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__handoff__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__http__handoff__route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a__auth-unauthenticated",
+        "folder": "30-derived-neg/disputed-retest-flow__http__handoff__route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#handoff",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__http__handoff__route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__handoff__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__handoff__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#handoff",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__handoff__input-forbidden-field-expired_at --env test --bail)"
+      },
+      {
+        "id": "disputed-retest-flow__neg__handoff__state-duplicate-singleton",
+        "folder": "30-derived-neg/disputed-retest-flow__neg__handoff__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#handoff",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__handoff__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

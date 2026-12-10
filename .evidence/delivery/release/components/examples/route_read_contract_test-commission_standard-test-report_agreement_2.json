@@ -1,0 +1,23 @@
+{
+  "description": "双方签署检测委托，项目及样品编号不允许客户端改写。",
+  "summary": "standard-test-report#agreement",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/test-commissions/{contractId}",
+        "templated": true
+      }
+    },
+    "id": "standard-test-report-agreement",
+    "method": "electrical-safety",
+    "sample_id": "fixture-unit-2030",
+    "signed_at": "2026-09-01T11:00:00Z"
+  }
+}
