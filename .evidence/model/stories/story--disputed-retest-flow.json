@@ -6,51 +6,16 @@
   "primaryContextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
   "steps": [
     {
-      "id": "qualify",
-      "sequence": 1,
-      "actorRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
-      "targetActorRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
-      "activity": "提出",
-      "workObjectRef": "ce85d33e-f6f0-5987-a4f0-82992b782da9",
-      "asOf": "2026-09-01T09:00:00Z",
-      "basedOn": [],
-      "narration": "委托单位归档有效资质并提交电气安全检测项目和样品编号。",
-      "values": {
-        "id": "disputed-retest-flow-qualify",
-        "qualification_ref": "qualification-2030",
-        "sample_id": "fixture-unit-2030",
-        "method": "electrical-safety",
-        "started_at": "2026-09-01T09:00:00Z",
-        "expired_at": "2026-09-02T09:00:00Z"
-      }
-    },
-    {
-      "id": "offer",
-      "sequence": 2,
-      "actorRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
-      "targetActorRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
-      "activity": "出具",
-      "workObjectRef": "16b25794-b3ee-5899-ae02-08cf03290850",
-      "asOf": "2026-09-01T10:00:00Z",
-      "basedOn": ["qualify"],
-      "narration": "实验室审核资质并确认待检测项目，允许转入签约。",
-      "values": {
-        "id": "disputed-retest-flow-offer",
-        "approved": true,
-        "verified_qualification_ref": "qualification-2030",
-        "started_at": "2026-09-01T10:00:00Z",
-        "expired_at": "2026-09-02T10:00:00Z"
-      }
-    },
-    {
       "id": "agreement",
-      "sequence": 3,
+      "sequence": 1,
       "actorRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
       "targetActorRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
       "activity": "签署",
       "workObjectRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
       "asOf": "2026-09-01T11:00:00Z",
-      "basedOn": ["offer"],
+      "basedOn": [
+        "disputed-retest-flow-testing-qualification#offer"
+      ],
       "narration": "双方签署检测委托，项目及样品编号不允许客户端改写。",
       "values": {
         "id": "disputed-retest-flow-agreement",
@@ -61,13 +26,15 @@
     },
     {
       "id": "handoff",
-      "sequence": 4,
+      "sequence": 2,
       "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
       "targetActorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
       "activity": "发起",
       "workObjectRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
       "asOf": "2026-09-02T09:00:00Z",
-      "basedOn": ["agreement"],
+      "basedOn": [
+        "agreement"
+      ],
       "narration": "委托方提交待检电气设备，申请采样交接。",
       "values": {
         "id": "disputed-retest-flow-handoff",
@@ -77,13 +44,15 @@
     },
     {
       "id": "custody",
-      "sequence": 5,
+      "sequence": 3,
       "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
       "targetActorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
       "activity": "确认",
       "workObjectRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
       "asOf": "2026-09-02T10:00:00Z",
-      "basedOn": ["handoff"],
+      "basedOn": [
+        "handoff"
+      ],
       "narration": "实验室按清单查对样品并登记封签。",
       "values": {
         "id": "disputed-retest-flow-custody",
@@ -94,13 +63,15 @@
     },
     {
       "id": "run",
-      "sequence": 6,
+      "sequence": 4,
       "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
       "targetActorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
       "activity": "发起",
       "workObjectRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
       "asOf": "2026-09-02T11:00:00Z",
-      "basedOn": ["custody"],
+      "basedOn": [
+        "custody"
+      ],
       "narration": "检测申请受理后返回 202，样品进入七天检测窗口。",
       "values": {
         "id": "disputed-retest-flow-run",
@@ -110,13 +81,15 @@
     },
     {
       "id": "report",
-      "sequence": 7,
+      "sequence": 5,
       "actorRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
       "targetActorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
       "activity": "确认",
       "workObjectRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
       "asOf": "2026-09-06T09:00:00Z",
-      "basedOn": ["run"],
+      "basedOn": [
+        "run"
+      ],
       "narration": "实验室回调网关签发检测报告，委托方从任务的结果链接读取报告。",
       "values": {
         "id": "disputed-retest-flow-report",
@@ -128,13 +101,15 @@
     },
     {
       "id": "retest",
-      "sequence": 8,
+      "sequence": 6,
       "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
       "targetActorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
       "activity": "发起",
       "workObjectRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
       "asOf": "2026-09-08T09:00:00Z",
-      "basedOn": ["report"],
+      "basedOn": [
+        "report"
+      ],
       "narration": "委托方在七天内提出读数异议并引用原封签样品。",
       "values": {
         "id": "disputed-retest-flow-retest",
@@ -146,13 +121,15 @@
     },
     {
       "id": "revised",
-      "sequence": 9,
+      "sequence": 7,
       "actorRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
       "targetActorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
       "activity": "确认",
       "workObjectRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
       "asOf": "2026-09-12T09:00:00Z",
-      "basedOn": ["retest"],
+      "basedOn": [
+        "retest"
+      ],
       "narration": "网关提交独立复检报告，记录原报告摘要及同一件样品编号。",
       "values": {
         "id": "disputed-retest-flow-revised",
@@ -162,6 +139,11 @@
         "report_ref": "report-3133-retest",
         "report_digest": "sha256-5e829347f6cbacf385ec5e6a8c9c1a73210b2d196a85be110f498698771583d1"
       }
+    }
+  ],
+  "prerequisites": [
+    {
+      "storyId": "disputed-retest-flow-testing-qualification"
     }
   ]
 }

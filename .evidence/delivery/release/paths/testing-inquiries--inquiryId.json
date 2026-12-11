@@ -16,11 +16,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_rfp_testing-inquiry_disputed-retest-flow_qualify_1": {
-                "$ref": "../components/examples/route_read_rfp_testing-inquiry_disputed-retest-flow_qualify_1_b683634aec24.json"
+              "route_read_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1": {
+                "$ref": "../components/examples/route_read_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1_d4bd9cedd294.json"
               },
-              "route_read_rfp_testing-inquiry_standard-test-report_qualify_2": {
-                "$ref": "../components/examples/route_read_rfp_testing-inquiry_standard-test-report_qualify_2_965314c5d964.json"
+              "route_read_rfp_testing-inquiry_standard-test-report-testing-qualification_qualify_2": {
+                "$ref": "../components/examples/route_read_rfp_testing-inquiry_standard-test-report-testing-qualification_qualify_2_301e6c94a91c.json"
               }
             },
             "schema": {

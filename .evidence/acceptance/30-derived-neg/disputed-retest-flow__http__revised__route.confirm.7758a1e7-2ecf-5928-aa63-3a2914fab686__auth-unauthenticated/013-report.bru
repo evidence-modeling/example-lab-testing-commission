@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/test-commissions/{{capture_51_5_1}}/lab-test/confirmation
+  url: {{host}}/test-commissions/{{capture_53_5_1}}/lab-test/confirmation
   body: json
   auth: none
 }
@@ -26,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_51_13_1: res.body?.id
-  address_51_13: req.getUrl()
-  address_51_13_1: res.getHeader("location")
-  identity_51_13: res.body?.id
+  capture_53_13_1: res.body?.id
+  address_53_13: req.getUrl()
+  address_53_13_1: res.getHeader("location")
+  identity_53_13: res.body?.id
 }
 
 assert {

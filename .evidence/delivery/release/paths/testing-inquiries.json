@@ -6,11 +6,11 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1": {
-              "$ref": "../components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1_5cf0f0178d2a.json"
+            "route_open_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1": {
+              "$ref": "../components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1_5efb3e6d56e7.json"
             },
-            "route_open_rfp_testing-inquiry_standard-test-report_qualify_2": {
-              "$ref": "../components/examples/route_open_rfp_testing-inquiry_standard-test-report_qualify_2_a726250ff446.json"
+            "route_open_rfp_testing-inquiry_standard-test-report-testing-qualification_qualify_2": {
+              "$ref": "../components/examples/route_open_rfp_testing-inquiry_standard-test-report-testing-qualification_qualify_2_b217a1f52ea8.json"
             }
           },
           "schema": {
@@ -45,11 +45,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1": {
-                "$ref": "../components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow_qualify_1_ea3d1571acdc.json"
+              "route_open_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1": {
+                "$ref": "../components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1_284a4fa0b615.json"
               },
-              "route_open_rfp_testing-inquiry_standard-test-report_qualify_2": {
-                "$ref": "../components/examples/route_open_rfp_testing-inquiry_standard-test-report_qualify_2_7eaaf308a70b.json"
+              "route_open_rfp_testing-inquiry_standard-test-report-testing-qualification_qualify_2": {
+                "$ref": "../components/examples/route_open_rfp_testing-inquiry_standard-test-report-testing-qualification_qualify_2_f6e5273697bd.json"
               }
             },
             "schema": {

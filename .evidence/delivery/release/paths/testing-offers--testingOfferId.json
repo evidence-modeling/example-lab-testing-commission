@@ -16,11 +16,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_proposal_testing-offer_disputed-retest-flow_offer_1": {
-                "$ref": "../components/examples/route_read_proposal_testing-offer_disputed-retest-flow_offer_1_63ffe7cf947b.json"
+              "route_read_proposal_testing-offer_disputed-retest-flow-testing-qualification_offer_1": {
+                "$ref": "../components/examples/route_read_proposal_testing-offer_disputed-retest-flow-testing-qualification_offer_1_d6dd243dc44a.json"
               },
-              "route_read_proposal_testing-offer_standard-test-report_offer_2": {
-                "$ref": "../components/examples/route_read_proposal_testing-offer_standard-test-report_offer_2_79f669bd6498.json"
+              "route_read_proposal_testing-offer_standard-test-report-testing-qualification_offer_2": {
+                "$ref": "../components/examples/route_read_proposal_testing-offer_standard-test-report-testing-qualification_offer_2_27d4ee9949d7.json"
               }
             },
             "schema": {

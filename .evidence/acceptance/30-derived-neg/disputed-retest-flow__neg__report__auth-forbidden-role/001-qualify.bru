@@ -1,5 +1,5 @@
 meta {
-  name: disputed-retest-flow#qualify
+  name: disputed-retest-flow-testing-qualification#qualify
   type: http
   seq: 1
 }
@@ -27,10 +27,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_34_1_1: res.body?.id
-  address_34_1: req.getUrl()
-  address_34_1_1: res.getHeader("location")
-  identity_34_1: res.body?.id
+  capture_36_1_1: res.body?.id
+  address_36_1: req.getUrl()
+  address_36_1_1: res.getHeader("location")
+  identity_36_1: res.body?.id
 }
 
 assert {

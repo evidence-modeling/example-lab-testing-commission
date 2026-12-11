@@ -1,5 +1,5 @@
 meta {
-  name: standard-test-report#offer
+  name: standard-test-report-testing-qualification#offer
   type: http
   seq: 3
 }
@@ -26,9 +26,6 @@ body:json {
 }
 
 vars:post-response {
-  capture_2_3_1: res.body?.id
-  address_2_3: req.getUrl()
-  address_2_3_1: res.getHeader("location")
   identity_2_3: res.body?.id
 }
 

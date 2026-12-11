@@ -16,11 +16,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read-from-rfp_testing-inquiry_proposal_testing-offer_disputed-retest-flow_offer_1": {
-                "$ref": "../components/examples/route_read-from-rfp_testing-inquiry_proposal_testing-offer_disputed-retest-flow_offer_1_243a6d311231.json"
+              "route_read-from-rfp_testing-inquiry_proposal_testing-offer_disputed-retest-flow-testing-qualification_offer_1": {
+                "$ref": "../components/examples/route_read-from-rfp_testing-inquiry_proposal_testing-offer_disputed-retest-flow-testing-qualification_offer_1_4ee3b39a740c.json"
               },
-              "route_read-from-rfp_testing-inquiry_proposal_testing-offer_standard-test-report_offer_2": {
-                "$ref": "../components/examples/route_read-from-rfp_testing-inquiry_proposal_testing-offer_standard-test-report_offer_2_55bb3477d48f.json"
+              "route_read-from-rfp_testing-inquiry_proposal_testing-offer_standard-test-report-testing-qualification_offer_2": {
+                "$ref": "../components/examples/route_read-from-rfp_testing-inquiry_proposal_testing-offer_standard-test-report-testing-qualification_offer_2_9f07d6969113.json"
               }
             },
             "schema": {
@@ -106,11 +106,11 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_propose_proposal_testing-offer_disputed-retest-flow_offer_1": {
-              "$ref": "../components/examples/route_propose_proposal_testing-offer_disputed-retest-flow_offer_1_9543f34b104d.json"
+            "route_propose_proposal_testing-offer_disputed-retest-flow-testing-qualification_offer_1": {
+              "$ref": "../components/examples/route_propose_proposal_testing-offer_disputed-retest-flow-testing-qualification_offer_1_ae61174ee219.json"
             },
-            "route_propose_proposal_testing-offer_standard-test-report_offer_2": {
-              "$ref": "../components/examples/route_propose_proposal_testing-offer_standard-test-report_offer_2_cef9a4176d7b.json"
+            "route_propose_proposal_testing-offer_standard-test-report-testing-qualification_offer_2": {
+              "$ref": "../components/examples/route_propose_proposal_testing-offer_standard-test-report-testing-qualification_offer_2_c96ba8be8160.json"
             }
           },
           "schema": {
@@ -140,11 +140,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_propose_proposal_testing-offer_disputed-retest-flow_offer_1": {
-                "$ref": "../components/examples/route_propose_proposal_testing-offer_disputed-retest-flow_offer_1_036f8aaea3c9.json"
+              "route_propose_proposal_testing-offer_disputed-retest-flow-testing-qualification_offer_1": {
+                "$ref": "../components/examples/route_propose_proposal_testing-offer_disputed-retest-flow-testing-qualification_offer_1_c15280af2177.json"
               },
-              "route_propose_proposal_testing-offer_standard-test-report_offer_2": {
-                "$ref": "../components/examples/route_propose_proposal_testing-offer_standard-test-report_offer_2_eb5a25ff98ed.json"
+              "route_propose_proposal_testing-offer_standard-test-report-testing-qualification_offer_2": {
+                "$ref": "../components/examples/route_propose_proposal_testing-offer_standard-test-report-testing-qualification_offer_2_07505ba0df45.json"
               }
             },
             "schema": {

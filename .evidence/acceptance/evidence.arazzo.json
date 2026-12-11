@@ -15,12 +15,12 @@
   "workflows": [
     {
       "workflowId": "flow-1",
-      "summary": "disputed-retest-flow",
+      "summary": "disputed-retest-flow-testing-qualification",
       "x-evidence-origin": "authored",
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -96,7 +96,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -130,7 +130,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -145,7 +145,431 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
+          "operationId": "proposeProposalTestingOffer",
+          "parameters": [
+            {
+              "name": "inquiryId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "abbe52c7-6776-58de-aaf5-4d065c97ac92"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1",
+            "step-2"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "approved": true,
+              "verified_qualification_ref": "qualification-2030"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/approved == true"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/verified_qualification_ref == \"qualification-2030\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
+            "rel": "ev:propose-testing-offer",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"approved\"]": true,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "disputed-retest-flow-offer",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z",
+              "$[\"verified_qualification_ref\"]": "qualification-2030"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:rfp"
+            ],
+            "forbiddenLinkRels": [
+              "ev:sign-test-commission"
+            ],
+            "roleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+            "generatedId": "disputed-retest-flow-offer"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-2",
+      "summary": "standard-test-report-testing-qualification",
+      "x-evidence-origin": "authored",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "standard-test-report-testing-qualification#qualify",
+          "operationId": "openRfpTestingInquiry",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "b6f439f4-a624-51d1-a03a-7982725382e6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "method": "electrical-safety",
+              "qualification_ref": "qualification-2030",
+              "sample_id": "fixture-unit-2030"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/method == \"electrical-safety\""
+            },
+            {
+              "condition": "$response.body#/qualification_ref == \"qualification-2030\""
+            },
+            {
+              "condition": "$response.body#/sample_id == \"fixture-unit-2030\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T09:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/testing-inquiries"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T09:00:00Z",
+              "$[\"id\"]": "standard-test-report-qualify",
+              "$[\"method\"]": "electrical-safety",
+              "$[\"qualification_ref\"]": "qualification-2030",
+              "$[\"sample_id\"]": "fixture-unit-2030",
+              "$[\"started_at\"]": "2026-09-01T09:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "forbiddenLinkRels": [
+              "ev:propose-testing-offer"
+            ],
+            "roleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
+            "generatedId": "standard-test-report-qualify"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "standard-test-report-testing-qualification#offer#discover",
+          "operationId": "readRfpTestingInquiry",
+          "parameters": [
+            {
+              "name": "inquiryId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "abbe52c7-6776-58de-aaf5-4d065c97ac92"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:propose-testing-offer"
+            ],
+            "roleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "standard-test-report-testing-qualification#offer",
+          "operationId": "proposeProposalTestingOffer",
+          "parameters": [
+            {
+              "name": "inquiryId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "abbe52c7-6776-58de-aaf5-4d065c97ac92"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1",
+            "step-2"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "approved": true,
+              "verified_qualification_ref": "qualification-2030"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/approved == true"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/verified_qualification_ref == \"qualification-2030\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
+            "rel": "ev:propose-testing-offer",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"approved\"]": true,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "standard-test-report-offer",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z",
+              "$[\"verified_qualification_ref\"]": "qualification-2030"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:rfp"
+            ],
+            "forbiddenLinkRels": [
+              "ev:sign-test-commission"
+            ],
+            "roleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+            "generatedId": "standard-test-report-offer"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-3",
+      "summary": "disputed-retest-flow",
+      "x-evidence-origin": "authored",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
+          "operationId": "openRfpTestingInquiry",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "b6f439f4-a624-51d1-a03a-7982725382e6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "method": "electrical-safety",
+              "qualification_ref": "qualification-2030",
+              "sample_id": "fixture-unit-2030"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/method == \"electrical-safety\""
+            },
+            {
+              "condition": "$response.body#/qualification_ref == \"qualification-2030\""
+            },
+            {
+              "condition": "$response.body#/sample_id == \"fixture-unit-2030\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T09:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/testing-inquiries"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T09:00:00Z",
+              "$[\"id\"]": "disputed-retest-flow-qualify",
+              "$[\"method\"]": "electrical-safety",
+              "$[\"qualification_ref\"]": "qualification-2030",
+              "$[\"sample_id\"]": "fixture-unit-2030",
+              "$[\"started_at\"]": "2026-09-01T09:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "forbiddenLinkRels": [
+              "ev:propose-testing-offer"
+            ],
+            "roleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
+            "generatedId": "disputed-retest-flow-qualify"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
+          "operationId": "readRfpTestingInquiry",
+          "parameters": [
+            {
+              "name": "inquiryId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "abbe52c7-6776-58de-aaf5-4d065c97ac92"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:propose-testing-offer"
+            ],
+            "roleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -202,7 +626,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -262,7 +686,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -1261,13 +1685,13 @@
       ]
     },
     {
-      "workflowId": "flow-2",
+      "workflowId": "flow-4",
       "summary": "standard-test-report",
       "x-evidence-origin": "authored",
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -1343,7 +1767,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -1377,7 +1801,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -1392,7 +1816,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -1449,7 +1873,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -1509,7 +1933,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -2458,20 +2882,20 @@
       ]
     },
     {
-      "workflowId": "flow-3",
+      "workflowId": "flow-5",
       "summary": "rule__rule.qualification-required__unverified-qualification",
       "x-evidence-origin": "rule_counterexample",
       "x-evidence-counterexample": {
         "ruleRef": "rule.qualification-required",
         "counterexampleId": "unverified-qualification",
         "title": "审批引用的资质编号不符时拒绝通过",
-        "sourceFlowId": "standard-test-report",
-        "sourceStepRef": "standard-test-report#offer"
+        "sourceFlowId": "standard-test-report-testing-qualification",
+        "sourceStepRef": "standard-test-report-testing-qualification#offer"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -2547,7 +2971,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -2581,7 +3005,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -2658,7 +3082,7 @@
       ]
     },
     {
-      "workflowId": "flow-4",
+      "workflowId": "flow-6",
       "summary": "rule__rule.custody-before-test__missing-custody",
       "x-evidence-origin": "rule_counterexample",
       "x-evidence-counterexample": {
@@ -2671,7 +3095,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -2747,7 +3171,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -2781,7 +3205,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -2796,7 +3220,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -2853,7 +3277,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -2913,7 +3337,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -3438,7 +3862,7 @@
       ]
     },
     {
-      "workflowId": "flow-5",
+      "workflowId": "flow-7",
       "summary": "rule__rule.retest-with-original-sample__wrong-retest-sample",
       "x-evidence-origin": "rule_counterexample",
       "x-evidence-counterexample": {
@@ -3451,7 +3875,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -3527,7 +3951,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -3561,7 +3985,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -3576,7 +4000,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -3633,7 +4057,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -3693,7 +4117,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -4509,19 +4933,19 @@
       ]
     },
     {
-      "workflowId": "flow-6",
-      "summary": "disputed-retest-flow__neg__qualify__auth-forbidden-role",
+      "workflowId": "flow-8",
+      "summary": "disputed-retest-flow-testing-qualification__neg__qualify__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "auth.forbidden_role",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "distinguishingKey": "abbe52c7-6776-58de-aaf5-4d065c97ac92"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow__neg__qualify__auth-forbidden-role#reject",
+          "description": "disputed-retest-flow-testing-qualification__neg__qualify__auth-forbidden-role#reject",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -4571,19 +4995,19 @@
       ]
     },
     {
-      "workflowId": "flow-7",
-      "summary": "disputed-retest-flow__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated",
+      "workflowId": "flow-9",
+      "summary": "disputed-retest-flow-testing-qualification__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "auth.unauthenticated",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "distinguishingKey": "route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated#check",
+          "description": "disputed-retest-flow-testing-qualification__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated#check",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -4627,19 +5051,19 @@
       ]
     },
     {
-      "workflowId": "flow-8",
-      "summary": "disputed-retest-flow__neg__qualify__input-missing-required-method",
+      "workflowId": "flow-10",
+      "summary": "disputed-retest-flow-testing-qualification__neg__qualify__input-missing-required-method",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "input.missing_required",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "distinguishingKey": "method"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow__neg__qualify__input-missing-required-method#reject",
+          "description": "disputed-retest-flow-testing-qualification__neg__qualify__input-missing-required-method#reject",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -4688,19 +5112,19 @@
       ]
     },
     {
-      "workflowId": "flow-9",
-      "summary": "disputed-retest-flow__neg__qualify__input-forbidden-field-expired_at",
+      "workflowId": "flow-11",
+      "summary": "disputed-retest-flow-testing-qualification__neg__qualify__input-forbidden-field-expired_at",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "input.forbidden_field",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "distinguishingKey": "expired_at"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow__neg__qualify__input-forbidden-field-expired_at#reject",
+          "description": "disputed-retest-flow-testing-qualification__neg__qualify__input-forbidden-field-expired_at#reject",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -4751,19 +5175,19 @@
       ]
     },
     {
-      "workflowId": "flow-10",
-      "summary": "disputed-retest-flow__http__qualify__route.read.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated",
+      "workflowId": "flow-12",
+      "summary": "disputed-retest-flow-testing-qualification__http__qualify__route.read.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "auth.unauthenticated",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "distinguishingKey": "route.read.ce85d33e-f6f0-5987-a4f0-82992b782da9"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -4839,7 +5263,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow__http__qualify__route.read.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated#check",
+          "description": "disputed-retest-flow-testing-qualification__http__qualify__route.read.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated#check",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -4863,7 +5287,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -4879,19 +5303,19 @@
       ]
     },
     {
-      "workflowId": "flow-11",
-      "summary": "disputed-retest-flow__neg__offer__auth-forbidden-role",
+      "workflowId": "flow-13",
+      "summary": "disputed-retest-flow-testing-qualification__neg__offer__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "auth.forbidden_role",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#offer",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#offer",
         "distinguishingKey": "b6f439f4-a624-51d1-a03a-7982725382e6"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -4967,7 +5391,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -5001,7 +5425,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -5016,7 +5440,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow__neg__offer__auth-forbidden-role#reject",
+          "description": "disputed-retest-flow-testing-qualification__neg__offer__auth-forbidden-role#reject",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -5074,19 +5498,19 @@
       ]
     },
     {
-      "workflowId": "flow-12",
-      "summary": "disputed-retest-flow__http__offer__route.propose.16b25794-b3ee-5899-ae02-08cf03290850__auth-unauthenticated",
+      "workflowId": "flow-14",
+      "summary": "disputed-retest-flow-testing-qualification__http__offer__route.propose.16b25794-b3ee-5899-ae02-08cf03290850__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "auth.unauthenticated",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#offer",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#offer",
         "distinguishingKey": "route.propose.16b25794-b3ee-5899-ae02-08cf03290850"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -5162,7 +5586,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -5196,7 +5620,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -5211,7 +5635,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow__http__offer__route.propose.16b25794-b3ee-5899-ae02-08cf03290850__auth-unauthenticated#check",
+          "description": "disputed-retest-flow-testing-qualification__http__offer__route.propose.16b25794-b3ee-5899-ae02-08cf03290850__auth-unauthenticated#check",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -5248,7 +5672,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -5265,19 +5689,19 @@
       ]
     },
     {
-      "workflowId": "flow-13",
-      "summary": "disputed-retest-flow__neg__offer__input-missing-required-approved",
+      "workflowId": "flow-15",
+      "summary": "disputed-retest-flow-testing-qualification__neg__offer__input-missing-required-approved",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "input.missing_required",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#offer",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#offer",
         "distinguishingKey": "approved"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -5353,7 +5777,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -5387,7 +5811,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -5402,7 +5826,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow__neg__offer__input-missing-required-approved#reject",
+          "description": "disputed-retest-flow-testing-qualification__neg__offer__input-missing-required-approved#reject",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -5459,19 +5883,19 @@
       ]
     },
     {
-      "workflowId": "flow-14",
-      "summary": "disputed-retest-flow__neg__offer__input-forbidden-field-expired_at",
+      "workflowId": "flow-16",
+      "summary": "disputed-retest-flow-testing-qualification__neg__offer__input-forbidden-field-expired_at",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "input.forbidden_field",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#offer",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#offer",
         "distinguishingKey": "expired_at"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -5547,7 +5971,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -5581,7 +6005,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -5596,7 +6020,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow__neg__offer__input-forbidden-field-expired_at#reject",
+          "description": "disputed-retest-flow-testing-qualification__neg__offer__input-forbidden-field-expired_at#reject",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -5655,19 +6079,19 @@
       ]
     },
     {
-      "workflowId": "flow-15",
-      "summary": "disputed-retest-flow__http__offer__route.read.16b25794-b3ee-5899-ae02-08cf03290850__auth-unauthenticated",
+      "workflowId": "flow-17",
+      "summary": "disputed-retest-flow-testing-qualification__http__offer__route.read.16b25794-b3ee-5899-ae02-08cf03290850__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
         "rule": "auth.unauthenticated",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#offer",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#offer",
         "distinguishingKey": "route.read.16b25794-b3ee-5899-ae02-08cf03290850"
       },
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -5743,7 +6167,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -5777,7 +6201,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -5792,7 +6216,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -5844,12 +6268,9 @@
               "condition": "$response.body#/verified_qualification_ref == \"qualification-2030\""
             }
           ],
-          "outputs": {
-            "capture_3_0": "$response.body#/id"
-          },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -5875,7 +6296,7 @@
         },
         {
           "stepId": "step-4",
-          "description": "disputed-retest-flow__http__offer__route.read.16b25794-b3ee-5899-ae02-08cf03290850__auth-unauthenticated#check",
+          "description": "disputed-retest-flow-testing-qualification__http__offer__route.read.16b25794-b3ee-5899-ae02-08cf03290850__auth-unauthenticated#check",
           "operationId": "readProposalTestingOffer",
           "parameters": [
             {
@@ -5899,7 +6320,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -5915,7 +6336,7 @@
       ]
     },
     {
-      "workflowId": "flow-16",
+      "workflowId": "flow-18",
       "summary": "disputed-retest-flow__neg__agreement__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -5927,7 +6348,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -6003,7 +6424,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -6037,7 +6458,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -6052,7 +6473,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -6109,7 +6530,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -6169,7 +6590,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -6240,7 +6661,7 @@
       ]
     },
     {
-      "workflowId": "flow-17",
+      "workflowId": "flow-19",
       "summary": "disputed-retest-flow__http__agreement__route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -6252,7 +6673,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -6328,7 +6749,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -6362,7 +6783,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -6377,7 +6798,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -6434,7 +6855,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -6494,7 +6915,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -6564,7 +6985,7 @@
       ]
     },
     {
-      "workflowId": "flow-18",
+      "workflowId": "flow-20",
       "summary": "disputed-retest-flow__neg__agreement__input-forbidden-field-sample_id",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -6576,7 +6997,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -6652,7 +7073,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -6686,7 +7107,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -6701,7 +7122,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -6758,7 +7179,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -6818,7 +7239,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -6891,7 +7312,7 @@
       ]
     },
     {
-      "workflowId": "flow-19",
+      "workflowId": "flow-21",
       "summary": "disputed-retest-flow__http__agreement__route.read.fa194860-eeb4-501e-a089-e48a591bc8e3__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -6903,7 +7324,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -6979,7 +7400,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -7013,7 +7434,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -7028,7 +7449,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -7085,7 +7506,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -7145,7 +7566,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -7283,7 +7704,7 @@
       ]
     },
     {
-      "workflowId": "flow-20",
+      "workflowId": "flow-22",
       "summary": "disputed-retest-flow__neg__handoff__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -7295,7 +7716,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -7371,7 +7792,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -7405,7 +7826,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -7420,7 +7841,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -7477,7 +7898,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -7537,7 +7958,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -7742,7 +8163,7 @@
       ]
     },
     {
-      "workflowId": "flow-21",
+      "workflowId": "flow-23",
       "summary": "disputed-retest-flow__http__handoff__route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -7754,7 +8175,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -7830,7 +8251,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -7864,7 +8285,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -7879,7 +8300,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -7936,7 +8357,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -7996,7 +8417,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -8197,7 +8618,7 @@
       ]
     },
     {
-      "workflowId": "flow-22",
+      "workflowId": "flow-24",
       "summary": "disputed-retest-flow__neg__handoff__input-forbidden-field-expired_at",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -8209,7 +8630,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -8285,7 +8706,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -8319,7 +8740,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -8334,7 +8755,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -8391,7 +8812,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -8451,7 +8872,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -8658,7 +9079,7 @@
       ]
     },
     {
-      "workflowId": "flow-23",
+      "workflowId": "flow-25",
       "summary": "disputed-retest-flow__http__handoff__route.read.d8b8a3d0-7890-5661-a81c-ffba7a61582a__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -8670,7 +9091,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -8746,7 +9167,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -8780,7 +9201,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -8795,7 +9216,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -8852,7 +9273,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -8912,7 +9333,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -9174,7 +9595,7 @@
       ]
     },
     {
-      "workflowId": "flow-24",
+      "workflowId": "flow-26",
       "summary": "disputed-retest-flow__neg__handoff__state-duplicate-singleton",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -9186,7 +9607,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -9262,7 +9683,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -9296,7 +9717,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -9311,7 +9732,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -9368,7 +9789,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -9428,7 +9849,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -9705,7 +10126,7 @@
       ]
     },
     {
-      "workflowId": "flow-25",
+      "workflowId": "flow-27",
       "summary": "disputed-retest-flow__neg__custody__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -9717,7 +10138,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -9793,7 +10214,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -9827,7 +10248,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -9842,7 +10263,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -9899,7 +10320,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -9959,7 +10380,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -10293,7 +10714,7 @@
       ]
     },
     {
-      "workflowId": "flow-26",
+      "workflowId": "flow-28",
       "summary": "disputed-retest-flow__http__custody__route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -10305,7 +10726,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -10381,7 +10802,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -10415,7 +10836,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -10430,7 +10851,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -10487,7 +10908,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -10547,7 +10968,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -10877,7 +11298,7 @@
       ]
     },
     {
-      "workflowId": "flow-27",
+      "workflowId": "flow-29",
       "summary": "disputed-retest-flow__neg__custody__input-missing-required-seal_ref",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -10889,7 +11310,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -10965,7 +11386,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -10999,7 +11420,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -11014,7 +11435,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -11071,7 +11492,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -11131,7 +11552,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -11463,7 +11884,7 @@
       ]
     },
     {
-      "workflowId": "flow-28",
+      "workflowId": "flow-30",
       "summary": "disputed-retest-flow__neg__custody__input-forbidden-field-sample_id",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -11475,7 +11896,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -11551,7 +11972,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -11585,7 +12006,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -11600,7 +12021,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -11657,7 +12078,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -11717,7 +12138,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -12052,7 +12473,7 @@
       ]
     },
     {
-      "workflowId": "flow-29",
+      "workflowId": "flow-31",
       "summary": "disputed-retest-flow__http__custody__route.read.1d4cb15f-bdd8-5718-a974-4432732efbf3__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -12064,7 +12485,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -12140,7 +12561,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -12174,7 +12595,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -12189,7 +12610,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -12246,7 +12667,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -12306,7 +12727,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -12702,7 +13123,7 @@
       ]
     },
     {
-      "workflowId": "flow-30",
+      "workflowId": "flow-32",
       "summary": "disputed-retest-flow__neg__custody__state-duplicate-singleton",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -12714,7 +13135,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -12790,7 +13211,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -12824,7 +13245,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -12839,7 +13260,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -12896,7 +13317,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -12956,7 +13377,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -13369,7 +13790,7 @@
       ]
     },
     {
-      "workflowId": "flow-31",
+      "workflowId": "flow-33",
       "summary": "disputed-retest-flow__neg__run__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -13381,7 +13802,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -13457,7 +13878,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -13491,7 +13912,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -13506,7 +13927,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -13563,7 +13984,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -13623,7 +14044,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -14145,7 +14566,7 @@
       ]
     },
     {
-      "workflowId": "flow-32",
+      "workflowId": "flow-34",
       "summary": "disputed-retest-flow__http__run__route.request.fe543269-5066-5b8b-a39e-4dffe02de955__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -14157,7 +14578,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -14233,7 +14654,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -14267,7 +14688,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -14282,7 +14703,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -14339,7 +14760,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -14399,7 +14820,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -14917,7 +15338,7 @@
       ]
     },
     {
-      "workflowId": "flow-33",
+      "workflowId": "flow-35",
       "summary": "disputed-retest-flow__neg__run__input-forbidden-field-expired_at",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -14929,7 +15350,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -15005,7 +15426,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -15039,7 +15460,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -15054,7 +15475,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -15111,7 +15532,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -15171,7 +15592,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -15695,7 +16116,7 @@
       ]
     },
     {
-      "workflowId": "flow-34",
+      "workflowId": "flow-36",
       "summary": "disputed-retest-flow__neg__report__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -15707,7 +16128,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -15783,7 +16204,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -15817,7 +16238,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -15832,7 +16253,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -15889,7 +16310,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -15949,7 +16370,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -16555,7 +16976,7 @@
       ]
     },
     {
-      "workflowId": "flow-35",
+      "workflowId": "flow-37",
       "summary": "disputed-retest-flow__http__report__route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -16567,7 +16988,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -16643,7 +17064,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -16677,7 +17098,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -16692,7 +17113,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -16749,7 +17170,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -16809,7 +17230,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -17410,7 +17831,7 @@
       ]
     },
     {
-      "workflowId": "flow-36",
+      "workflowId": "flow-38",
       "summary": "disputed-retest-flow__http__run__route.read.fe543269-5066-5b8b-a39e-4dffe02de955__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -17422,7 +17843,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -17498,7 +17919,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -17532,7 +17953,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -17547,7 +17968,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -17604,7 +18025,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -17664,7 +18085,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -18253,7 +18674,7 @@
       ]
     },
     {
-      "workflowId": "flow-37",
+      "workflowId": "flow-39",
       "summary": "disputed-retest-flow__neg__report__input-missing-required-report_digest",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -18265,7 +18686,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -18341,7 +18762,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -18375,7 +18796,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -18390,7 +18811,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -18447,7 +18868,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -18507,7 +18928,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -19112,7 +19533,7 @@
       ]
     },
     {
-      "workflowId": "flow-38",
+      "workflowId": "flow-40",
       "summary": "disputed-retest-flow__neg__report__input-forbidden-field-sample_id",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -19124,7 +19545,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -19200,7 +19621,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -19234,7 +19655,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -19249,7 +19670,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -19306,7 +19727,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -19366,7 +19787,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -19973,7 +20394,7 @@
       ]
     },
     {
-      "workflowId": "flow-39",
+      "workflowId": "flow-41",
       "summary": "disputed-retest-flow__neg__run__state-duplicate-singleton",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -19985,7 +20406,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -20061,7 +20482,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -20095,7 +20516,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -20110,7 +20531,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -20167,7 +20588,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -20227,7 +20648,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -20831,7 +21252,7 @@
       ]
     },
     {
-      "workflowId": "flow-40",
+      "workflowId": "flow-42",
       "summary": "disputed-retest-flow__http__report__route.read.0bff6309-0088-59da-a973-aa5ac9740f24__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -20843,7 +21264,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -20919,7 +21340,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -20953,7 +21374,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -20968,7 +21389,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -21025,7 +21446,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -21085,7 +21506,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -21766,7 +22187,7 @@
       ]
     },
     {
-      "workflowId": "flow-41",
+      "workflowId": "flow-43",
       "summary": "disputed-retest-flow__neg__report__state-duplicate-singleton",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -21778,7 +22199,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -21854,7 +22275,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -21888,7 +22309,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -21903,7 +22324,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -21960,7 +22381,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -22020,7 +22441,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -22717,7 +23138,7 @@
       ]
     },
     {
-      "workflowId": "flow-42",
+      "workflowId": "flow-44",
       "summary": "disputed-retest-flow__neg__retest__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -22729,7 +23150,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -22805,7 +23226,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -22839,7 +23260,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -22854,7 +23275,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -22911,7 +23332,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -22971,7 +23392,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -23783,7 +24204,7 @@
       ]
     },
     {
-      "workflowId": "flow-43",
+      "workflowId": "flow-45",
       "summary": "standard-test-report__neg__deliver__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -23795,7 +24216,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -23871,7 +24292,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -23905,7 +24326,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -23920,7 +24341,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -23977,7 +24398,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -24037,7 +24458,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -24846,7 +25267,7 @@
       ]
     },
     {
-      "workflowId": "flow-44",
+      "workflowId": "flow-46",
       "summary": "disputed-retest-flow__http__retest__route.request.6a5c8a15-f655-55c5-a295-2add0a454156__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -24858,7 +25279,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -24934,7 +25355,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -24968,7 +25389,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -24983,7 +25404,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -25040,7 +25461,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -25100,7 +25521,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -25908,7 +26329,7 @@
       ]
     },
     {
-      "workflowId": "flow-45",
+      "workflowId": "flow-47",
       "summary": "standard-test-report__http__deliver__route.request.ac006dca-d119-5d50-a69a-bb49b604d085__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -25920,7 +26341,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -25996,7 +26417,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -26030,7 +26451,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -26045,7 +26466,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -26102,7 +26523,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -26162,7 +26583,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -26967,7 +27388,7 @@
       ]
     },
     {
-      "workflowId": "flow-46",
+      "workflowId": "flow-48",
       "summary": "disputed-retest-flow__neg__retest__input-missing-required-reason",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -26979,7 +27400,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -27055,7 +27476,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -27089,7 +27510,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -27104,7 +27525,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -27161,7 +27582,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -27221,7 +27642,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -28032,7 +28453,7 @@
       ]
     },
     {
-      "workflowId": "flow-47",
+      "workflowId": "flow-49",
       "summary": "disputed-retest-flow__neg__retest__input-forbidden-field-expired_at",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -28044,7 +28465,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -28120,7 +28541,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -28154,7 +28575,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -28169,7 +28590,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -28226,7 +28647,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -28286,7 +28707,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -29099,7 +29520,7 @@
       ]
     },
     {
-      "workflowId": "flow-48",
+      "workflowId": "flow-50",
       "summary": "standard-test-report__neg__deliver__input-forbidden-field-expired_at",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -29111,7 +29532,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -29187,7 +29608,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -29221,7 +29642,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -29236,7 +29657,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -29293,7 +29714,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -29353,7 +29774,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -30164,7 +30585,7 @@
       ]
     },
     {
-      "workflowId": "flow-49",
+      "workflowId": "flow-51",
       "summary": "disputed-retest-flow__neg__revised__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -30176,7 +30597,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -30252,7 +30673,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -30286,7 +30707,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -30301,7 +30722,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -30358,7 +30779,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -30418,7 +30839,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -31322,7 +31743,7 @@
       ]
     },
     {
-      "workflowId": "flow-50",
+      "workflowId": "flow-52",
       "summary": "disputed-retest-flow__http__retest__route.read.6a5c8a15-f655-55c5-a295-2add0a454156__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -31334,7 +31755,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -31410,7 +31831,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -31444,7 +31865,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -31459,7 +31880,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -31516,7 +31937,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -31576,7 +31997,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -32463,7 +32884,7 @@
       ]
     },
     {
-      "workflowId": "flow-51",
+      "workflowId": "flow-53",
       "summary": "disputed-retest-flow__http__revised__route.confirm.7758a1e7-2ecf-5928-aa63-3a2914fab686__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -32475,7 +32896,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -32551,7 +32972,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -32585,7 +33006,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -32600,7 +33021,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -32657,7 +33078,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -32717,7 +33138,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -33612,7 +34033,7 @@
       ]
     },
     {
-      "workflowId": "flow-52",
+      "workflowId": "flow-54",
       "summary": "standard-test-report__http__deliver__route.read.ac006dca-d119-5d50-a69a-bb49b604d085__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -33624,7 +34045,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -33700,7 +34121,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -33734,7 +34155,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -33749,7 +34170,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -33806,7 +34227,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -33866,7 +34287,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -34732,7 +35153,7 @@
       ]
     },
     {
-      "workflowId": "flow-53",
+      "workflowId": "flow-55",
       "summary": "disputed-retest-flow__neg__revised__input-missing-required-report_digest",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -34744,7 +35165,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -34820,7 +35241,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -34854,7 +35275,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -34869,7 +35290,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -34926,7 +35347,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -34986,7 +35407,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -35889,7 +36310,7 @@
       ]
     },
     {
-      "workflowId": "flow-54",
+      "workflowId": "flow-56",
       "summary": "disputed-retest-flow__neg__revised__input-forbidden-field-sample_id",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -35901,7 +36322,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -35977,7 +36398,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -36011,7 +36432,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -36026,7 +36447,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -36083,7 +36504,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -36143,7 +36564,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -37048,7 +37469,7 @@
       ]
     },
     {
-      "workflowId": "flow-55",
+      "workflowId": "flow-57",
       "summary": "disputed-retest-flow__neg__retest__state-duplicate-singleton",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -37060,7 +37481,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -37136,7 +37557,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -37170,7 +37591,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -37185,7 +37606,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -37242,7 +37663,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -37302,7 +37723,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -38207,7 +38628,7 @@
       ]
     },
     {
-      "workflowId": "flow-56",
+      "workflowId": "flow-58",
       "summary": "standard-test-report__neg__deliver__state-duplicate-singleton",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -38219,7 +38640,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -38295,7 +38716,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -38329,7 +38750,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -38344,7 +38765,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -38401,7 +38822,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -38461,7 +38882,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -39342,7 +39763,7 @@
       ]
     },
     {
-      "workflowId": "flow-57",
+      "workflowId": "flow-59",
       "summary": "standard-test-report__neg__received__auth-forbidden-role",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -39354,7 +39775,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -39430,7 +39851,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -39464,7 +39885,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -39479,7 +39900,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -39536,7 +39957,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -39596,7 +40017,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -40532,7 +40953,7 @@
       ]
     },
     {
-      "workflowId": "flow-58",
+      "workflowId": "flow-60",
       "summary": "disputed-retest-flow__http__revised__route.read.7758a1e7-2ecf-5928-aa63-3a2914fab686__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -40544,7 +40965,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -40620,7 +41041,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -40654,7 +41075,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -40669,7 +41090,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -40726,7 +41147,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -40786,7 +41207,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -41761,7 +42182,7 @@
       ]
     },
     {
-      "workflowId": "flow-59",
+      "workflowId": "flow-61",
       "summary": "standard-test-report__http__received__route.confirm.d94d3c23-9021-58bc-ace3-6f6a702c80bd__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -41773,7 +42194,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -41849,7 +42270,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -41883,7 +42304,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -41898,7 +42319,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -41955,7 +42376,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -42015,7 +42436,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -42944,7 +43365,7 @@
       ]
     },
     {
-      "workflowId": "flow-60",
+      "workflowId": "flow-62",
       "summary": "standard-test-report__neg__received__input-forbidden-field-original_report_digest",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -42956,7 +43377,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -43032,7 +43453,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -43066,7 +43487,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -43081,7 +43502,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -43138,7 +43559,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -43198,7 +43619,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -44136,7 +44557,7 @@
       ]
     },
     {
-      "workflowId": "flow-61",
+      "workflowId": "flow-63",
       "summary": "disputed-retest-flow__neg__revised__state-duplicate-singleton",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -44148,7 +44569,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "disputed-retest-flow#qualify",
+          "description": "disputed-retest-flow-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -44224,7 +44645,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "disputed-retest-flow#offer#discover",
+          "description": "disputed-retest-flow-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -44258,7 +44679,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#qualify",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -44273,7 +44694,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "disputed-retest-flow#offer",
+          "description": "disputed-retest-flow-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -44330,7 +44751,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "disputed-retest-flow#offer#discover",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -44390,7 +44811,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "disputed-retest-flow#offer",
+            "fromStepRef": "disputed-retest-flow-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -45385,7 +45806,7 @@
       ]
     },
     {
-      "workflowId": "flow-62",
+      "workflowId": "flow-64",
       "summary": "standard-test-report__http__received__route.read.d94d3c23-9021-58bc-ace3-6f6a702c80bd__auth-unauthenticated",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -45397,7 +45818,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -45473,7 +45894,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -45507,7 +45928,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -45522,7 +45943,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -45579,7 +46000,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -45639,7 +46060,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
@@ -46624,7 +47045,7 @@
       ]
     },
     {
-      "workflowId": "flow-63",
+      "workflowId": "flow-65",
       "summary": "standard-test-report__neg__received__state-duplicate-singleton",
       "x-evidence-origin": "derived",
       "x-evidence-derivation": {
@@ -46636,7 +47057,7 @@
       "steps": [
         {
           "stepId": "step-1",
-          "description": "standard-test-report#qualify",
+          "description": "standard-test-report-testing-qualification#qualify",
           "operationId": "openRfpTestingInquiry",
           "parameters": [
             {
@@ -46712,7 +47133,7 @@
         },
         {
           "stepId": "step-2",
-          "description": "standard-test-report#offer#discover",
+          "description": "standard-test-report-testing-qualification#offer#discover",
           "operationId": "readRfpTestingInquiry",
           "parameters": [
             {
@@ -46746,7 +47167,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#qualify",
+            "fromStepRef": "standard-test-report-testing-qualification#qualify",
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
@@ -46761,7 +47182,7 @@
         },
         {
           "stepId": "step-3",
-          "description": "standard-test-report#offer",
+          "description": "standard-test-report-testing-qualification#offer",
           "operationId": "proposeProposalTestingOffer",
           "parameters": [
             {
@@ -46818,7 +47239,7 @@
           },
           "x-evidence-navigation": {
             "kind": "follow-hal",
-            "fromStepRef": "standard-test-report#offer#discover",
+            "fromStepRef": "standard-test-report-testing-qualification#offer#discover",
             "rel": "ev:propose-testing-offer",
             "fromStepId": "step-2"
           },
@@ -46878,7 +47299,7 @@
           ],
           "x-evidence-navigation": {
             "kind": "follow-location",
-            "fromStepRef": "standard-test-report#offer",
+            "fromStepRef": "standard-test-report-testing-qualification#offer",
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {

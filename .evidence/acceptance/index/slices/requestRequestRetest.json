@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "requestRequestRetest",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "confirmConfirmationLabTest"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "disputed-retest-flow",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 16,
     "stepRef": "disputed-retest-flow#retest",
-    "bruFile": "00-smoke/flow-001/016-retest.bru",
+    "bruFile": "10-happy-path/flow-002/016-retest.bru",
     "expectedStatus": 202,
     "asyncPoll": {
       "maxAttempts": 20,
@@ -134,26 +134,26 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-qualify.bru",
-      "00-smoke/flow-001/002-discover.bru",
-      "00-smoke/flow-001/003-offer.bru",
-      "00-smoke/flow-001/004-discover.bru",
-      "00-smoke/flow-001/005-agreement.bru",
-      "00-smoke/flow-001/006-discover.bru",
-      "00-smoke/flow-001/007-handoff.bru",
-      "00-smoke/flow-001/008-discover.bru",
-      "00-smoke/flow-001/009-custody.bru",
-      "00-smoke/flow-001/010-handoff.bru",
-      "00-smoke/flow-001/011-discover.bru",
-      "00-smoke/flow-001/012-run.bru",
-      "00-smoke/flow-001/013-report.bru",
-      "00-smoke/flow-001/014-run.bru",
-      "00-smoke/flow-001/015-discover.bru",
-      "00-smoke/flow-001/016-retest.bru"
+      "10-happy-path/flow-002/001-qualify.bru",
+      "10-happy-path/flow-002/002-discover.bru",
+      "10-happy-path/flow-002/003-offer.bru",
+      "10-happy-path/flow-002/004-discover.bru",
+      "10-happy-path/flow-002/005-agreement.bru",
+      "10-happy-path/flow-002/006-discover.bru",
+      "10-happy-path/flow-002/007-handoff.bru",
+      "10-happy-path/flow-002/008-discover.bru",
+      "10-happy-path/flow-002/009-custody.bru",
+      "10-happy-path/flow-002/010-handoff.bru",
+      "10-happy-path/flow-002/011-discover.bru",
+      "10-happy-path/flow-002/012-run.bru",
+      "10-happy-path/flow-002/013-report.bru",
+      "10-happy-path/flow-002/014-run.bru",
+      "10-happy-path/flow-002/015-discover.bru",
+      "10-happy-path/flow-002/016-retest.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-qualify.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-offer.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-agreement.bru 00-smoke/flow-001/006-discover.bru 00-smoke/flow-001/007-handoff.bru 00-smoke/flow-001/008-discover.bru 00-smoke/flow-001/009-custody.bru 00-smoke/flow-001/010-handoff.bru 00-smoke/flow-001/011-discover.bru 00-smoke/flow-001/012-run.bru 00-smoke/flow-001/013-report.bru 00-smoke/flow-001/014-run.bru 00-smoke/flow-001/015-discover.bru 00-smoke/flow-001/016-retest.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-qualify.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-offer.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-agreement.bru 10-happy-path/flow-002/006-discover.bru 10-happy-path/flow-002/007-handoff.bru 10-happy-path/flow-002/008-discover.bru 10-happy-path/flow-002/009-custody.bru 10-happy-path/flow-002/010-handoff.bru 10-happy-path/flow-002/011-discover.bru 10-happy-path/flow-002/012-run.bru 10-happy-path/flow-002/013-report.bru 10-happy-path/flow-002/014-run.bru 10-happy-path/flow-002/015-discover.bru 10-happy-path/flow-002/016-retest.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "rule__rule.retest-with-original-sample__wrong-retest-sample",

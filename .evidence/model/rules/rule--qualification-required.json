@@ -23,7 +23,7 @@
     {
       "id": "unverified-qualification",
       "title": "审批引用的资质编号不符时拒绝通过",
-      "storyId": "standard-test-report",
+      "storyId": "standard-test-report-testing-qualification",
       "atStepId": "offer",
       "inputs": {
         "verified_qualification_ref": "unverified"

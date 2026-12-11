@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "sign-from-proposal.testing-offerContractTestCommission",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "proposeProposalTestingOffer"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "disputed-retest-flow",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 5,
     "stepRef": "disputed-retest-flow#agreement",
-    "bruFile": "00-smoke/flow-001/005-agreement.bru",
+    "bruFile": "10-happy-path/flow-002/005-agreement.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -135,15 +135,15 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-qualify.bru",
-      "00-smoke/flow-001/002-discover.bru",
-      "00-smoke/flow-001/003-offer.bru",
-      "00-smoke/flow-001/004-discover.bru",
-      "00-smoke/flow-001/005-agreement.bru"
+      "10-happy-path/flow-002/001-qualify.bru",
+      "10-happy-path/flow-002/002-discover.bru",
+      "10-happy-path/flow-002/003-offer.bru",
+      "10-happy-path/flow-002/004-discover.bru",
+      "10-happy-path/flow-002/005-agreement.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-qualify.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-offer.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-agreement.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-qualify.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-offer.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-agreement.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "disputed-retest-flow__neg__agreement__auth-forbidden-role",

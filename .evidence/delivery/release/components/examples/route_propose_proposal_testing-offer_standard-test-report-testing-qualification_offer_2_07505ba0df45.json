@@ -1,0 +1,39 @@
+{
+  "description": "实验室审核资质并确认待检测项目，允许转入签约。",
+  "summary": "standard-test-report-testing-qualification#offer",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contracts": [
+        {
+          "href": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+          "name": "contract.test-commission",
+          "templated": true
+        }
+      ],
+      "ev:rfp": {
+        "href": "/testing-inquiries/{inquiryId}",
+        "templated": true
+      },
+      "ev:sign-test-commission": {
+        "href": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+        "templated": true
+      },
+      "self": {
+        "href": "/testing-offers/{testingOfferId}",
+        "templated": true
+      }
+    },
+    "approved": true,
+    "expired_at": "2026-09-02T10:00:00Z",
+    "id": "standard-test-report-offer",
+    "started_at": "2026-09-01T10:00:00Z",
+    "verified_qualification_ref": "qualification-2030"
+  }
+}

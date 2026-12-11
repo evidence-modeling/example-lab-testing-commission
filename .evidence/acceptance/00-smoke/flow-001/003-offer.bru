@@ -1,5 +1,5 @@
 meta {
-  name: disputed-retest-flow#offer
+  name: disputed-retest-flow-testing-qualification#offer
   type: http
   seq: 3
 }
@@ -26,9 +26,6 @@ body:json {
 }
 
 vars:post-response {
-  capture_1_3_1: res.body?.id
-  address_1_3: req.getUrl()
-  address_1_3_1: res.getHeader("location")
   identity_1_3: res.body?.id
 }
 

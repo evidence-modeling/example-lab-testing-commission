@@ -1,0 +1,8 @@
+{
+  "description": "实验室审核资质并确认待检测项目，允许转入签约。",
+  "summary": "standard-test-report-testing-qualification#offer",
+  "value": {
+    "approved": true,
+    "verified_qualification_ref": "qualification-2030"
+  }
+}

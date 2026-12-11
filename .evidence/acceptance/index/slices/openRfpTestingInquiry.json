@@ -5,10 +5,10 @@
   "dependsOn": [],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "disputed-retest-flow",
+    "flowId": "disputed-retest-flow-testing-qualification",
     "flowFolder": "00-smoke/flow-001",
     "stepSeq": 1,
-    "stepRef": "disputed-retest-flow#qualify",
+    "stepRef": "disputed-retest-flow-testing-qualification#qualify",
     "bruFile": "00-smoke/flow-001/001-qualify.bru",
     "expectedStatus": 201,
     "asyncPoll": null
@@ -103,48 +103,48 @@
     "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-qualify.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "disputed-retest-flow__neg__qualify__auth-forbidden-role",
-        "folder": "30-derived-neg/disputed-retest-flow__neg__qualify__auth-forbidden-role",
+        "id": "disputed-retest-flow-testing-qualification__neg__qualify__auth-forbidden-role",
+        "folder": "30-derived-neg/disputed-retest-flow-testing-qualification__neg__qualify__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__qualify__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow-testing-qualification__neg__qualify__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "disputed-retest-flow__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated",
-        "folder": "30-derived-neg/disputed-retest-flow__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated",
+        "id": "disputed-retest-flow-testing-qualification__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated",
+        "folder": "30-derived-neg/disputed-retest-flow-testing-qualification__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow-testing-qualification__http__qualify__route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "disputed-retest-flow__neg__qualify__input-missing-required-method",
-        "folder": "30-derived-neg/disputed-retest-flow__neg__qualify__input-missing-required-method",
+        "id": "disputed-retest-flow-testing-qualification__neg__qualify__input-missing-required-method",
+        "folder": "30-derived-neg/disputed-retest-flow-testing-qualification__neg__qualify__input-missing-required-method",
         "origin": "derived",
         "rule": "input.missing_required",
         "key": "method",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__qualify__input-missing-required-method --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow-testing-qualification__neg__qualify__input-missing-required-method --env test --bail)"
       },
       {
-        "id": "disputed-retest-flow__neg__qualify__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/disputed-retest-flow__neg__qualify__input-forbidden-field-expired_at",
+        "id": "disputed-retest-flow-testing-qualification__neg__qualify__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/disputed-retest-flow-testing-qualification__neg__qualify__input-forbidden-field-expired_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "disputed-retest-flow",
-        "sourceStepRef": "disputed-retest-flow#qualify",
+        "sourceFlowId": "disputed-retest-flow-testing-qualification",
+        "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__neg__qualify__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow-testing-qualification__neg__qualify__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []
