@@ -173,8 +173,6 @@
   ],
   "modelId": "lab-testing-commission",
   "modelName": "第三方合规检测委托",
-  "modelVersion": "1.0.0",
-  "schemaVersion": "15.0",
   "variationPoints": [
     {
       "asyncSeamIds": [

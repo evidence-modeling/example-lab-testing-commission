@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
@@ -15,8 +14,7 @@
   "model": {
     "id": "lab-testing-commission",
     "name": "第三方合规检测委托",
-    "version": "1.0.0",
-    "digest": "sha256:c4bf185801d6c6f4460d966f083fd4712c1729ae9da159a4ea520236d9a9ad4c",
+    "digest": "sha256:f32205b6163462710dc71709316ebedd47fa14a0693967723c9cf9c99c328a49",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -171,7 +169,7 @@
         "requestRequestLabTest"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:aa0a392e4f630e9c5290108b75a050112022836eacecf52131640f9ee86e67c0",
+      "digest": "sha256:4dd81ad4b6ae242726a45fc306fe8b588c5f6d0427c6873ec20b533d7a8883b1",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationLabTest.json"
     },
     {
@@ -185,7 +183,7 @@
         "requestRequestReportDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cf95dd58435140d493cead6972086dd0073e417d45d641fa3ac04c9851a2f039",
+      "digest": "sha256:1b251c98f30370315636ffa48b3946bc75ca4976834d516523c7d2379222e93b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationReportDelivery.json"
     },
     {
@@ -199,7 +197,7 @@
         "requestRequestRetest"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:4c472eacb191e9163f9ed0f0b35d7cf900f8f841a435a09f03ff2e93dfff0a83",
+      "digest": "sha256:2965c8ee9006eae67f3241472ed4162bdb11b155b85eae690af52d9220fc13c4",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRetest.json"
     },
     {
@@ -213,7 +211,7 @@
         "requestRequestSampleHandoff"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:33775d023f11117fd31e1eb0da041a1b6d8ad16cc26a05c3e056979677d3434b",
+      "digest": "sha256:11aefd4c34e4844110754474089ffa8d0493a44491d1db44184df27e06c8dba6",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSampleHandoff.json"
     },
     {
@@ -225,7 +223,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2cbdca8db9dddf52c5b492e8866fec6e526b19c36ee3ed69db51bf009816d6fa",
+      "digest": "sha256:f97dcd6588461cf8cee28dc4cb5e537d815d28b1ee4cfeda33b63d565d199259",
       "file": ".evidence/acceptance/index/slices/openRfpTestingInquiry.json"
     },
     {
@@ -239,7 +237,7 @@
         "openRfpTestingInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7e9a7416a96a3fd4c55672fd74d5fdd78eefcfc0433576cd379540306e17c770",
+      "digest": "sha256:245d485fcb897c5fe2127becfa4ebb19c4d07167f3ba036ebc976989175f318e",
       "file": ".evidence/acceptance/index/slices/proposeProposalTestingOffer.json"
     },
     {
@@ -253,7 +251,7 @@
         "confirmConfirmationSampleHandoff"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cfdd980d42ee15ed6b8a364b4498c43d1749ce402beaf13b3a28b67d41d5a111",
+      "digest": "sha256:afc4291d2dbe16d9b78b88276c8646812ce82ba9e2c2c81371a3dd71ef5951dd",
       "file": ".evidence/acceptance/index/slices/requestRequestLabTest.json"
     },
     {
@@ -267,7 +265,7 @@
         "confirmConfirmationLabTest"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:55b09993fbd6b95e1e1b43b3e975293120d5db91212ed12557b8c530923a3ce2",
+      "digest": "sha256:9c287cb3b5222e88867120db38838ed99cc293e1657fb7eb3130ffa6528dc243",
       "file": ".evidence/acceptance/index/slices/requestRequestReportDelivery.json"
     },
     {
@@ -281,7 +279,7 @@
         "confirmConfirmationLabTest"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b19f6ff70b958bb8b9fd1ee9a2000eb8e2b32b83a9463c5b2fb88283c4074868",
+      "digest": "sha256:00505c730809541a952537c06766efa73493a7c4d629b84a9724f217ecb387cd",
       "file": ".evidence/acceptance/index/slices/requestRequestRetest.json"
     },
     {
@@ -295,7 +293,7 @@
         "sign-from-proposal.testing-offerContractTestCommission"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c782e81f0359448e0f17e121c4dcad862a2b6d714599155f21a59bc0af222583",
+      "digest": "sha256:e89b8dcc930d9d7679cd603fdeeeeb35350e9e488203a357c1de0342e259c373",
       "file": ".evidence/acceptance/index/slices/requestRequestSampleHandoff.json"
     },
     {
@@ -309,7 +307,7 @@
         "proposeProposalTestingOffer"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d78692c603bceb9676cc1a52a87be8528048d4b372d2083e93884c23e61b700a",
+      "digest": "sha256:333cbcd43520f4f0c7d13431b5b09c27c74844fa097eb9bcb1cc791ef36b8bce",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.testing-offerContractTestCommission.json"
     }
   ],
