@@ -37,6 +37,12 @@
       "route_confirm_confirmation_sample-handoff_standard-test-report_custody_2_a780e973c31e": {
         "$ref": "./components/examples/route_confirm_confirmation_sample-handoff_standard-test-report_custody_2_a780e973c31e.json"
       },
+      "route_list_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1_4ecae83ed447": {
+        "$ref": "./components/examples/route_list_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1_4ecae83ed447.json"
+      },
+      "route_list_rfp_testing-inquiry_standard-test-report-testing-qualification_qualify_2_001af6fbd4a6": {
+        "$ref": "./components/examples/route_list_rfp_testing-inquiry_standard-test-report-testing-qualification_qualify_2_001af6fbd4a6.json"
+      },
       "route_open_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1_284a4fa0b615": {
         "$ref": "./components/examples/route_open_rfp_testing-inquiry_disputed-retest-flow-testing-qualification_qualify_1_284a4fa0b615.json"
       },
@@ -267,14 +273,17 @@
       }
     },
     "schemas": {
-      "ErrorResponse": {
-        "$ref": "./components/schemas/ErrorResponse.json"
+      "ApiRoot": {
+        "$ref": "./components/schemas/ApiRoot.json"
       },
       "HALLink": {
         "$ref": "./components/schemas/HALLink.json"
       },
       "HALLinks": {
         "$ref": "./components/schemas/HALLinks.json"
+      },
+      "ProblemDetails": {
+        "$ref": "./components/schemas/ProblemDetails.json"
       },
       "confirmation_lab-test": {
         "$ref": "./components/schemas/confirmation_lab-test.json"
@@ -308,20 +317,18 @@
       },
       "rfp_testing-inquiry": {
         "$ref": "./components/schemas/rfp_testing-inquiry.json"
+      },
+      "rfp_testing-inquiryCollection": {
+        "$ref": "./components/schemas/rfp_testing-inquiryCollection.json"
+      },
+      "rfp_testing-inquirySummary": {
+        "$ref": "./components/schemas/rfp_testing-inquirySummary.json"
       }
     },
     "securitySchemes": {
-      "ActorHeader": {
-        "description": "Subject asserted by a trusted gateway or test fixture.",
-        "in": "header",
-        "name": "x-evidence-actor",
-        "type": "apiKey"
-      },
-      "RoleHeader": {
-        "description": "Role asserted by a trusted gateway or test fixture.",
-        "in": "header",
-        "name": "x-evidence-role",
-        "type": "apiKey"
+      "BearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -332,6 +339,9 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/": {
+      "$ref": "./paths/root-8a5edab28263.json"
+    },
     "/lab-test-confirmations/{labTestConfirmationId}": {
       "$ref": "./paths/lab-test-confirmations--labTestConfirmationId.json"
     },
@@ -402,39 +412,19 @@
   "tags": [
     {
       "description": "发起征询与提交方案。",
-      "name": "flow:pre_contract",
-      "x-displayName": "签约前征询与提案"
+      "name": "flow:pre_contract"
     },
     {
       "description": "签署契约，确立双方权责。",
-      "name": "flow:signing",
-      "x-displayName": "契约签署"
+      "name": "flow:signing"
     },
     {
       "description": "发起履约请求与登记确认凭证。",
-      "name": "flow:fulfillment",
-      "x-displayName": "正常履约"
+      "name": "flow:fulfillment"
     },
     {
       "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
-    }
-  ],
-  "x-tagGroups": [
-    {
-      "name": "正常业务流（Primary Flow）",
-      "tags": [
-        "flow:pre_contract",
-        "flow:signing",
-        "flow:fulfillment"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
-      ]
+      "name": "flow:queries"
     }
   ]
 }

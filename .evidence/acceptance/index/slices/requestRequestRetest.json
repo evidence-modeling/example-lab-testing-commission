@@ -37,9 +37,9 @@
       "routeId": "route.request.6a5c8a15-f655-55c5-a295-2add0a454156",
       "operation": ".evidence/delivery/release/paths/test-commissions--contractId--retest.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_retest.json"
       ]
     },
@@ -47,9 +47,9 @@
       "routeId": "route.read.6a5c8a15-f655-55c5-a295-2add0a454156",
       "operation": ".evidence/delivery/release/paths/retest-requests--retestRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_retest.json"
       ]
     },
@@ -123,6 +123,7 @@
       "self",
       "curies",
       "ev:contract",
+      "status",
       "ev:confirmations",
       "ev:result",
       "ev:confirm-retest"

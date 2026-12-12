@@ -146,6 +146,7 @@
         "/testing-offers"
       ],
       "routes": [
+        "route.list.ce85d33e-f6f0-5987-a4f0-82992b782da9",
         "route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9",
         "route.propose.16b25794-b3ee-5899-ae02-08cf03290850",
         "route.read-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3",

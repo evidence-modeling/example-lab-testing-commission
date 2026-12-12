@@ -24,8 +24,9 @@
         "apiKeyHeader": "X-API-Key",
         "publicReadContexts": [],
         "roleHeader": "x-evidence-role",
-        "scheme": "header"
-      }
+        "scheme": "bearer"
+      },
+      "curieHrefTemplate": "https://evidence.local/rels/{rel}"
     },
     "flows": [
       {
@@ -67,7 +68,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -100,6 +102,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -108,7 +111,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -209,7 +213,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -242,6 +247,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -250,7 +256,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -351,7 +358,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -384,6 +392,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -392,7 +401,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -482,7 +492,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -576,7 +587,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -663,7 +675,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -759,7 +772,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -800,7 +814,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -862,7 +877,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -961,7 +977,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1005,7 +1022,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1072,7 +1090,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -1168,7 +1187,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1221,7 +1241,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -1254,6 +1275,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -1262,7 +1284,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1352,7 +1375,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1446,7 +1470,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1533,7 +1558,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1629,7 +1655,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1670,7 +1697,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1732,7 +1760,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -1831,7 +1860,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1875,7 +1905,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1962,7 +1993,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2063,7 +2095,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -2096,6 +2129,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -2104,7 +2138,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2119,7 +2154,8 @@
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
               "$.code": "guard.rejected",
-              "$.failedRuleRef": "rule.qualification-required"
+              "$.failedRuleRef": "rule.qualification-required",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -2198,7 +2234,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -2231,6 +2268,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -2239,7 +2277,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2329,7 +2368,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2423,7 +2463,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2510,7 +2551,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2606,7 +2648,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2647,7 +2690,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2662,7 +2706,8 @@
             "asOf": "2026-09-02T11:00:00Z",
             "assertions": {
               "$.code": "guard.rejected",
-              "$.failedRuleRef": "rule.custody-before-test"
+              "$.failedRuleRef": "rule.custody-before-test",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -2737,7 +2782,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -2770,6 +2816,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -2778,7 +2825,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2868,7 +2916,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2962,7 +3011,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3049,7 +3099,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3145,7 +3196,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3186,7 +3238,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3248,7 +3301,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -3347,7 +3401,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3391,7 +3446,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3406,7 +3462,8 @@
             "asOf": "2026-09-08T09:00:00Z",
             "assertions": {
               "$.code": "guard.rejected",
-              "$.failedRuleRef": "rule.retest-with-original-sample"
+              "$.failedRuleRef": "rule.retest-with-original-sample",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -3455,7 +3512,8 @@
             "actingRoleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
             "asOf": "2026-09-01T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -3499,7 +3557,10 @@
           {
             "actingRoleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
             "asOf": "2026-09-01T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
             "dependencies": [],
@@ -3547,7 +3608,10 @@
             "actingRoleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
             "asOf": "2026-09-01T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/method",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -3591,7 +3655,10 @@
             "actingRoleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
             "asOf": "2026-09-01T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -3666,7 +3733,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -3681,7 +3749,10 @@
           {
             "actingRoleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
             "asOf": "2026-09-01T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
             "dependencies": [
@@ -3704,7 +3775,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3763,7 +3835,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -3796,6 +3869,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -3804,7 +3878,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3818,7 +3893,8 @@
             "actingRoleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -3896,7 +3972,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -3929,6 +4006,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -3937,7 +4015,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3950,7 +4029,10 @@
           {
             "actingRoleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
             "asOf": "2026-09-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
             "dependencies": [
@@ -4032,7 +4114,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4065,6 +4148,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4073,7 +4157,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4087,7 +4172,10 @@
             "actingRoleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/approved",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -4164,7 +4252,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4197,6 +4286,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4205,7 +4295,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4219,7 +4310,10 @@
             "actingRoleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -4298,7 +4392,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4331,6 +4426,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4339,7 +4435,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4400,7 +4497,10 @@
           {
             "actingRoleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
             "asOf": "2026-09-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
             "dependencies": [
@@ -4423,7 +4523,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4482,7 +4583,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4515,6 +4617,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4523,7 +4626,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4613,7 +4717,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4627,7 +4732,8 @@
             "actingRoleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
             "asOf": "2026-09-01T11:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -4702,7 +4808,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4735,6 +4842,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4743,7 +4851,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4833,7 +4942,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4846,7 +4956,10 @@
           {
             "actingRoleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
             "asOf": "2026-09-01T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
             "dependencies": [
@@ -4928,7 +5041,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4961,6 +5075,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -4969,7 +5084,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5059,7 +5175,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5073,7 +5190,10 @@
             "actingRoleRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
             "asOf": "2026-09-01T11:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/sample_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
@@ -5150,7 +5270,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -5183,6 +5304,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -5191,7 +5313,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5281,7 +5404,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5343,7 +5467,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-01T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -5369,7 +5496,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5428,7 +5556,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -5461,6 +5590,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -5469,7 +5599,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5559,7 +5690,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5653,7 +5785,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5667,7 +5800,8 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-02T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -5742,7 +5876,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -5775,6 +5910,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -5783,7 +5919,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5873,7 +6010,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5967,7 +6105,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5980,7 +6119,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -6059,7 +6201,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -6092,6 +6235,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -6100,7 +6244,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6190,7 +6335,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6284,7 +6430,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6298,7 +6445,10 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -6375,7 +6525,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -6408,6 +6559,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -6416,7 +6568,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6506,7 +6659,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6600,7 +6754,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6658,7 +6813,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -6681,7 +6839,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6740,7 +6899,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -6773,6 +6933,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -6781,7 +6942,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6871,7 +7033,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6965,7 +7128,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7024,7 +7188,8 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -7099,7 +7264,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -7132,6 +7298,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -7140,7 +7307,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7230,7 +7398,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7324,7 +7493,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7411,7 +7581,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7425,7 +7596,8 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -7502,7 +7674,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -7535,6 +7708,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -7543,7 +7717,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7633,7 +7808,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7727,7 +7903,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7814,7 +7991,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7827,7 +8005,10 @@
           {
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-02T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -7908,7 +8089,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -7941,6 +8123,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -7949,7 +8132,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8039,7 +8223,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8133,7 +8318,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8220,7 +8406,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8234,7 +8421,10 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-02T10:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/seal_ref",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -8309,7 +8499,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -8342,6 +8533,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -8350,7 +8542,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8440,7 +8633,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8534,7 +8728,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8621,7 +8816,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8635,7 +8831,10 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-02T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/sample_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -8713,7 +8912,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -8746,6 +8946,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -8754,7 +8955,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8844,7 +9046,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8938,7 +9141,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9025,7 +9229,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9087,7 +9292,10 @@
           {
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-02T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -9110,7 +9318,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9169,7 +9378,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -9202,6 +9412,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -9210,7 +9421,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9300,7 +9512,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9394,7 +9607,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9481,7 +9695,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9544,7 +9759,8 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-02T10:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -9621,7 +9837,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -9654,6 +9871,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -9662,7 +9880,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9752,7 +9971,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9846,7 +10066,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9933,7 +10154,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10029,7 +10251,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10070,7 +10293,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10084,7 +10308,8 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-02T11:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -10159,7 +10384,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -10192,6 +10418,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -10200,7 +10427,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10290,7 +10518,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10384,7 +10613,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10471,7 +10701,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10567,7 +10798,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10608,7 +10840,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10621,7 +10854,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -10700,7 +10936,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -10733,6 +10970,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -10741,7 +10979,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10831,7 +11070,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10925,7 +11165,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11012,7 +11253,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11108,7 +11350,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11149,7 +11392,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11163,7 +11407,10 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T11:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -11240,7 +11487,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -11273,6 +11521,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -11281,7 +11530,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11371,7 +11621,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11465,7 +11716,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11552,7 +11804,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11648,7 +11901,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11689,7 +11943,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11742,7 +11997,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -11758,7 +12014,8 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-06T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -11835,7 +12092,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -11868,6 +12126,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -11876,7 +12135,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11966,7 +12226,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12060,7 +12321,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12147,7 +12409,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12243,7 +12506,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12284,7 +12548,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12337,7 +12602,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -12352,7 +12618,10 @@
           {
             "actingRoleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
             "asOf": "2026-09-06T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -12433,7 +12702,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -12466,6 +12736,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -12474,7 +12745,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12564,7 +12836,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12658,7 +12931,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12745,7 +13019,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12841,7 +13116,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12882,7 +13158,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12935,7 +13212,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -12950,7 +13228,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -12973,7 +13254,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13032,7 +13314,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -13065,6 +13348,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -13073,7 +13357,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13163,7 +13448,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13257,7 +13543,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13344,7 +13631,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13440,7 +13728,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13481,7 +13770,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13534,7 +13824,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -13550,7 +13841,10 @@
             "actingRoleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
             "asOf": "2026-09-06T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/report_digest",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -13626,7 +13920,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -13659,6 +13954,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -13667,7 +13963,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13757,7 +14054,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13851,7 +14149,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13938,7 +14237,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14034,7 +14334,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14075,7 +14376,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14128,7 +14430,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -14144,7 +14447,10 @@
             "actingRoleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
             "asOf": "2026-09-06T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/sample_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -14222,7 +14528,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -14255,6 +14562,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -14263,7 +14571,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14353,7 +14662,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14447,7 +14757,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14534,7 +14845,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14630,7 +14942,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14671,7 +14984,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14724,7 +15038,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -14740,7 +15055,8 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-02T11:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -14815,7 +15131,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -14848,6 +15165,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -14856,7 +15174,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14946,7 +15265,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15040,7 +15360,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15127,7 +15448,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15223,7 +15545,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15264,7 +15587,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15326,7 +15650,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -15391,7 +15716,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-06T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -15415,7 +15743,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15474,7 +15803,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -15507,6 +15837,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -15515,7 +15846,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15605,7 +15937,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15699,7 +16032,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15786,7 +16120,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15882,7 +16217,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15923,7 +16259,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15985,7 +16322,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -16051,7 +16389,8 @@
             "actingRoleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
             "asOf": "2026-09-06T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -16128,7 +16467,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -16161,6 +16501,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -16169,7 +16510,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16259,7 +16601,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16353,7 +16696,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16440,7 +16784,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16536,7 +16881,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16577,7 +16923,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16639,7 +16986,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -16738,7 +17086,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16782,7 +17131,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16796,7 +17146,8 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-08T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -16874,7 +17225,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -16907,6 +17259,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -16915,7 +17268,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17005,7 +17359,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17099,7 +17454,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17186,7 +17542,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17282,7 +17639,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17323,7 +17681,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17385,7 +17744,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -17484,7 +17844,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17528,7 +17889,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17542,7 +17904,8 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-06T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -17617,7 +17980,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -17650,6 +18014,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -17658,7 +18023,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17748,7 +18114,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17842,7 +18209,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17929,7 +18297,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18025,7 +18394,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18066,7 +18436,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18128,7 +18499,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -18227,7 +18599,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18271,7 +18644,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18284,7 +18658,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-08T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -18366,7 +18743,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -18399,6 +18777,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -18407,7 +18786,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18497,7 +18877,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18591,7 +18972,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18678,7 +19060,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18774,7 +19157,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18815,7 +19199,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18877,7 +19262,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -18976,7 +19362,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19020,7 +19407,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19033,7 +19421,10 @@
           {
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-06T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -19112,7 +19503,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -19145,6 +19537,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -19153,7 +19546,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19243,7 +19637,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19337,7 +19732,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19424,7 +19820,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19520,7 +19917,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19561,7 +19959,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19623,7 +20022,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -19722,7 +20122,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19766,7 +20167,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19780,7 +20182,10 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-08T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/reason",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -19857,7 +20262,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -19890,6 +20296,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -19898,7 +20305,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19988,7 +20396,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20082,7 +20491,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20169,7 +20579,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20265,7 +20676,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20306,7 +20718,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20368,7 +20781,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -20467,7 +20881,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20511,7 +20926,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20525,7 +20941,10 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-08T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -20604,7 +21023,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -20637,6 +21057,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -20645,7 +21066,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20735,7 +21157,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20829,7 +21252,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20916,7 +21340,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21012,7 +21437,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21053,7 +21479,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21115,7 +21542,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -21214,7 +21642,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21258,7 +21687,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21272,7 +21702,10 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-06T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -21349,7 +21782,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -21382,6 +21816,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -21390,7 +21825,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21480,7 +21916,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21574,7 +22011,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21661,7 +22099,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21757,7 +22196,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21798,7 +22238,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21860,7 +22301,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -21959,7 +22401,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22003,7 +22446,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22061,7 +22505,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -22077,7 +22522,8 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-12T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -22154,7 +22600,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -22187,6 +22634,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -22195,7 +22643,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22285,7 +22734,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22379,7 +22829,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22466,7 +22917,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22562,7 +23014,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22603,7 +23056,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22665,7 +23119,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -22764,7 +23219,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22808,7 +23264,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22866,7 +23323,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -22881,7 +23339,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-08T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -22904,7 +23365,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22963,7 +23425,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -22996,6 +23459,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -23004,7 +23468,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23094,7 +23559,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23188,7 +23654,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23275,7 +23742,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23371,7 +23839,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23412,7 +23881,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23474,7 +23944,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -23573,7 +24044,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23617,7 +24089,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23675,7 +24148,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -23690,7 +24164,10 @@
           {
             "actingRoleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
             "asOf": "2026-09-12T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -23767,7 +24244,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -23800,6 +24278,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -23808,7 +24287,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23898,7 +24378,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23992,7 +24473,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24079,7 +24561,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24175,7 +24658,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24216,7 +24700,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24278,7 +24763,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -24377,7 +24863,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24421,7 +24908,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24479,7 +24967,10 @@
           {
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-06T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -24502,7 +24993,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24561,7 +25053,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -24594,6 +25087,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -24602,7 +25096,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24692,7 +25187,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24786,7 +25282,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24873,7 +25370,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24969,7 +25467,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25010,7 +25509,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25072,7 +25572,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -25171,7 +25672,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25215,7 +25717,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25273,7 +25776,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -25289,7 +25793,10 @@
             "actingRoleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
             "asOf": "2026-09-12T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/report_digest",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -25365,7 +25872,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -25398,6 +25906,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -25406,7 +25915,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25496,7 +26006,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25590,7 +26101,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25677,7 +26189,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25773,7 +26286,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25814,7 +26328,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25876,7 +26391,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -25975,7 +26491,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26019,7 +26536,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26077,7 +26595,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -26093,7 +26612,10 @@
             "actingRoleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
             "asOf": "2026-09-12T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/sample_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -26171,7 +26693,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -26204,6 +26727,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -26212,7 +26736,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26302,7 +26827,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26396,7 +26922,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26483,7 +27010,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26579,7 +27107,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26620,7 +27149,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26682,7 +27212,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -26781,7 +27312,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26825,7 +27357,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26883,7 +27416,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -26899,7 +27433,8 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-08T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -26977,7 +27512,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -27010,6 +27546,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -27018,7 +27555,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27108,7 +27646,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27202,7 +27741,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27289,7 +27829,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27385,7 +27926,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27426,7 +27968,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27488,7 +28031,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -27587,7 +28131,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27631,7 +28176,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27690,7 +28236,8 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-06T10:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -27765,7 +28312,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -27798,6 +28346,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -27806,7 +28355,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27896,7 +28446,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27990,7 +28541,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28077,7 +28629,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28173,7 +28726,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28214,7 +28768,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28276,7 +28831,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -28375,7 +28931,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28419,7 +28976,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28506,7 +29064,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28520,7 +29079,8 @@
             "actingRoleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
             "asOf": "2026-09-06T11:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -28595,7 +29155,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -28628,6 +29189,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -28636,7 +29198,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28726,7 +29289,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28820,7 +29384,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28907,7 +29472,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29003,7 +29569,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29044,7 +29611,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29106,7 +29674,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -29205,7 +29774,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29249,7 +29819,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29316,7 +29887,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -29378,7 +29950,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-12T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -29398,7 +29973,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29457,7 +30033,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -29490,6 +30067,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -29498,7 +30076,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29588,7 +30167,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29682,7 +30262,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29769,7 +30350,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29865,7 +30447,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29906,7 +30489,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29968,7 +30552,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -30067,7 +30652,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30111,7 +30697,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30198,7 +30785,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30211,7 +30799,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-06T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -30287,7 +30878,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -30320,6 +30912,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -30328,7 +30921,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30418,7 +31012,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30512,7 +31107,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30599,7 +31195,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30695,7 +31292,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30736,7 +31334,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30798,7 +31397,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -30897,7 +31497,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30941,7 +31542,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31028,7 +31630,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31042,7 +31645,10 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-06T11:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/original_report_digest",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -31119,7 +31725,8 @@
             "ref": "disputed-retest-flow-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -31152,6 +31759,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -31160,7 +31768,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31250,7 +31859,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31344,7 +31954,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31431,7 +32042,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31527,7 +32139,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31568,7 +32181,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31630,7 +32244,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -31729,7 +32344,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31773,7 +32389,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31840,7 +32457,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.retest",
@@ -31903,7 +32521,8 @@
             "actingRoleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60",
             "asOf": "2026-09-12T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -31980,7 +32599,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -32013,6 +32633,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -32021,7 +32642,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32111,7 +32733,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32205,7 +32828,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32292,7 +32916,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32388,7 +33013,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32429,7 +33055,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32491,7 +33118,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -32590,7 +33218,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32634,7 +33263,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32721,7 +33351,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32775,7 +33406,10 @@
           {
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-06T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
             "dependencies": [
@@ -32795,7 +33429,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32854,7 +33489,8 @@
             "ref": "standard-test-report-testing-qualification#qualify",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -32887,6 +33523,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-testing-offer"
             ],
             "responseSchemaRef": "rfp.testing-inquiry",
@@ -32895,7 +33532,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32985,7 +33623,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33079,7 +33718,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33166,7 +33806,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33262,7 +33903,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33303,7 +33945,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33365,7 +34008,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:contract"
+              "ev:contract",
+              "status"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "request.lab-test",
@@ -33464,7 +34108,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33508,7 +34153,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33595,7 +34241,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33650,7 +34297,8 @@
             "actingRoleRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
             "asOf": "2026-09-06T11:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
@@ -33924,6 +34572,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -33966,6 +34617,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -34068,6 +34725,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -34110,6 +34770,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -34202,6 +34868,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -34244,6 +34913,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -34352,6 +35027,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -34394,6 +35072,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -34491,6 +35175,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -34533,6 +35220,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -34631,6 +35324,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -34673,6 +35369,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -34776,6 +35478,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -34818,6 +35523,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -34920,6 +35631,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -34962,6 +35676,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -35064,6 +35784,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -35106,6 +35829,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -35218,6 +35947,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -35260,6 +35992,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -35362,6 +36100,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -35404,6 +36145,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },

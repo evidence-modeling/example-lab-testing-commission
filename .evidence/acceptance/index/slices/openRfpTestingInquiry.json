@@ -17,9 +17,9 @@
       "routeId": "route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9",
       "operation": ".evidence/delivery/release/paths/testing-inquiries.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/rfp_testing-inquiry.json"
       ]
     },
@@ -27,9 +27,9 @@
       "routeId": "route.read.ce85d33e-f6f0-5987-a4f0-82992b782da9",
       "operation": ".evidence/delivery/release/paths/testing-inquiries--inquiryId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/rfp_testing-inquiry.json"
       ]
     },
@@ -86,6 +86,7 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "collection",
       "ev:propose-testing-offer",
       "ev:proposals"
     ],

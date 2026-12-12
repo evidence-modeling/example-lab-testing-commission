@@ -13,6 +13,9 @@
       "self": {
         "href": "/lab-test-confirmations/{labTestConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-09-06T09:00:00Z",

@@ -23,11 +23,15 @@
       ],
       "ev:request-lab-test": {
         "href": "/test-commissions/{contractId}/lab-test",
-        "templated": true
+        "templated": true,
+        "title": "发起合规检测申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-09-02T10:00:00Z",

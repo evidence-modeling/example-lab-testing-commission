@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: dc6b4031-77aa-521b-a5d6-6f9d9ae24848
-  x-evidence-actor: primary
+  Authorization: Bearer {{auth_primary_d22e81593fc5dc5a}}
   x-evidence-asof: {{asOf_10}}
 }
 

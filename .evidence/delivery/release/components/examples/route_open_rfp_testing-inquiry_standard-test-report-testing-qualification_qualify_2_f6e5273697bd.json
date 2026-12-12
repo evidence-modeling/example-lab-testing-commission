@@ -3,6 +3,9 @@
   "summary": "standard-test-report-testing-qualification#qualify",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/testing-inquiries"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -17,11 +20,15 @@
       },
       "ev:propose-testing-offer": {
         "href": "/testing-inquiries/{inquiryId}/testing-offer",
-        "templated": true
+        "templated": true,
+        "title": "提交资质及检测项确认，回应检测资质征询"
       },
       "self": {
         "href": "/testing-inquiries/{inquiryId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-09-02T09:00:00Z",

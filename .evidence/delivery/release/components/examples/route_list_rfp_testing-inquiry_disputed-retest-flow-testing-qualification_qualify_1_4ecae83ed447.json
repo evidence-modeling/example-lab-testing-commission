@@ -1,0 +1,62 @@
+{
+  "description": "委托单位归档有效资质并提交电气安全检测项目和样品编号。",
+  "summary": "disputed-retest-flow-testing-qualification#qualify",
+  "value": {
+    "_embedded": {
+      "ev:testing-inquiries": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/testing-inquiries/{inquiryId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "expired_at": "2026-09-02T09:00:00Z",
+          "id": "disputed-retest-flow-qualify",
+          "method": "electrical-safety",
+          "qualification_ref": "qualification-2030",
+          "sample_id": "fixture-unit-2030",
+          "started_at": "2026-09-01T09:00:00Z"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "first": {
+        "href": "/testing-inquiries?offset=0&limit=20"
+      },
+      "last": {
+        "href": "/testing-inquiries?offset=0&limit=20"
+      },
+      "search": {
+        "href": "/testing-inquiries{?offset,limit}",
+        "templated": true
+      },
+      "self": {
+        "href": "/testing-inquiries"
+      },
+      "start": {
+        "href": "/"
+      }
+    },
+    "limit": 20,
+    "offset": 0,
+    "total": 1
+  }
+}

@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: b1995222-aa53-5624-a792-7c50f0e1c871
-  x-evidence-actor: primary
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
   x-evidence-asof: {{asOf_8}}
 }
 
@@ -88,6 +87,10 @@ tests {
   });
   test("HAL link ev:contract", function () {
     const value = res.body?._links?.["ev:contract"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link status", function () {
+    const value = res.body?._links?.["status"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("HAL link ev:confirm-retest is absent", function () {

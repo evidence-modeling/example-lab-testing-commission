@@ -23,15 +23,20 @@
       ],
       "ev:request-report-delivery": {
         "href": "/test-commissions/{contractId}/report-delivery",
-        "templated": true
+        "templated": true,
+        "title": "发起报告签收申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-retest": {
         "href": "/test-commissions/{contractId}/retest",
-        "templated": true
+        "templated": true,
+        "title": "发起异议复检申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/lab-test-confirmations/{labTestConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-09-06T09:00:00Z",

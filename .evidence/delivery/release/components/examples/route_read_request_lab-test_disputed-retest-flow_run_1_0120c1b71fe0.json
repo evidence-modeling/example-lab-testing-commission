@@ -12,7 +12,8 @@
       ],
       "ev:confirm-lab-test": {
         "href": "/test-commissions/{contractId}/lab-test/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记签发检测报告"
       },
       "ev:confirmations": [
         {
@@ -33,6 +34,9 @@
       "self": {
         "href": "/lab-test-requests/{labTestRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-09-09T11:00:00Z",

@@ -12,7 +12,8 @@
       ],
       "ev:confirm-retest": {
         "href": "/test-commissions/{contractId}/retest/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记签发复检报告"
       },
       "ev:confirmations": [
         {
@@ -31,6 +32,13 @@
         "templated": true
       },
       "self": {
+        "href": "/retest-requests/{retestRequestId}",
+        "templated": true
+      },
+      "start": {
+        "href": "/"
+      },
+      "status": {
         "href": "/retest-requests/{retestRequestId}",
         "templated": true
       }

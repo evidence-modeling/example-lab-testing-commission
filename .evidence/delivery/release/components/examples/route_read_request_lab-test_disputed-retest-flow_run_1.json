@@ -13,6 +13,9 @@
       "self": {
         "href": "/lab-test-requests/{labTestRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-09-09T11:00:00Z",

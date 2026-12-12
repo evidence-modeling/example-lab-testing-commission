@@ -13,6 +13,9 @@
       "self": {
         "href": "/test-commissions/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "id": "standard-test-report-agreement",

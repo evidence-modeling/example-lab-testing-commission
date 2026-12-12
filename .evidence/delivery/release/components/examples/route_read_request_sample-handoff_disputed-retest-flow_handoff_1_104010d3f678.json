@@ -12,7 +12,8 @@
       ],
       "ev:confirm-sample-handoff": {
         "href": "/test-commissions/{contractId}/sample-handoff/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记采样交接凭证"
       },
       "ev:confirmations": [
         {
@@ -33,6 +34,9 @@
       "self": {
         "href": "/sample-handoff-requests/{sampleHandoffRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-09-03T09:00:00Z",

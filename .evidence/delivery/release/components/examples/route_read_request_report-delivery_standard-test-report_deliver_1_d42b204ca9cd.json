@@ -12,7 +12,8 @@
       ],
       "ev:confirm-report-delivery": {
         "href": "/test-commissions/{contractId}/report-delivery/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记报告签收回执"
       },
       "ev:confirmations": [
         {
@@ -33,6 +34,9 @@
       "self": {
         "href": "/report-delivery-requests/{reportDeliveryRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-09-07T10:00:00Z",

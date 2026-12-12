@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: b1995222-aa53-5624-a792-7c50f0e1c871
-  x-evidence-actor: primary
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
   x-evidence-asof: {{asOf_11}}
 }
 
@@ -27,6 +26,15 @@ body:json {
 assert {
   res.status: eq 422
   res.body?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.pointer: eq "/original_report_digest"
+  res.body?.status: eq 422
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
 }
 
 settings {

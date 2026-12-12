@@ -23,11 +23,15 @@
       },
       "ev:sign-test-commission": {
         "href": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
-        "templated": true
+        "templated": true,
+        "title": "接受资质及检测项确认并签署合规检测委托协议"
       },
       "self": {
         "href": "/testing-offers/{testingOfferId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "approved": true,
