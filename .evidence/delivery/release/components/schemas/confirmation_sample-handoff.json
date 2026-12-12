@@ -55,20 +55,24 @@
       "description": "确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "确认时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "sample_id": {
       "description": "样品编号",
       "readOnly": true,
+      "title": "样品编号",
       "type": "string"
     },
     "seal_ref": {
       "description": "样品封签编号",
+      "title": "样品封签编号",
       "type": "string"
     }
   },

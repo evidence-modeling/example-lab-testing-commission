@@ -272,10 +272,12 @@
             "properties": {
               "report_digest": {
                 "description": "签发报告摘要",
+                "title": "签发报告摘要",
                 "type": "string"
               },
               "report_ref": {
                 "description": "报告档案编号",
+                "title": "报告档案编号",
                 "type": "string"
               }
             },

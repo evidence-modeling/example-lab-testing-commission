@@ -32,16 +32,19 @@
       "description": "确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "确认时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "original_report_digest": {
       "description": "已签收的原报告摘要",
       "readOnly": true,
+      "title": "已签收的原报告摘要",
       "type": "string"
     }
   },

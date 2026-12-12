@@ -59,29 +59,35 @@
       "description": "截至时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "截至时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "method": {
       "description": "检测项目",
+      "title": "检测项目",
       "type": "string"
     },
     "qualification_ref": {
       "description": "有效资质归档编号",
+      "title": "有效资质归档编号",
       "type": "string"
     },
     "sample_id": {
       "description": "样品编号",
+      "title": "样品编号",
       "type": "string"
     },
     "started_at": {
       "description": "提交时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "提交时间",
       "type": "string"
     }
   },

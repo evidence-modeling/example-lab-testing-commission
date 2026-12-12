@@ -210,14 +210,17 @@
             "properties": {
               "method": {
                 "description": "检测项目",
+                "title": "检测项目",
                 "type": "string"
               },
               "qualification_ref": {
                 "description": "有效资质归档编号",
+                "title": "有效资质归档编号",
                 "type": "string"
               },
               "sample_id": {
                 "description": "样品编号",
+                "title": "样品编号",
                 "type": "string"
               }
             },

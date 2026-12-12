@@ -189,10 +189,12 @@
             "properties": {
               "approved": {
                 "description": "资质是否通过",
+                "title": "资质是否通过",
                 "type": "boolean"
               },
               "verified_qualification_ref": {
                 "description": "复核的资质编号",
+                "title": "复核的资质编号",
                 "type": "string"
               }
             },

@@ -266,10 +266,12 @@
             "properties": {
               "report_digest": {
                 "description": "复检报告摘要",
+                "title": "复检报告摘要",
                 "type": "string"
               },
               "report_ref": {
                 "description": "复检报告档案编号",
+                "title": "复检报告档案编号",
                 "type": "string"
               }
             },

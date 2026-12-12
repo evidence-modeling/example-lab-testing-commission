@@ -272,6 +272,7 @@
             "properties": {
               "seal_ref": {
                 "description": "样品封签编号",
+                "title": "样品封签编号",
                 "type": "string"
               }
             },

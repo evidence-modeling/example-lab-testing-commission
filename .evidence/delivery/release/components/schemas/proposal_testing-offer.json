@@ -55,27 +55,32 @@
     },
     "approved": {
       "description": "资质是否通过",
+      "title": "资质是否通过",
       "type": "boolean"
     },
     "expired_at": {
       "description": "截至时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "截至时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "started_at": {
       "description": "提交时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "提交时间",
       "type": "string"
     },
     "verified_qualification_ref": {
       "description": "复核的资质编号",
+      "title": "复核的资质编号",
       "type": "string"
     }
   },

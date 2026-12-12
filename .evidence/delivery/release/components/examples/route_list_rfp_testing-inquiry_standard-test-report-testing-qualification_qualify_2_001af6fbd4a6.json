@@ -23,7 +23,6 @@
           },
           "expired_at": "2026-09-02T09:00:00Z",
           "id": "standard-test-report-qualify",
-          "method": "electrical-safety",
           "qualification_ref": "qualification-2030",
           "sample_id": "fixture-unit-2030",
           "started_at": "2026-09-01T09:00:00Z"

@@ -183,10 +183,12 @@
             "properties": {
               "reason": {
                 "description": "复检理由",
+                "title": "复检理由",
                 "type": "string"
               },
               "sample_id": {
                 "description": "样品编号",
+                "title": "样品编号",
                 "type": "string"
               }
             },

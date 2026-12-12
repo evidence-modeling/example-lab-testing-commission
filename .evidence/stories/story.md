@@ -13,20 +13,19 @@
 
 ## 合规检测委托协议
 
+<a id="story-disputed-retest-flow"></a>
+
 ### 委托方在异议窗口内复检并追溯原报告
 
-<details>
-<summary>前置事实摘要</summary>
-
-- 委托方在异议窗口内复检并追溯原报告：检测资质初审 · 资质及检测项确认
-
-</details>
+**端到端旅程** [委托方在异议窗口内复检并追溯原报告](journeys.md#journey-disputed-retest-flow)
 
 **业务目标**：逐步核对委托方在异议窗口内复检并追溯原报告中的单据流转、经办责任与履约依据。
 
 #### 1. 资质申报方签署《合规检测委托协议》
 
 2026年9月1日 11:00 UTC · 资质申报方（设备委托单位） → 资质审核员（认证检测机构）
+
+[`sign-from-proposal.testing-offerContractTestCommission`](../delivery/release/paths/testing-inquiries--inquiryId--testing-offer--test-commissions.json#/post) · `ev:sign-test-commission`
 
 
 双方签署检测委托，项目及样品编号不允许客户端改写。
@@ -43,6 +42,8 @@
 
 2026年9月2日 09:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
+[`requestRequestSampleHandoff`](../delivery/release/paths/test-commissions--contractId--sample-handoff.json#/post) · `ev:request-sample-handoff`
+
 - **承接第 1 步**：资质申报方签署《合规检测委托协议》
 
 委托方提交待检电气设备，申请采样交接。
@@ -57,6 +58,8 @@
 #### 3. 实验室确认《采样交接凭证》
 
 2026年9月2日 10:00 UTC · 实验室（认证检测机构） → 委托方（设备委托单位）
+
+[`confirmConfirmationSampleHandoff`](../delivery/release/paths/test-commissions--contractId--sample-handoff--confirmation.json#/post) · `ev:confirm-sample-handoff`
 
 - **承接第 2 步**：委托方发起《采样交接申请》
 
@@ -74,6 +77,8 @@
 
 2026年9月2日 11:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
+[`requestRequestLabTest`](../delivery/release/paths/test-commissions--contractId--lab-test.json#/post) · `ev:request-lab-test`
+
 - **承接第 3 步**：实验室确认《采样交接凭证》
 
 检测申请受理后返回 202，样品进入七天检测窗口。
@@ -88,6 +93,8 @@
 #### 5. 实验室回调网关确认《签发检测报告》
 
 2026年9月6日 09:00 UTC · 实验室回调网关 → 委托方（设备委托单位）
+
+[`confirmConfirmationLabTest`](../delivery/release/paths/test-commissions--contractId--lab-test--confirmation.json#/post) · `ev:confirm-lab-test`
 
 - **承接第 4 步**：委托方发起《合规检测申请》
 
@@ -106,6 +113,8 @@
 
 2026年9月8日 09:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
+[`requestRequestRetest`](../delivery/release/paths/test-commissions--contractId--retest.json#/post) · `ev:request-retest`
+
 - **承接第 5 步**：实验室回调网关确认《签发检测报告》
 
 委托方在七天内提出读数异议并引用原封签样品。
@@ -123,6 +132,8 @@
 
 2026年9月12日 09:00 UTC · 实验室回调网关 → 委托方（设备委托单位）
 
+[`confirmConfirmationRetest`](../delivery/release/paths/test-commissions--contractId--retest--confirmation.json#/post) · `ev:confirm-retest`
+
 - **承接第 6 步**：委托方发起《异议复检申请》
 
 网关提交独立复检报告，记录原报告摘要及同一件样品编号。
@@ -135,20 +146,19 @@
 - 样品编号：fixture\-unit\-2030（按「复检报告沿用初检样品编号」自动核算）
 - 原报告摘要：sha256\-31741c5f3ff05834349a6ac166101a595c4405502c26c98e2a3c5de869f7bc1a（按「新报告归档被复检的原报告摘要，不覆盖原件」自动核算）
 
+<a id="story-standard-test-report"></a>
+
 ### 采样交接后异步签发合规检测报告
 
-<details>
-<summary>前置事实摘要</summary>
-
-- 采样交接后异步签发合规检测报告：检测资质初审 · 资质及检测项确认
-
-</details>
+**端到端旅程** [采样交接后异步签发合规检测报告](journeys.md#journey-standard-test-report)
 
 **业务目标**：逐步核对采样交接后异步签发合规检测报告中的单据流转、经办责任与履约依据。
 
 #### 1. 资质申报方签署《合规检测委托协议》
 
 2026年9月1日 11:00 UTC · 资质申报方（设备委托单位） → 资质审核员（认证检测机构）
+
+[`sign-from-proposal.testing-offerContractTestCommission`](../delivery/release/paths/testing-inquiries--inquiryId--testing-offer--test-commissions.json#/post) · `ev:sign-test-commission`
 
 
 双方签署检测委托，项目及样品编号不允许客户端改写。
@@ -165,6 +175,8 @@
 
 2026年9月2日 09:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
+[`requestRequestSampleHandoff`](../delivery/release/paths/test-commissions--contractId--sample-handoff.json#/post) · `ev:request-sample-handoff`
+
 - **承接第 1 步**：资质申报方签署《合规检测委托协议》
 
 委托方提交待检电气设备，申请采样交接。
@@ -179,6 +191,8 @@
 #### 3. 实验室确认《采样交接凭证》
 
 2026年9月2日 10:00 UTC · 实验室（认证检测机构） → 委托方（设备委托单位）
+
+[`confirmConfirmationSampleHandoff`](../delivery/release/paths/test-commissions--contractId--sample-handoff--confirmation.json#/post) · `ev:confirm-sample-handoff`
 
 - **承接第 2 步**：委托方发起《采样交接申请》
 
@@ -196,6 +210,8 @@
 
 2026年9月2日 11:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
+[`requestRequestLabTest`](../delivery/release/paths/test-commissions--contractId--lab-test.json#/post) · `ev:request-lab-test`
+
 - **承接第 3 步**：实验室确认《采样交接凭证》
 
 检测申请受理后返回 202，样品进入七天检测窗口。
@@ -210,6 +226,8 @@
 #### 5. 实验室回调网关确认《签发检测报告》
 
 2026年9月6日 09:00 UTC · 实验室回调网关 → 委托方（设备委托单位）
+
+[`confirmConfirmationLabTest`](../delivery/release/paths/test-commissions--contractId--lab-test--confirmation.json#/post) · `ev:confirm-lab-test`
 
 - **承接第 4 步**：委托方发起《合规检测申请》
 
@@ -228,6 +246,8 @@
 
 2026年9月6日 10:00 UTC · 实验室（认证检测机构） → 委托方（设备委托单位）
 
+[`requestRequestReportDelivery`](../delivery/release/paths/test-commissions--contractId--report-delivery.json#/post) · `ev:request-report-delivery`
+
 - **承接第 5 步**：实验室回调网关确认《签发检测报告》
 
 实验室申请委托方签收正式报告。
@@ -243,6 +263,8 @@
 
 2026年9月6日 11:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
+[`confirmConfirmationReportDelivery`](../delivery/release/paths/test-commissions--contractId--report-delivery--confirmation.json#/post) · `ev:confirm-report-delivery`
+
 - **承接第 6 步**：实验室发起《报告签收申请》
 
 委托方签收并保留原报告摘要。
@@ -254,13 +276,19 @@
 
 ## 检测资质初审
 
+<a id="story-disputed-retest-flow-testing-qualification"></a>
+
 ### 委托方在异议窗口内复检并追溯原报告：检测资质初审
+
+**端到端旅程** [委托方在异议窗口内复检并追溯原报告](journeys.md#journey-disputed-retest-flow-step-1)
 
 **业务目标**：逐步核对委托方在异议窗口内复检并追溯原报告：检测资质初审中的单据流转、经办责任与履约依据。
 
 #### 1. 资质申报方提出《检测资质征询》
 
 2026年9月1日 09:00 UTC · 资质申报方（设备委托单位） → 资质审核员（认证检测机构）
+
+[`openRfpTestingInquiry`](../delivery/release/paths/testing-inquiries.json#/post) · `ev:open-testing-inquiry`
 
 委托单位归档有效资质并提交电气安全检测项目和样品编号。
 
@@ -277,6 +305,8 @@
 #### 2. 资质审核员出具《资质及检测项确认》
 
 2026年9月1日 10:00 UTC · 资质审核员（认证检测机构） → 资质申报方（设备委托单位）
+
+[`proposeProposalTestingOffer`](../delivery/release/paths/testing-inquiries--inquiryId--testing-offer.json#/post) · `ev:propose-testing-offer`
 
 - **承接第 1 步**：资质申报方提出《检测资质征询》
 
@@ -289,13 +319,19 @@
 - 资质是否通过：是
 - 截至时间：2026年9月2日 10:00 UTC（按「检测项确认当天有效」自动核算）
 
+<a id="story-standard-test-report-testing-qualification"></a>
+
 ### 采样交接后异步签发合规检测报告：检测资质初审
+
+**端到端旅程** [采样交接后异步签发合规检测报告](journeys.md#journey-standard-test-report-step-1)
 
 **业务目标**：逐步核对采样交接后异步签发合规检测报告：检测资质初审中的单据流转、经办责任与履约依据。
 
 #### 1. 资质申报方提出《检测资质征询》
 
 2026年9月1日 09:00 UTC · 资质申报方（设备委托单位） → 资质审核员（认证检测机构）
+
+[`openRfpTestingInquiry`](../delivery/release/paths/testing-inquiries.json#/post) · `ev:open-testing-inquiry`
 
 委托单位归档有效资质并提交电气安全检测项目和样品编号。
 
@@ -312,6 +348,8 @@
 #### 2. 资质审核员出具《资质及检测项确认》
 
 2026年9月1日 10:00 UTC · 资质审核员（认证检测机构） → 资质申报方（设备委托单位）
+
+[`proposeProposalTestingOffer`](../delivery/release/paths/testing-inquiries--inquiryId--testing-offer.json#/post) · `ev:propose-testing-offer`
 
 - **承接第 1 步**：资质申报方提出《检测资质征询》
 

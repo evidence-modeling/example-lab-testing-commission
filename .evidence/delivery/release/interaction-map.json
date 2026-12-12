@@ -1,0 +1,1372 @@
+{
+  "modelId": "lab-testing-commission",
+  "problems": [
+    {
+      "category": "not_found",
+      "code": "route.missing"
+    },
+    {
+      "category": "transient_error",
+      "code": "route.methodNotAllowed"
+    },
+    {
+      "category": "field_validation",
+      "code": "request.malformed"
+    },
+    {
+      "category": "transient_error",
+      "code": "request.notAcceptable"
+    },
+    {
+      "category": "state_conflict",
+      "code": "request.preconditionFailed"
+    },
+    {
+      "category": "auth_required",
+      "code": "auth.unauthenticated"
+    },
+    {
+      "category": "permission_denied",
+      "code": "role.forbidden"
+    },
+    {
+      "category": "not_found",
+      "code": "resource.missing"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.invalid"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.forbiddenField"
+    },
+    {
+      "category": "business_rule",
+      "code": "guard.rejected"
+    },
+    {
+      "category": "business_rule",
+      "code": "invariant.violated"
+    },
+    {
+      "category": "business_rule",
+      "code": "derivation.failed"
+    },
+    {
+      "category": "state_conflict",
+      "code": "state.conflict"
+    },
+    {
+      "category": "state_conflict",
+      "code": "idempotency.conflict"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.missingProvider"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.rejected"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.contractViolation"
+    },
+    {
+      "category": "transient_error",
+      "code": "internal.error"
+    }
+  ],
+  "resources": [
+    {
+      "entityKey": "confirmation.lab-test",
+      "entityRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+      "initialState": "recorded",
+      "label": "签发检测报告",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-report-delivery / requestRequestReportDelivery\n  recorded : ev:request-retest / requestRequestRetest",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-report-delivery",
+              "method": "POST",
+              "operationId": "requestRequestReportDelivery",
+              "path": "/test-commissions/{contractId}/report-delivery",
+              "targetResource": "request.report-delivery",
+              "targetState": "open",
+              "title": "发起报告签收申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-retest",
+              "method": "POST",
+              "operationId": "requestRequestRetest",
+              "path": "/test-commissions/{contractId}/retest",
+              "targetResource": "request.retest",
+              "targetState": "open",
+              "title": "发起异议复检申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestLabTest",
+              "path": "/lab-test-requests/{labTestRequestId}",
+              "targetResource": "request.lab-test",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.report-delivery",
+      "entityRef": "d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+      "initialState": "recorded",
+      "label": "报告签收回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestReportDelivery",
+              "path": "/report-delivery-requests/{reportDeliveryRequestId}",
+              "targetResource": "request.report-delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.retest",
+      "entityRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "initialState": "recorded",
+      "label": "签发复检报告",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestRetest",
+              "path": "/retest-requests/{retestRequestId}",
+              "targetResource": "request.retest",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.sample-handoff",
+      "entityRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "initialState": "recorded",
+      "label": "采样交接凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-lab-test / requestRequestLabTest",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-lab-test",
+              "method": "POST",
+              "operationId": "requestRequestLabTest",
+              "path": "/test-commissions/{contractId}/lab-test",
+              "targetResource": "request.lab-test",
+              "targetState": "open",
+              "title": "发起合规检测申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestSampleHandoff",
+              "path": "/sample-handoff-requests/{sampleHandoffRequestId}",
+              "targetResource": "request.sample-handoff",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.lab-test",
+      "entityRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+      "initialState": "open",
+      "label": "合规检测申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationLabTest\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-lab-test",
+              "method": "POST",
+              "operationId": "confirmConfirmationLabTest",
+              "path": "/test-commissions/{contractId}/lab-test/confirmation",
+              "targetResource": "confirmation.lab-test",
+              "targetState": "recorded",
+              "title": "登记签发检测报告",
+              "transitions": [
+                {
+                  "ruleRef": "rule.report-issued",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.lab-testConfirmationLabTest",
+              "path": "/test-commissions/{contractId}/lab-test/confirmation",
+              "targetResource": "confirmation.lab-test",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationLabTest",
+              "path": "/lab-test-confirmations/{labTestConfirmationId}",
+              "targetResource": "confirmation.lab-test",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.lab-testConfirmationLabTest",
+              "path": "/test-commissions/{contractId}/lab-test/confirmation",
+              "targetResource": "confirmation.lab-test",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationLabTest",
+              "path": "/lab-test-confirmations/{labTestConfirmationId}",
+              "targetResource": "confirmation.lab-test",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.lab-testConfirmationLabTest",
+              "path": "/test-commissions/{contractId}/lab-test/confirmation",
+              "targetResource": "confirmation.lab-test",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationLabTest",
+              "path": "/lab-test-confirmations/{labTestConfirmationId}",
+              "targetResource": "confirmation.lab-test",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationLabTest"
+          ],
+          "requestRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+          "ruleRef": "rule.report-issued",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.report-delivery",
+      "entityRef": "ac006dca-d119-5d50-a69a-bb49b604d085",
+      "initialState": "open",
+      "label": "报告签收申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-report-delivery / confirmConfirmationReportDelivery\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-report-delivery",
+              "method": "POST",
+              "operationId": "confirmConfirmationReportDelivery",
+              "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+              "targetResource": "confirmation.report-delivery",
+              "targetState": "recorded",
+              "title": "登记报告签收回执"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.report-deliveryConfirmationReportDelivery",
+              "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+              "targetResource": "confirmation.report-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationReportDelivery",
+              "path": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+              "targetResource": "confirmation.report-delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.report-deliveryConfirmationReportDelivery",
+              "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+              "targetResource": "confirmation.report-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationReportDelivery",
+              "path": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+              "targetResource": "confirmation.report-delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.report-deliveryConfirmationReportDelivery",
+              "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+              "targetResource": "confirmation.report-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationReportDelivery",
+              "path": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+              "targetResource": "confirmation.report-delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.retest",
+      "entityRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+      "initialState": "open",
+      "label": "异议复检申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationRetest\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-retest",
+              "method": "POST",
+              "operationId": "confirmConfirmationRetest",
+              "path": "/test-commissions/{contractId}/retest/confirmation",
+              "targetResource": "confirmation.retest",
+              "targetState": "recorded",
+              "title": "登记签发复检报告",
+              "transitions": [
+                {
+                  "ruleRef": "rule.retest-issued",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.retestConfirmationRetest",
+              "path": "/test-commissions/{contractId}/retest/confirmation",
+              "targetResource": "confirmation.retest",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRetest",
+              "path": "/retest-confirmations/{retestConfirmationId}",
+              "targetResource": "confirmation.retest",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.retestConfirmationRetest",
+              "path": "/test-commissions/{contractId}/retest/confirmation",
+              "targetResource": "confirmation.retest",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRetest",
+              "path": "/retest-confirmations/{retestConfirmationId}",
+              "targetResource": "confirmation.retest",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.retestConfirmationRetest",
+              "path": "/test-commissions/{contractId}/retest/confirmation",
+              "targetResource": "confirmation.retest",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRetest",
+              "path": "/retest-confirmations/{retestConfirmationId}",
+              "targetResource": "confirmation.retest",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationRetest"
+          ],
+          "requestRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+          "ruleRef": "rule.retest-issued",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.sample-handoff",
+      "entityRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "initialState": "open",
+      "label": "采样交接申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationSampleHandoff\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-sample-handoff",
+              "method": "POST",
+              "operationId": "confirmConfirmationSampleHandoff",
+              "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+              "targetResource": "confirmation.sample-handoff",
+              "targetState": "recorded",
+              "title": "登记采样交接凭证",
+              "transitions": [
+                {
+                  "ruleRef": "rule.handoff-complete",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.sample-handoffConfirmationSampleHandoff",
+              "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+              "targetResource": "confirmation.sample-handoff",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationSampleHandoff",
+              "path": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+              "targetResource": "confirmation.sample-handoff",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.sample-handoffConfirmationSampleHandoff",
+              "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+              "targetResource": "confirmation.sample-handoff",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationSampleHandoff",
+              "path": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+              "targetResource": "confirmation.sample-handoff",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.sample-handoffConfirmationSampleHandoff",
+              "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+              "targetResource": "confirmation.sample-handoff",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractTestCommission",
+              "path": "/test-commissions/{contractId}",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationSampleHandoff",
+              "path": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+              "targetResource": "confirmation.sample-handoff",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationSampleHandoff"
+          ],
+          "requestRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+          "ruleRef": "rule.handoff-complete",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "contract.test-commission",
+      "entityRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "initialState": "recorded",
+      "label": "合规检测委托协议",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-lab-test / requestRequestLabTest\n  recorded : ev:request-report-delivery / requestRequestReportDelivery\n  recorded : ev:request-retest / requestRequestRetest\n  recorded : ev:request-sample-handoff / requestRequestSampleHandoff",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-lab-test",
+              "method": "POST",
+              "operationId": "requestRequestLabTest",
+              "path": "/test-commissions/{contractId}/lab-test",
+              "targetResource": "request.lab-test",
+              "targetState": "open",
+              "title": "发起合规检测申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-report-delivery",
+              "method": "POST",
+              "operationId": "requestRequestReportDelivery",
+              "path": "/test-commissions/{contractId}/report-delivery",
+              "targetResource": "request.report-delivery",
+              "targetState": "open",
+              "title": "发起报告签收申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-retest",
+              "method": "POST",
+              "operationId": "requestRequestRetest",
+              "path": "/test-commissions/{contractId}/retest",
+              "targetResource": "request.retest",
+              "targetState": "open",
+              "title": "发起异议复检申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-sample-handoff",
+              "method": "POST",
+              "operationId": "requestRequestSampleHandoff",
+              "path": "/test-commissions/{contractId}/sample-handoff",
+              "targetResource": "request.sample-handoff",
+              "targetState": "open",
+              "title": "发起采样交接申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-lab-test",
+              "method": "GET",
+              "operationId": "read-from-contract.test-commissionRequestLabTest",
+              "path": "/test-commissions/{contractId}/lab-test",
+              "targetResource": "request.lab-test",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-report-delivery",
+              "method": "GET",
+              "operationId": "read-from-contract.test-commissionRequestReportDelivery",
+              "path": "/test-commissions/{contractId}/report-delivery",
+              "targetResource": "request.report-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-retest",
+              "method": "GET",
+              "operationId": "read-from-contract.test-commissionRequestRetest",
+              "path": "/test-commissions/{contractId}/retest",
+              "targetResource": "request.retest",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-sample-handoff",
+              "method": "GET",
+              "operationId": "read-from-contract.test-commissionRequestSampleHandoff",
+              "path": "/test-commissions/{contractId}/sample-handoff",
+              "targetResource": "request.sample-handoff",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:proposal",
+              "method": "GET",
+              "operationId": "readProposalTestingOffer",
+              "path": "/testing-offers/{testingOfferId}",
+              "targetResource": "proposal.testing-offer",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "rfp.testing-inquiry",
+      "entityRef": "ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "initialState": "recorded",
+      "label": "检测资质征询",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:propose-testing-offer / proposeProposalTestingOffer",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:propose-testing-offer",
+              "method": "POST",
+              "operationId": "proposeProposalTestingOffer",
+              "path": "/testing-inquiries/{inquiryId}/testing-offer",
+              "targetResource": "proposal.testing-offer",
+              "targetState": "recorded",
+              "title": "提交资质及检测项确认，回应检测资质征询"
+            },
+            {
+              "halRel": "ev:proposals",
+              "method": "GET",
+              "operationId": "read-from-rfp.testing-inquiryProposalTestingOffer",
+              "path": "/testing-inquiries/{inquiryId}/testing-offer",
+              "targetResource": "proposal.testing-offer",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "proposal.testing-offer",
+      "entityRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+      "initialState": "recorded",
+      "label": "资质及检测项确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:sign-test-commission / sign-from-proposal.testing-offerContractTestCommission",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:sign-test-commission",
+              "method": "POST",
+              "operationId": "sign-from-proposal.testing-offerContractTestCommission",
+              "path": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+              "targetResource": "contract.test-commission",
+              "targetState": "recorded",
+              "title": "接受资质及检测项确认并签署合规检测委托协议"
+            },
+            {
+              "halRel": "ev:contracts",
+              "method": "GET",
+              "operationId": "read-from-proposal.testing-offerContractTestCommission",
+              "path": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+              "targetResource": "contract.test-commission",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:rfp",
+              "method": "GET",
+              "operationId": "readRfpTestingInquiry",
+              "path": "/testing-inquiries/{inquiryId}",
+              "targetResource": "rfp.testing-inquiry",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    }
+  ],
+  "roles": [
+    {
+      "entryRels": [],
+      "label": "实验室回调网关",
+      "operations": [
+        {
+          "halRel": "ev:confirm-lab-test",
+          "method": "POST",
+          "operationId": "confirmConfirmationLabTest",
+          "path": "/test-commissions/{contractId}/lab-test/confirmation",
+          "resource": "confirmation.lab-test"
+        },
+        {
+          "halRel": "ev:confirm-retest",
+          "method": "POST",
+          "operationId": "confirmConfirmationRetest",
+          "path": "/test-commissions/{contractId}/retest/confirmation",
+          "resource": "confirmation.retest"
+        }
+      ],
+      "resources": [
+        "confirmation.lab-test",
+        "confirmation.retest"
+      ],
+      "roleRef": "0442fa81-2ad5-5afa-a9c5-7595d8264b60"
+    },
+    {
+      "entryRels": [
+        "ev:testing-inquiries"
+      ],
+      "label": "资质审核员",
+      "operations": [
+        {
+          "halRel": "ev:testing-inquiries",
+          "method": "GET",
+          "operationId": "listRfpTestingInquiry",
+          "path": "/testing-inquiries",
+          "resource": "rfp.testing-inquiry"
+        },
+        {
+          "halRel": "ev:propose-testing-offer",
+          "method": "POST",
+          "operationId": "proposeProposalTestingOffer",
+          "path": "/testing-inquiries/{inquiryId}/testing-offer",
+          "resource": "proposal.testing-offer"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.testing-offerContractTestCommission",
+          "path": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+          "resource": "contract.test-commission"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "read-from-rfp.testing-inquiryProposalTestingOffer",
+          "path": "/testing-inquiries/{inquiryId}/testing-offer",
+          "resource": "proposal.testing-offer"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalTestingOffer",
+          "path": "/testing-offers/{testingOfferId}",
+          "resource": "proposal.testing-offer"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpTestingInquiry",
+          "path": "/testing-inquiries/{inquiryId}",
+          "resource": "rfp.testing-inquiry"
+        }
+      ],
+      "resources": [
+        "contract.test-commission",
+        "proposal.testing-offer",
+        "rfp.testing-inquiry"
+      ],
+      "roleRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92"
+    },
+    {
+      "entryRels": [],
+      "label": "委托方",
+      "operations": [
+        {
+          "halRel": "ev:confirm-report-delivery",
+          "method": "POST",
+          "operationId": "confirmConfirmationReportDelivery",
+          "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+          "resource": "confirmation.report-delivery"
+        },
+        {
+          "halRel": "ev:child-lab-test",
+          "method": "GET",
+          "operationId": "read-from-contract.test-commissionRequestLabTest",
+          "path": "/test-commissions/{contractId}/lab-test",
+          "resource": "request.lab-test"
+        },
+        {
+          "halRel": "ev:child-report-delivery",
+          "method": "GET",
+          "operationId": "read-from-contract.test-commissionRequestReportDelivery",
+          "path": "/test-commissions/{contractId}/report-delivery",
+          "resource": "request.report-delivery"
+        },
+        {
+          "halRel": "ev:child-retest",
+          "method": "GET",
+          "operationId": "read-from-contract.test-commissionRequestRetest",
+          "path": "/test-commissions/{contractId}/retest",
+          "resource": "request.retest"
+        },
+        {
+          "halRel": "ev:child-sample-handoff",
+          "method": "GET",
+          "operationId": "read-from-contract.test-commissionRequestSampleHandoff",
+          "path": "/test-commissions/{contractId}/sample-handoff",
+          "resource": "request.sample-handoff"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.lab-testConfirmationLabTest",
+          "path": "/test-commissions/{contractId}/lab-test/confirmation",
+          "resource": "confirmation.lab-test"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.report-deliveryConfirmationReportDelivery",
+          "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+          "resource": "confirmation.report-delivery"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.retestConfirmationRetest",
+          "path": "/test-commissions/{contractId}/retest/confirmation",
+          "resource": "confirmation.retest"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.sample-handoffConfirmationSampleHandoff",
+          "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+          "resource": "confirmation.sample-handoff"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationLabTest",
+          "path": "/lab-test-confirmations/{labTestConfirmationId}",
+          "resource": "confirmation.lab-test"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationReportDelivery",
+          "path": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+          "resource": "confirmation.report-delivery"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRetest",
+          "path": "/retest-confirmations/{retestConfirmationId}",
+          "resource": "confirmation.retest"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationSampleHandoff",
+          "path": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+          "resource": "confirmation.sample-handoff"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractTestCommission",
+          "path": "/test-commissions/{contractId}",
+          "resource": "contract.test-commission"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestLabTest",
+          "path": "/lab-test-requests/{labTestRequestId}",
+          "resource": "request.lab-test"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestReportDelivery",
+          "path": "/report-delivery-requests/{reportDeliveryRequestId}",
+          "resource": "request.report-delivery"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRetest",
+          "path": "/retest-requests/{retestRequestId}",
+          "resource": "request.retest"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestSampleHandoff",
+          "path": "/sample-handoff-requests/{sampleHandoffRequestId}",
+          "resource": "request.sample-handoff"
+        },
+        {
+          "halRel": "ev:request-lab-test",
+          "method": "POST",
+          "operationId": "requestRequestLabTest",
+          "path": "/test-commissions/{contractId}/lab-test",
+          "resource": "request.lab-test"
+        },
+        {
+          "halRel": "ev:request-retest",
+          "method": "POST",
+          "operationId": "requestRequestRetest",
+          "path": "/test-commissions/{contractId}/retest",
+          "resource": "request.retest"
+        },
+        {
+          "halRel": "ev:request-sample-handoff",
+          "method": "POST",
+          "operationId": "requestRequestSampleHandoff",
+          "path": "/test-commissions/{contractId}/sample-handoff",
+          "resource": "request.sample-handoff"
+        }
+      ],
+      "resources": [
+        "confirmation.lab-test",
+        "confirmation.report-delivery",
+        "confirmation.retest",
+        "confirmation.sample-handoff",
+        "contract.test-commission",
+        "request.lab-test",
+        "request.report-delivery",
+        "request.retest",
+        "request.sample-handoff"
+      ],
+      "roleRef": "b1995222-aa53-5624-a792-7c50f0e1c871"
+    },
+    {
+      "entryRels": [
+        "ev:open-testing-inquiry",
+        "ev:testing-inquiries"
+      ],
+      "label": "资质申报方",
+      "operations": [
+        {
+          "halRel": "ev:testing-inquiries",
+          "method": "GET",
+          "operationId": "listRfpTestingInquiry",
+          "path": "/testing-inquiries",
+          "resource": "rfp.testing-inquiry"
+        },
+        {
+          "halRel": "ev:open-testing-inquiry",
+          "method": "POST",
+          "operationId": "openRfpTestingInquiry",
+          "path": "/testing-inquiries",
+          "resource": "rfp.testing-inquiry"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.testing-offerContractTestCommission",
+          "path": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+          "resource": "contract.test-commission"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "read-from-rfp.testing-inquiryProposalTestingOffer",
+          "path": "/testing-inquiries/{inquiryId}/testing-offer",
+          "resource": "proposal.testing-offer"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalTestingOffer",
+          "path": "/testing-offers/{testingOfferId}",
+          "resource": "proposal.testing-offer"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpTestingInquiry",
+          "path": "/testing-inquiries/{inquiryId}",
+          "resource": "rfp.testing-inquiry"
+        },
+        {
+          "halRel": "ev:sign-test-commission",
+          "method": "POST",
+          "operationId": "sign-from-proposal.testing-offerContractTestCommission",
+          "path": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+          "resource": "contract.test-commission"
+        }
+      ],
+      "resources": [
+        "contract.test-commission",
+        "proposal.testing-offer",
+        "rfp.testing-inquiry"
+      ],
+      "roleRef": "b6f439f4-a624-51d1-a03a-7982725382e6"
+    },
+    {
+      "entryRels": [],
+      "label": "实验室",
+      "operations": [
+        {
+          "halRel": "ev:confirm-lab-test",
+          "method": "POST",
+          "operationId": "confirmConfirmationLabTest",
+          "path": "/test-commissions/{contractId}/lab-test/confirmation",
+          "resource": "confirmation.lab-test"
+        },
+        {
+          "halRel": "ev:confirm-retest",
+          "method": "POST",
+          "operationId": "confirmConfirmationRetest",
+          "path": "/test-commissions/{contractId}/retest/confirmation",
+          "resource": "confirmation.retest"
+        },
+        {
+          "halRel": "ev:confirm-sample-handoff",
+          "method": "POST",
+          "operationId": "confirmConfirmationSampleHandoff",
+          "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+          "resource": "confirmation.sample-handoff"
+        },
+        {
+          "halRel": "ev:child-lab-test",
+          "method": "GET",
+          "operationId": "read-from-contract.test-commissionRequestLabTest",
+          "path": "/test-commissions/{contractId}/lab-test",
+          "resource": "request.lab-test"
+        },
+        {
+          "halRel": "ev:child-report-delivery",
+          "method": "GET",
+          "operationId": "read-from-contract.test-commissionRequestReportDelivery",
+          "path": "/test-commissions/{contractId}/report-delivery",
+          "resource": "request.report-delivery"
+        },
+        {
+          "halRel": "ev:child-retest",
+          "method": "GET",
+          "operationId": "read-from-contract.test-commissionRequestRetest",
+          "path": "/test-commissions/{contractId}/retest",
+          "resource": "request.retest"
+        },
+        {
+          "halRel": "ev:child-sample-handoff",
+          "method": "GET",
+          "operationId": "read-from-contract.test-commissionRequestSampleHandoff",
+          "path": "/test-commissions/{contractId}/sample-handoff",
+          "resource": "request.sample-handoff"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.lab-testConfirmationLabTest",
+          "path": "/test-commissions/{contractId}/lab-test/confirmation",
+          "resource": "confirmation.lab-test"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.report-deliveryConfirmationReportDelivery",
+          "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+          "resource": "confirmation.report-delivery"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.retestConfirmationRetest",
+          "path": "/test-commissions/{contractId}/retest/confirmation",
+          "resource": "confirmation.retest"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.sample-handoffConfirmationSampleHandoff",
+          "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+          "resource": "confirmation.sample-handoff"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationLabTest",
+          "path": "/lab-test-confirmations/{labTestConfirmationId}",
+          "resource": "confirmation.lab-test"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationReportDelivery",
+          "path": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+          "resource": "confirmation.report-delivery"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRetest",
+          "path": "/retest-confirmations/{retestConfirmationId}",
+          "resource": "confirmation.retest"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationSampleHandoff",
+          "path": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+          "resource": "confirmation.sample-handoff"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractTestCommission",
+          "path": "/test-commissions/{contractId}",
+          "resource": "contract.test-commission"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestLabTest",
+          "path": "/lab-test-requests/{labTestRequestId}",
+          "resource": "request.lab-test"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestReportDelivery",
+          "path": "/report-delivery-requests/{reportDeliveryRequestId}",
+          "resource": "request.report-delivery"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRetest",
+          "path": "/retest-requests/{retestRequestId}",
+          "resource": "request.retest"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestSampleHandoff",
+          "path": "/sample-handoff-requests/{sampleHandoffRequestId}",
+          "resource": "request.sample-handoff"
+        },
+        {
+          "halRel": "ev:request-report-delivery",
+          "method": "POST",
+          "operationId": "requestRequestReportDelivery",
+          "path": "/test-commissions/{contractId}/report-delivery",
+          "resource": "request.report-delivery"
+        }
+      ],
+      "resources": [
+        "confirmation.lab-test",
+        "confirmation.report-delivery",
+        "confirmation.retest",
+        "confirmation.sample-handoff",
+        "contract.test-commission",
+        "request.lab-test",
+        "request.report-delivery",
+        "request.retest",
+        "request.sample-handoff"
+      ],
+      "roleRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    }
+  ]
+}

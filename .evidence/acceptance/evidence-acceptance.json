@@ -34642,24 +34642,29 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "report_digest": {
             "description": "签发报告摘要",
+            "title": "签发报告摘要",
             "type": "string"
           },
           "report_ref": {
             "description": "报告档案编号",
+            "title": "报告档案编号",
             "type": "string"
           },
           "sample_id": {
             "description": "样品编号",
             "readOnly": true,
+            "title": "样品编号",
             "type": "string"
           }
         },
@@ -34795,16 +34800,19 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "original_report_digest": {
             "description": "已签收的原报告摘要",
             "readOnly": true,
+            "title": "已签收的原报告摘要",
             "type": "string"
           }
         },
@@ -34938,29 +34946,35 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "original_report_digest": {
             "description": "原报告摘要",
             "readOnly": true,
+            "title": "原报告摘要",
             "type": "string"
           },
           "report_digest": {
             "description": "复检报告摘要",
+            "title": "复检报告摘要",
             "type": "string"
           },
           "report_ref": {
             "description": "复检报告档案编号",
+            "title": "复检报告档案编号",
             "type": "string"
           },
           "sample_id": {
             "description": "样品编号",
             "readOnly": true,
+            "title": "样品编号",
             "type": "string"
           }
         },
@@ -35097,20 +35111,24 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "sample_id": {
             "description": "样品编号",
             "readOnly": true,
+            "title": "样品编号",
             "type": "string"
           },
           "seal_ref": {
             "description": "样品封签编号",
+            "title": "样品封签编号",
             "type": "string"
           }
         },
@@ -35244,22 +35262,26 @@
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "method": {
             "description": "约定检测项目",
             "readOnly": true,
+            "title": "约定检测项目",
             "type": "string"
           },
           "sample_id": {
             "description": "样品编号",
             "readOnly": true,
+            "title": "样品编号",
             "type": "string"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "签订时间",
             "type": "string"
           }
         },
@@ -35392,27 +35414,32 @@
           },
           "approved": {
             "description": "资质是否通过",
+            "title": "资质是否通过",
             "type": "boolean"
           },
           "expired_at": {
             "description": "截至时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截至时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "started_at": {
             "description": "提交时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "提交时间",
             "type": "string"
           },
           "verified_qualification_ref": {
             "description": "复核的资质编号",
+            "title": "复核的资质编号",
             "type": "string"
           }
         },
@@ -35548,26 +35575,31 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -35701,26 +35733,31 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -35854,34 +35891,41 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "reason": {
             "description": "复检理由",
+            "title": "复检理由",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "sample_id": {
             "description": "样品编号",
+            "title": "样品编号",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -36017,26 +36061,31 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -36170,29 +36219,35 @@
             "description": "截至时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截至时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "method": {
             "description": "检测项目",
+            "title": "检测项目",
             "type": "string"
           },
           "qualification_ref": {
             "description": "有效资质归档编号",
+            "title": "有效资质归档编号",
             "type": "string"
           },
           "sample_id": {
             "description": "样品编号",
+            "title": "样品编号",
             "type": "string"
           },
           "started_at": {
             "description": "提交时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "提交时间",
             "type": "string"
           }
         },
