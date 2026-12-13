@@ -1,5 +1,8 @@
 {
   "version": "1",
   "name": "lab-testing-commission acceptance",
-  "type": "collection"
+  "type": "collection",
+  "scripts": {
+    "flow": "sequential"
+  }
 }
