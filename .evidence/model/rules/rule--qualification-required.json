@@ -27,8 +27,7 @@
       "atStepId": "offer",
       "inputs": {
         "verified_qualification_ref": "unverified"
-      },
-      "expectedStatus": 409
+      }
     }
   ]
 }

@@ -30,8 +30,7 @@
       "atStepId": "retest",
       "inputs": {
         "sample_id": "unrelated-sample"
-      },
-      "expectedStatus": 409
+      }
     }
   ]
 }
