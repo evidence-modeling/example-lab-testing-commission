@@ -684,7 +684,7 @@
         "readConfirmationSampleHandoff"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:22cc7952d4b73ab8baea3ef5f11d4283b1ace8acf10bfd38314e1e0051ba6fee",
+      "digest": "sha256:df31bd07c8d2ea35c2c309c72b5e8dfab658702dcc656639756439face3f570e",
       "file": ".evidence/acceptance/index/slices/requestRequestLabTest.json"
     },
     {

@@ -215,7 +215,7 @@
         "title": "没有采样交接凭证时禁止创建检测任务",
         "sourceFlowId": "standard-test-report",
         "sourceStepRef": "standard-test-report#run",
-        "stepCount": 12,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples/flow-002 --env test --bail)"
       }
     ]
