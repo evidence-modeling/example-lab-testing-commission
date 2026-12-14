@@ -14,7 +14,7 @@
   "model": {
     "id": "lab-testing-commission",
     "name": "第三方合规检测委托",
-    "digest": "sha256:f32205b6163462710dc71709316ebedd47fa14a0693967723c9cf9c99c328a49",
+    "digest": "sha256:4c92b77bb27b98c927f401460ec232bb820ff9b353923a49e1bd7a83fa96bd22",
     "mediaType": "application/hal+json"
   },
   "env": {

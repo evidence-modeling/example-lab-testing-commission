@@ -803,7 +803,7 @@
   "collection.bru": "5218032511bb43a76fa41f0e19da1de085cde4888d52674ad5bc81a924f834b0",
   "environments/test.bru": "5f8a4cf9ac934333bf6a13e2d432b060b243d632d7b8a80e4eae00fe31296435",
   "evidence-acceptance.json": "5dc87ebde995a06a260ee3bad36f3f95f3d7935f40ce0d7d7eaaf644217ec410",
-  "index/manifest.json": "0fd5ddbb37bb992573cee9ebf38f2aa35ab721ed83d0fff654cf031e2051de85",
+  "index/manifest.json": "b7d793788dcddf6cc0588e94421674bf0ebcbc8e506946f16a2253f805626f6a",
   "index/slices/confirmConfirmationLabTest.json": "70b85fdb4351bbc01dfc15037b3ae178e2a34fce574977957a01410b3da700ad",
   "index/slices/confirmConfirmationReportDelivery.json": "44f6659f255ae25311c3d7780ebf7849e191462ab129f03bcc8ba63cb4ea7dc3",
   "index/slices/confirmConfirmationRetest.json": "1078a16b6ae8eeec3adfcd7b96174baeeeb26069ca923b562fd96eacfdc4583c",
