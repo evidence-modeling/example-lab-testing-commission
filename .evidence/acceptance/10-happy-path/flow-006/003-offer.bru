@@ -1,0 +1,52 @@
+meta {
+  name: standard-test-report-testing-qualification#offer
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_c736541d1c88b1db}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "approved": true,
+    "verified_qualification_ref": "qualification-2030"
+  }
+}
+
+vars:post-response {
+  capture_7_3_1: res.body?.id
+  address_7_3: req.getUrl()
+  address_7_3_1: res.headers.location
+  identity_7_3: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.approved: eq true
+  res.body?.expired_at: eq "2026-09-02T10:00:00Z"
+  res.body?.started_at: eq "2026-09-01T10:00:00Z"
+  res.body?.verified_qualification_ref: eq "qualification-2030"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_7_2", "address_7_2_1", "ev:propose-testing-offer", null, {"inquiryId":"capture_7_1_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:rfp"],"forbidden":["ev:sign-test-commission"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

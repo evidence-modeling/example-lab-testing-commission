@@ -1,0 +1,39 @@
+meta {
+  name: disputed-retest-flow#handoff#discover
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
+  x-evidence-asof: {{asOf_4}}
+}
+
+vars:post-response {
+  address_6_6: req.getUrl()
+  address_6_6_1: res.body?._links?.["ev:request-sample-handoff"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_6_5", "address_6_5_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:proposal","ev:request-retest","ev:request-sample-handoff"],"forbidden":["ev:request-lab-test","ev:request-report-delivery"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

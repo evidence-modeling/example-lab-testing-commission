@@ -1,0 +1,222 @@
+{
+  "type": "read_story",
+  "id": "read.context-test-commission-031519d937b3",
+  "title": "查阅委托方在异议窗口内复检并追溯原报告 · 合规检测委托协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "prerequisites": [
+    {
+      "storyId": "disputed-retest-flow"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#run"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#run"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#retest"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#retest"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#handoff"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#handoff"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#report"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#report"
+    },
+    {
+      "id": "get-9",
+      "sequence": 9,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#revised"
+    },
+    {
+      "id": "get-10",
+      "sequence": 10,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#revised"
+    },
+    {
+      "id": "get-11",
+      "sequence": 11,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#custody"
+    },
+    {
+      "id": "get-12",
+      "sequence": 12,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow#custody"
+    },
+    {
+      "id": "get-13",
+      "sequence": 13,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#report"
+    },
+    {
+      "id": "get-14",
+      "sequence": 14,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "0bff6309-0088-59da-a973-aa5ac9740f24",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#report"
+    },
+    {
+      "id": "get-15",
+      "sequence": 15,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#revised"
+    },
+    {
+      "id": "get-16",
+      "sequence": 16,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#revised"
+    },
+    {
+      "id": "get-17",
+      "sequence": 17,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#custody"
+    },
+    {
+      "id": "get-18",
+      "sequence": 18,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#custody"
+    },
+    {
+      "id": "get-19",
+      "sequence": 19,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#agreement"
+    },
+    {
+      "id": "get-20",
+      "sequence": 20,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#agreement"
+    },
+    {
+      "id": "get-21",
+      "sequence": 21,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+      "readKind": "async_poll_result",
+      "sourceStepRef": "disputed-retest-flow#run"
+    },
+    {
+      "id": "get-22",
+      "sequence": 22,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+      "readKind": "async_poll_result",
+      "sourceStepRef": "disputed-retest-flow#run"
+    },
+    {
+      "id": "get-23",
+      "sequence": 23,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+      "readKind": "async_poll_result",
+      "sourceStepRef": "disputed-retest-flow#retest"
+    },
+    {
+      "id": "get-24",
+      "sequence": 24,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "6a5c8a15-f655-55c5-a295-2add0a454156",
+      "readKind": "async_poll_result",
+      "sourceStepRef": "disputed-retest-flow#retest"
+    },
+    {
+      "id": "get-25",
+      "sequence": 25,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#handoff"
+    },
+    {
+      "id": "get-26",
+      "sequence": 26,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow#handoff"
+    }
+  ]
+}

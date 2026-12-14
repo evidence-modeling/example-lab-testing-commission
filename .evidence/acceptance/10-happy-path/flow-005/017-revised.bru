@@ -1,0 +1,47 @@
+meta {
+  name: disputed-retest-flow#revised
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{host}}/test-commissions/{{capture_6_5_1}}/retest/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b5505d81016c2433}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+body:json {
+  {
+    "report_digest": "sha256-5e829347f6cbacf385ec5e6a8c9c1a73210b2d196a85be110f498698771583d1",
+    "report_ref": "report-3133-retest"
+  }
+}
+
+vars:post-response {
+  capture_6_17_1: res.body?.id
+  identity_6_17: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-09-12T09:00:00Z"
+  res.body?.original_report_digest: eq "sha256-31741c5f3ff05834349a6ac166101a595c4405502c26c98e2a3c5de869f7bc1a"
+  res.body?.report_digest: eq "sha256-5e829347f6cbacf385ec5e6a8c9c1a73210b2d196a85be110f498698771583d1"
+  res.body?.report_ref: eq "report-3133-retest"
+  res.body?.sample_id: eq "fixture-unit-2030"
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

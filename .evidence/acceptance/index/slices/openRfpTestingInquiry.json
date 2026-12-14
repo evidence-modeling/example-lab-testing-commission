@@ -1,4 +1,8 @@
 {
+  "activatedByStories": [
+    "disputed-retest-flow-testing-qualification",
+    "standard-test-report-testing-qualification"
+  ],
   "sliceKey": "openRfpTestingInquiry",
   "tier": "smoke",
   "dependsOn": [],
@@ -91,7 +95,10 @@
       "ev:proposals"
     ],
     "targetSlices": [
-      "proposeProposalTestingOffer"
+      "listRfpTestingInquiry",
+      "proposeProposalTestingOffer",
+      "read-from-rfp.testing-inquiryProposalTestingOffer",
+      "readRfpTestingInquiry"
     ]
   },
   "bruno": {

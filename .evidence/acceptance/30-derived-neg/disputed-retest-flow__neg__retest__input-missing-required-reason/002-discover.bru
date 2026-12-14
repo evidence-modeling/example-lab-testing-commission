@@ -17,8 +17,8 @@ headers {
 }
 
 vars:post-response {
-  address_48_2: req.getUrl()
-  address_48_2_1: res.body?._links?.["ev:propose-testing-offer"]
+  address_52_2: req.getUrl()
+  address_52_2_1: res.body?._links?.["ev:propose-testing-offer"]
 }
 
 assert {
@@ -26,7 +26,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_48_1", "address_48_1_1", null);
+  globalThis.followEvidenceLink("address_52_1", "address_52_1_1", null);
 }
 
 tests {

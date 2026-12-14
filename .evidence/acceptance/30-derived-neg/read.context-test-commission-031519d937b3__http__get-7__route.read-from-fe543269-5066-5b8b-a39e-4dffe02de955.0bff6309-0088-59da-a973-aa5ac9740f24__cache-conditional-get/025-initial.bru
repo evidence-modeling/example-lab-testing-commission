@@ -1,0 +1,34 @@
+meta {
+  name: read.context-test-commission-031519d937b3__http__get-7__route.read-from-fe543269-5066-5b8b-a39e-4dffe02de955.0bff6309-0088-59da-a973-aa5ac9740f24__cache-conditional-get#check#initial
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{host}}/test-commissions/{{capture_72_5_1}}/lab-test/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

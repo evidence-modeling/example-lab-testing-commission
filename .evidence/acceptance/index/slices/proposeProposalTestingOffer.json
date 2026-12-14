@@ -1,8 +1,13 @@
 {
+  "activatedByStories": [
+    "disputed-retest-flow-testing-qualification",
+    "standard-test-report-testing-qualification"
+  ],
   "sliceKey": "proposeProposalTestingOffer",
   "tier": "smoke",
   "dependsOn": [
-    "openRfpTestingInquiry"
+    "openRfpTestingInquiry",
+    "readRfpTestingInquiry"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
@@ -110,6 +115,9 @@
       "ev:contracts"
     ],
     "targetSlices": [
+      "read-from-proposal.testing-offerContractTestCommission",
+      "readProposalTestingOffer",
+      "readRfpTestingInquiry",
       "sign-from-proposal.testing-offerContractTestCommission"
     ]
   },

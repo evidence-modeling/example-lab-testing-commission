@@ -1,0 +1,114 @@
+{
+  "activatedByStories": [
+    "read.context-testing-qualification-cdce9c428800"
+  ],
+  "sliceKey": "read-from-rfp.testing-inquiryProposalTestingOffer",
+  "tier": "happy",
+  "dependsOn": [
+    "openRfpTestingInquiry",
+    "proposeProposalTestingOffer"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-testing-qualification-cdce9c428800",
+    "flowFolder": "10-happy-path/flow-002",
+    "stepSeq": 6,
+    "stepRef": "read.context-testing-qualification-cdce9c428800#get-3",
+    "bruFile": "10-happy-path/flow-002/006-get-3.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read-from-ce85d33e-f6f0-5987-a4f0-82992b782da9.16b25794-b3ee-5899-ae02-08cf03290850",
+      "operation": ".evidence/delivery/release/paths/testing-inquiries--inquiryId--testing-offer.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/proposal_testing-offer.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.offer-deadline",
+        "file": ".evidence/model/rules/rule--offer-deadline.json"
+      },
+      {
+        "id": "rule.qualification-required",
+        "file": ".evidence/model/rules/rule--qualification-required.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": [
+        "vp.channel.4e3348ea-2ee6-514f-abe1-e97fa6b7a833.803bbeac-8fdd-598d-a038-316de4ce310e"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+    "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+    "purpose": "read",
+    "allowedRoles": [
+      "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+      "b6f439f4-a624-51d1-a03a-7982725382e6"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+      "b6f439f4-a624-51d1-a03a-7982725382e6"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:contracts",
+      "ev:rfp",
+      "ev:sign-test-commission"
+    ],
+    "targetSlices": [
+      "read-from-proposal.testing-offerContractTestCommission",
+      "readProposalTestingOffer",
+      "readRfpTestingInquiry",
+      "sign-from-proposal.testing-offerContractTestCommission"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-002",
+    "prefixFiles": [
+      "10-happy-path/flow-002/001-qualify.bru",
+      "10-happy-path/flow-002/002-discover.bru",
+      "10-happy-path/flow-002/003-offer.bru",
+      "10-happy-path/flow-002/004-get-1.bru",
+      "10-happy-path/flow-002/005-get-2.bru",
+      "10-happy-path/flow-002/006-get-3.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-qualify.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-offer.bru 10-happy-path/flow-002/004-get-1.bru 10-happy-path/flow-002/005-get-2.bru 10-happy-path/flow-002/006-get-3.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

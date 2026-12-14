@@ -1,0 +1,48 @@
+meta {
+  name: standard-test-report#agreement
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b07830dd6ee61bbe}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_71_5_1: res.body?.id
+  address_71_5: req.getUrl()
+  address_71_5_1: res.headers.location
+  identity_71_5: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.method: eq "electrical-safety"
+  res.body?.sample_id: eq "fixture-unit-2030"
+  res.body?.signed_at: eq "2026-09-01T11:00:00Z"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_71_4", "address_71_4_1", "ev:sign-test-commission", null, {"inquiryId":"capture_71_1_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:proposal"],"forbidden":["ev:request-lab-test","ev:request-report-delivery","ev:request-retest","ev:request-sample-handoff"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

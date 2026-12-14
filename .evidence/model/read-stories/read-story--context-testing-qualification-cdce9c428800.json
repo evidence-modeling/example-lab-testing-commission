@@ -1,0 +1,78 @@
+{
+  "type": "read_story",
+  "id": "read.context-testing-qualification-cdce9c428800",
+  "title": "查阅委托方在异议窗口内复检并追溯原报告：检测资质初审 · 检测资质初审",
+  "origin": "ai_derived",
+  "primaryContextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+  "prerequisites": [
+    {
+      "storyId": "disputed-retest-flow-testing-qualification"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+      "targetEntityRef": "ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
+      "targetEntityRef": "ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+      "targetEntityRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow-testing-qualification#offer"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
+      "targetEntityRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "disputed-retest-flow-testing-qualification#offer"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+      "targetEntityRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow-testing-qualification#offer"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
+      "targetEntityRef": "16b25794-b3ee-5899-ae02-08cf03290850",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow-testing-qualification#offer"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "abbe52c7-6776-58de-aaf5-4d065c97ac92",
+      "targetEntityRef": "ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "b6f439f4-a624-51d1-a03a-7982725382e6",
+      "targetEntityRef": "ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "disputed-retest-flow-testing-qualification#qualify"
+    }
+  ]
+}

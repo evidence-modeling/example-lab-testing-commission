@@ -1,0 +1,39 @@
+meta {
+  name: disputed-retest-flow#retest#discover
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+vars:post-response {
+  address_76_15: req.getUrl()
+  address_76_15_1: res.body?._links?.["ev:request-retest"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_76_13", "address_76_13_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies","ev:contract","ev:request","ev:request-retest"],"forbidden":["ev:request-report-delivery"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

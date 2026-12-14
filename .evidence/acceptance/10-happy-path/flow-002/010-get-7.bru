@@ -1,0 +1,30 @@
+meta {
+  name: read.context-testing-qualification-cdce9c428800#get-7
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{host}}/testing-inquiries/{{capture_3_1_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_c736541d1c88b1db}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

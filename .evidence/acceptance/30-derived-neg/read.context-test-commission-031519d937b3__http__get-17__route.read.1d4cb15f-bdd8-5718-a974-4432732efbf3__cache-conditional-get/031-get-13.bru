@@ -1,0 +1,30 @@
+meta {
+  name: read.context-test-commission-031519d937b3#get-13
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{host}}/lab-test-confirmations/{{capture_77_13_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

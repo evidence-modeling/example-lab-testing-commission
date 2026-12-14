@@ -1,5 +1,5 @@
 meta {
-  name: standard-test-report#deliver#discover
+  name: disputed-retest-flow#retest#discover
   type: http
   seq: 15
 }
@@ -12,13 +12,13 @@ get {
 
 headers {
   Content-Type: application/json
-  Authorization: Bearer {{auth_primary_d22e81593fc5dc5a}}
-  x-evidence-asof: {{asOf_10}}
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
+  x-evidence-asof: {{asOf_8}}
 }
 
 vars:post-response {
   address_4_15: req.getUrl()
-  address_4_15_1: res.body?._links?.["ev:request-report-delivery"]
+  address_4_15_1: res.body?._links?.["ev:request-retest"]
 }
 
 assert {
@@ -30,7 +30,7 @@ script:pre-request {
 }
 
 tests {
-  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies","ev:contract","ev:request","ev:request-report-delivery"],"forbidden":["ev:request-retest"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies","ev:contract","ev:request","ev:request-retest"],"forbidden":["ev:request-report-delivery"],"curieHref":"https://evidence.local/rels/{rel}"});
 }
 
 settings {

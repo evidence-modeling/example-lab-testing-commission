@@ -1,0 +1,31 @@
+meta {
+  name: read.context-test-commission-ad5ea09d5305__http__get-3__route.read-from-ac006dca-d119-5d50-a69a-bb49b604d085.d94d3c23-9021-58bc-ace3-6f6a702c80bd__cache-conditional-get#check
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{host}}/test-commissions/{{capture_70_5_1}}/report-delivery/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

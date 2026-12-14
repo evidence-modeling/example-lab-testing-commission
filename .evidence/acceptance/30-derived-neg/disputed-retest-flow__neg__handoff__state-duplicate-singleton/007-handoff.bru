@@ -21,8 +21,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_26_7_1: res.body?.id
-  identity_26_7: res.body?.id
+  capture_30_7_1: res.body?.id
+  identity_30_7: res.body?.id
 }
 
 assert {
@@ -32,7 +32,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_26_6", "address_26_6_1", "ev:request-sample-handoff", null, {"contractId":"capture_26_5_1"});
+  globalThis.followEvidenceLink("address_30_6", "address_30_6_1", "ev:request-sample-handoff", null, {"contractId":"capture_30_5_1"});
 }
 
 tests {

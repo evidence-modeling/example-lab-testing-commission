@@ -17,8 +17,8 @@ headers {
 }
 
 vars:post-response {
-  address_56_6: req.getUrl()
-  address_56_6_1: res.body?._links?.["ev:request-sample-handoff"]
+  address_60_6: req.getUrl()
+  address_60_6_1: res.body?._links?.["ev:request-sample-handoff"]
 }
 
 assert {
@@ -26,7 +26,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_56_5", "address_56_5_1", null);
+  globalThis.followEvidenceLink("address_60_5", "address_60_5_1", null);
 }
 
 tests {

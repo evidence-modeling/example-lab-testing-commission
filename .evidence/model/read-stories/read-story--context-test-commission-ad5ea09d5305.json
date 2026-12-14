@@ -1,0 +1,78 @@
+{
+  "type": "read_story",
+  "id": "read.context-test-commission-ad5ea09d5305",
+  "title": "查阅采样交接后异步签发合规检测报告 · 合规检测委托协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+  "prerequisites": [
+    {
+      "storyId": "standard-test-report"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "ac006dca-d119-5d50-a69a-bb49b604d085",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "standard-test-report#deliver"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "ac006dca-d119-5d50-a69a-bb49b604d085",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "standard-test-report#deliver"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "standard-test-report#received"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "standard-test-report#received"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "standard-test-report#received"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "standard-test-report#received"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "targetEntityRef": "ac006dca-d119-5d50-a69a-bb49b604d085",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "standard-test-report#deliver"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "dc6b4031-77aa-521b-a5d6-6f9d9ae24848",
+      "targetEntityRef": "ac006dca-d119-5d50-a69a-bb49b604d085",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "standard-test-report#deliver"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+meta {
+  name: disputed-retest-flow-testing-qualification#offer#discover
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_c736541d1c88b1db}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+vars:post-response {
+  address_75_2: req.getUrl()
+  address_75_2_1: res.body?._links?.["ev:propose-testing-offer"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_75_1", "address_75_1_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","collection","ev:propose-testing-offer"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

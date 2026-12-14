@@ -1,0 +1,31 @@
+meta {
+  name: read.context-test-commission-031519d937b3__http__get-15__route.read.7758a1e7-2ecf-5928-aa63-3a2914fab686__cache-conditional-get#check
+  type: http
+  seq: 34
+}
+
+get {
+  url: {{host}}/retest-confirmations/{{capture_76_17_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

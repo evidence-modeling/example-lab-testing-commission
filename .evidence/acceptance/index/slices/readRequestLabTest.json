@@ -1,0 +1,136 @@
+{
+  "activatedByStories": [
+    "read.context-test-commission-031519d937b3"
+  ],
+  "sliceKey": "readRequestLabTest",
+  "tier": "happy",
+  "dependsOn": [
+    "confirmConfirmationLabTest",
+    "requestRequestLabTest"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "disputed-retest-flow",
+    "flowFolder": "10-happy-path/flow-003",
+    "stepSeq": 14,
+    "stepRef": "disputed-retest-flow#report#completed-disputed-retest-flow#run",
+    "bruFile": "10-happy-path/flow-003/014-run.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.fe543269-5066-5b8b-a39e-4dffe02de955",
+      "operation": ".evidence/delivery/release/paths/lab-test-requests--labTestRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_lab-test.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.custody-before-test",
+        "file": ".evidence/model/rules/rule--custody-before-test.json"
+      },
+      {
+        "id": "rule.lab-test-deadline",
+        "file": ".evidence/model/rules/rule--lab-test-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.fe543269-5066-5b8b-a39e-4dffe02de955"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "fe543269-5066-5b8b-a39e-4dffe02de955",
+    "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+    "purpose": "read",
+    "allowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "b1995222-aa53-5624-a792-7c50f0e1c871",
+      "dc6b4031-77aa-521b-a5d6-6f9d9ae24848"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:confirmations",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-lab-test"
+    ],
+    "targetSlices": [
+      "confirmConfirmationLabTest",
+      "read-from-request.lab-testConfirmationLabTest",
+      "readConfirmationLabTest",
+      "readContractTestCommission"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-003",
+    "prefixFiles": [
+      "10-happy-path/flow-003/001-qualify.bru",
+      "10-happy-path/flow-003/002-discover.bru",
+      "10-happy-path/flow-003/003-offer.bru",
+      "10-happy-path/flow-003/004-discover.bru",
+      "10-happy-path/flow-003/005-agreement.bru",
+      "10-happy-path/flow-003/006-discover.bru",
+      "10-happy-path/flow-003/007-handoff.bru",
+      "10-happy-path/flow-003/008-discover.bru",
+      "10-happy-path/flow-003/009-custody.bru",
+      "10-happy-path/flow-003/010-handoff.bru",
+      "10-happy-path/flow-003/011-discover.bru",
+      "10-happy-path/flow-003/012-run.bru",
+      "10-happy-path/flow-003/013-report.bru",
+      "10-happy-path/flow-003/014-run.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-qualify.bru 10-happy-path/flow-003/002-discover.bru 10-happy-path/flow-003/003-offer.bru 10-happy-path/flow-003/004-discover.bru 10-happy-path/flow-003/005-agreement.bru 10-happy-path/flow-003/006-discover.bru 10-happy-path/flow-003/007-handoff.bru 10-happy-path/flow-003/008-discover.bru 10-happy-path/flow-003/009-custody.bru 10-happy-path/flow-003/010-handoff.bru 10-happy-path/flow-003/011-discover.bru 10-happy-path/flow-003/012-run.bru 10-happy-path/flow-003/013-report.bru 10-happy-path/flow-003/014-run.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "disputed-retest-flow__http__run__route.read.fe543269-5066-5b8b-a39e-4dffe02de955__auth-unauthenticated",
+        "folder": "30-derived-neg/disputed-retest-flow__http__run__route.read.fe543269-5066-5b8b-a39e-4dffe02de955__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.fe543269-5066-5b8b-a39e-4dffe02de955",
+        "sourceFlowId": "disputed-retest-flow",
+        "sourceStepRef": "disputed-retest-flow#run",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/disputed-retest-flow__http__run__route.read.fe543269-5066-5b8b-a39e-4dffe02de955__auth-unauthenticated --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

@@ -1,0 +1,30 @@
+meta {
+  name: read.context-test-commission-ad5ea09d5305#get-3
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{host}}/test-commissions/{{capture_71_5_1}}/report-delivery/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_4d0f23f150153d55}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

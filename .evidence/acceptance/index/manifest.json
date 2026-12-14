@@ -11,10 +11,20 @@
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
   },
+  "activatedByStories": [
+    "disputed-retest-flow",
+    "disputed-retest-flow-testing-qualification",
+    "read.context-test-commission-031519d937b3",
+    "read.context-test-commission-ad5ea09d5305",
+    "read.context-testing-qualification-031519d937b3",
+    "read.context-testing-qualification-cdce9c428800",
+    "standard-test-report",
+    "standard-test-report-testing-qualification"
+  ],
   "model": {
     "id": "lab-testing-commission",
     "name": "第三方合规检测委托",
-    "digest": "sha256:4c92b77bb27b98c927f401460ec232bb820ff9b353923a49e1bd7a83fa96bd22",
+    "digest": "sha256:f385167cce741a04447a9e31f3bc42974756f680dba1db8ca53c534e11b6490e",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -37,9 +47,9 @@
   ],
   "tierCounts": {
     "smoke": 1,
-    "happy": 3,
+    "happy": 7,
     "rule_counterexample": 3,
-    "derived_negative": 58
+    "derived_negative": 66
   },
   "contract": {
     "readOnlyPaths": [
@@ -166,6 +176,10 @@
   },
   "slices": [
     {
+      "activatedByStories": [
+        "disputed-retest-flow",
+        "standard-test-report"
+      ],
       "sliceKey": "confirmConfirmationLabTest",
       "routeId": "route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24",
       "method": "POST",
@@ -176,10 +190,13 @@
         "requestRequestLabTest"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9134db46eea30a634fd63059f2cd5a4932d2274708a74f9ac85324e01ddf4e34",
+      "digest": "sha256:c5658644c8acbf8c1237bb22a712fdc855757bda4d130e4aaf85512885dc17f9",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationLabTest.json"
     },
     {
+      "activatedByStories": [
+        "standard-test-report"
+      ],
       "sliceKey": "confirmConfirmationReportDelivery",
       "routeId": "route.confirm.d94d3c23-9021-58bc-ace3-6f6a702c80bd",
       "method": "POST",
@@ -187,13 +204,17 @@
       "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
       "tier": "happy",
       "dependsOn": [
+        "readRequestReportDelivery",
         "requestRequestReportDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f51e6c2831c9c234693faf2c733cce2256957326405f6e0a6c65c15d0fb9c094",
+      "digest": "sha256:f200ba2abea73dd59debd0a5cfb03aec96af39c39092d949de2fc5420e0fd69d",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationReportDelivery.json"
     },
     {
+      "activatedByStories": [
+        "disputed-retest-flow"
+      ],
       "sliceKey": "confirmConfirmationRetest",
       "routeId": "route.confirm.7758a1e7-2ecf-5928-aa63-3a2914fab686",
       "method": "POST",
@@ -204,10 +225,14 @@
         "requestRequestRetest"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:aa9bbc75fab9bf59e218f4eb9c507b5ebdaba6338bdfbd6ea4b491c2cef07cb2",
+      "digest": "sha256:f9d5889a055afaa9f2f03433b7a394041e5c64d9b5182c6cb45044146bb6abef",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRetest.json"
     },
     {
+      "activatedByStories": [
+        "disputed-retest-flow",
+        "standard-test-report"
+      ],
       "sliceKey": "confirmConfirmationSampleHandoff",
       "routeId": "route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3",
       "method": "POST",
@@ -215,13 +240,35 @@
       "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
       "tier": "happy",
       "dependsOn": [
+        "readRequestSampleHandoff",
         "requestRequestSampleHandoff"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cd88918be7f4dbd1e58b4d583a40900e513b89f6c992ec6f641cf8aedd056a46",
+      "digest": "sha256:bf6a11faf5e3ce3bdef1c56760c3600964f6d8326237a5266afd45723fc50539",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSampleHandoff.json"
     },
     {
+      "activatedByStories": [
+        "read.context-testing-qualification-cdce9c428800"
+      ],
+      "sliceKey": "listRfpTestingInquiry",
+      "routeId": "route.list.ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "method": "GET",
+      "path": "/testing-inquiries",
+      "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpTestingInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:4f028163db97b11afbe39cfa025f4e4d9f744818d0274ca66e0828dc8762d8ee",
+      "file": ".evidence/acceptance/index/slices/listRfpTestingInquiry.json"
+    },
+    {
+      "activatedByStories": [
+        "disputed-retest-flow-testing-qualification",
+        "standard-test-report-testing-qualification"
+      ],
       "sliceKey": "openRfpTestingInquiry",
       "routeId": "route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9",
       "method": "POST",
@@ -230,10 +277,14 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:973a44c5f9f7830d48ce86a97e225e0253476dde74857e11e85321e0188f2c31",
+      "digest": "sha256:729f0cdddbd097447d96951e2cc2d3bec82bbe38d7faafe38aadd8cea65c4816",
       "file": ".evidence/acceptance/index/slices/openRfpTestingInquiry.json"
     },
     {
+      "activatedByStories": [
+        "disputed-retest-flow-testing-qualification",
+        "standard-test-report-testing-qualification"
+      ],
       "sliceKey": "proposeProposalTestingOffer",
       "routeId": "route.propose.16b25794-b3ee-5899-ae02-08cf03290850",
       "method": "POST",
@@ -241,13 +292,387 @@
       "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
       "tier": "smoke",
       "dependsOn": [
-        "openRfpTestingInquiry"
+        "openRfpTestingInquiry",
+        "readRfpTestingInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:db4da91071f286b1b5698adc615919a38b5a2047f77c5787186a8a1b0cfd82eb",
+      "digest": "sha256:6f9d1ceed7b0a9a2e087717fa07cc59d7b35c159cd36f77c1927f4c1802ae72e",
       "file": ".evidence/acceptance/index/slices/proposeProposalTestingOffer.json"
     },
     {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "read-from-contract.test-commissionRequestLabTest",
+      "routeId": "route.read-from-fa194860-eeb4-501e-a089-e48a591bc8e3.fe543269-5066-5b8b-a39e-4dffe02de955",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}/lab-test",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestLabTest",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ea473cc56db73523e235203a25a99e9b434ea9a030bed0846f5123f0dae72298",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.test-commissionRequestLabTest.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-ad5ea09d5305"
+      ],
+      "sliceKey": "read-from-contract.test-commissionRequestReportDelivery",
+      "routeId": "route.read-from-fa194860-eeb4-501e-a089-e48a591bc8e3.ac006dca-d119-5d50-a69a-bb49b604d085",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}/report-delivery",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestReportDelivery",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:df62617d1339b1025e88212590c7df654203e72c939de1cc70376eb557a53d91",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.test-commissionRequestReportDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "read-from-contract.test-commissionRequestRetest",
+      "routeId": "route.read-from-fa194860-eeb4-501e-a089-e48a591bc8e3.6a5c8a15-f655-55c5-a295-2add0a454156",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}/retest",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestRetest",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:5e1662db49ad59d333dcca0bbce16dd56c5fb5a724a927f8bf738bebf7a66e17",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.test-commissionRequestRetest.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "read-from-contract.test-commissionRequestSampleHandoff",
+      "routeId": "route.read-from-fa194860-eeb4-501e-a089-e48a591bc8e3.d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}/sample-handoff",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestSampleHandoff",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:74947722077be0632e950a8a2067c8d106994bb39c4722026d56ab7f9c722c0b",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.test-commissionRequestSampleHandoff.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-testing-qualification-031519d937b3"
+      ],
+      "sliceKey": "read-from-proposal.testing-offerContractTestCommission",
+      "routeId": "route.read-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "method": "GET",
+      "path": "/testing-inquiries/{inquiryId}/testing-offer/test-commissions",
+      "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpTestingInquiry",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f80db559478a3a9921ab87af3d2105315bb95a0eb329a9b6804fa52565ecb0c6",
+      "file": ".evidence/acceptance/index/slices/read-from-proposal.testing-offerContractTestCommission.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "read-from-request.lab-testConfirmationLabTest",
+      "routeId": "route.read-from-fe543269-5066-5b8b-a39e-4dffe02de955.0bff6309-0088-59da-a973-aa5ac9740f24",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}/lab-test/confirmation",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationLabTest",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f73c87de8923cc5ff6ea543a0e94dd21e8c8fd37090bfc139c879eb720da989d",
+      "file": ".evidence/acceptance/index/slices/read-from-request.lab-testConfirmationLabTest.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-ad5ea09d5305"
+      ],
+      "sliceKey": "read-from-request.report-deliveryConfirmationReportDelivery",
+      "routeId": "route.read-from-ac006dca-d119-5d50-a69a-bb49b604d085.d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}/report-delivery/confirmation",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationReportDelivery",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:12295146b0c142af536b38e84af2c95f2e1a938c0beae809331da460d10730ce",
+      "file": ".evidence/acceptance/index/slices/read-from-request.report-deliveryConfirmationReportDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "read-from-request.retestConfirmationRetest",
+      "routeId": "route.read-from-6a5c8a15-f655-55c5-a295-2add0a454156.7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}/retest/confirmation",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationRetest",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f4ff42d11838723966c57327296e24ff67b89f5335d46b1bf750bcae30a13a35",
+      "file": ".evidence/acceptance/index/slices/read-from-request.retestConfirmationRetest.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "read-from-request.sample-handoffConfirmationSampleHandoff",
+      "routeId": "route.read-from-d8b8a3d0-7890-5661-a81c-ffba7a61582a.1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}/sample-handoff/confirmation",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationSampleHandoff",
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:258087fd352d62fb826f47ecb736c9fc50e020cd604782897a8ef2a52e785bcd",
+      "file": ".evidence/acceptance/index/slices/read-from-request.sample-handoffConfirmationSampleHandoff.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-testing-qualification-cdce9c428800"
+      ],
+      "sliceKey": "read-from-rfp.testing-inquiryProposalTestingOffer",
+      "routeId": "route.read-from-ce85d33e-f6f0-5987-a4f0-82992b782da9.16b25794-b3ee-5899-ae02-08cf03290850",
+      "method": "GET",
+      "path": "/testing-inquiries/{inquiryId}/testing-offer",
+      "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpTestingInquiry",
+        "proposeProposalTestingOffer"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:80251ce713e1b0fb4b588cc52e637aae440bee1f84f1fad8a89fa0ff404e6f02",
+      "file": ".evidence/acceptance/index/slices/read-from-rfp.testing-inquiryProposalTestingOffer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "readConfirmationLabTest",
+      "routeId": "route.read.0bff6309-0088-59da-a973-aa5ac9740f24",
+      "method": "GET",
+      "path": "/lab-test-confirmations/{labTestConfirmationId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationLabTest"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:0855c33d33edc9e854415408bba56309eddbbe7141c819af22c938534f6c5bc4",
+      "file": ".evidence/acceptance/index/slices/readConfirmationLabTest.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-ad5ea09d5305"
+      ],
+      "sliceKey": "readConfirmationReportDelivery",
+      "routeId": "route.read.d94d3c23-9021-58bc-ace3-6f6a702c80bd",
+      "method": "GET",
+      "path": "/report-delivery-confirmations/{reportDeliveryConfirmationId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationReportDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:3d2838f4b4852170544a05fca5d5a2bb3a31cb2b82f6e6fdd9b8c4d5efa2c45a",
+      "file": ".evidence/acceptance/index/slices/readConfirmationReportDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "readConfirmationRetest",
+      "routeId": "route.read.7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "method": "GET",
+      "path": "/retest-confirmations/{retestConfirmationId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationRetest"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:72c137ef6129f54cc455869d13fd7bcc0e701fd2ea725add12989d9f0e24e05e",
+      "file": ".evidence/acceptance/index/slices/readConfirmationRetest.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "readConfirmationSampleHandoff",
+      "routeId": "route.read.1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "method": "GET",
+      "path": "/sample-handoff-confirmations/{sampleHandoffConfirmationId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationSampleHandoff"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9b24a13d2eab063ffa4bdf9629571b3d36a6a223fc0041cea8a2f7505fada8ba",
+      "file": ".evidence/acceptance/index/slices/readConfirmationSampleHandoff.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "readContractTestCommission",
+      "routeId": "route.read.fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "method": "GET",
+      "path": "/test-commissions/{contractId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "sign-from-proposal.testing-offerContractTestCommission"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:86240f42908d5bc24219f53a0c0fb776c87cfb81883cf842149c75b1cb6cd760",
+      "file": ".evidence/acceptance/index/slices/readContractTestCommission.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-testing-qualification-cdce9c428800"
+      ],
+      "sliceKey": "readProposalTestingOffer",
+      "routeId": "route.read.16b25794-b3ee-5899-ae02-08cf03290850",
+      "method": "GET",
+      "path": "/testing-offers/{testingOfferId}",
+      "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalTestingOffer"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:c00b4211c31197e7cfa42861b525049bf42617f1b47fadba0595d4e773fa54c1",
+      "file": ".evidence/acceptance/index/slices/readProposalTestingOffer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "readRequestLabTest",
+      "routeId": "route.read.fe543269-5066-5b8b-a39e-4dffe02de955",
+      "method": "GET",
+      "path": "/lab-test-requests/{labTestRequestId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationLabTest",
+        "requestRequestLabTest"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:7080e5f1f3922c10496dcd46f2bc83591872892621ce8c4be6df6b6a82392c0f",
+      "file": ".evidence/acceptance/index/slices/readRequestLabTest.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-ad5ea09d5305"
+      ],
+      "sliceKey": "readRequestReportDelivery",
+      "routeId": "route.read.ac006dca-d119-5d50-a69a-bb49b604d085",
+      "method": "GET",
+      "path": "/report-delivery-requests/{reportDeliveryRequestId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestReportDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a0fd983d3062b98f62bd0afc71befc04e1a2d03fca4c5f7ddc3f61d391eb03cc",
+      "file": ".evidence/acceptance/index/slices/readRequestReportDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "readRequestRetest",
+      "routeId": "route.read.6a5c8a15-f655-55c5-a295-2add0a454156",
+      "method": "GET",
+      "path": "/retest-requests/{retestRequestId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationRetest",
+        "requestRequestRetest"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:bef566d73f8a010cf2c828bd3681b5adccc6d80cc165d1a5219dd60b81c185fb",
+      "file": ".evidence/acceptance/index/slices/readRequestRetest.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-test-commission-031519d937b3"
+      ],
+      "sliceKey": "readRequestSampleHandoff",
+      "routeId": "route.read.d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "method": "GET",
+      "path": "/sample-handoff-requests/{sampleHandoffRequestId}",
+      "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestSampleHandoff"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:89a99f6731af5b12bf9740b747fb3120c7fabefdba35288c699b3f5205e6208d",
+      "file": ".evidence/acceptance/index/slices/readRequestSampleHandoff.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-testing-qualification-cdce9c428800"
+      ],
+      "sliceKey": "readRfpTestingInquiry",
+      "routeId": "route.read.ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "method": "GET",
+      "path": "/testing-inquiries/{inquiryId}",
+      "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpTestingInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d0017773e4007e9d661e98bff99b4b1b79793dd11873ec6276329a3615a54a26",
+      "file": ".evidence/acceptance/index/slices/readRfpTestingInquiry.json"
+    },
+    {
+      "activatedByStories": [
+        "disputed-retest-flow",
+        "standard-test-report"
+      ],
       "sliceKey": "requestRequestLabTest",
       "routeId": "route.request.fe543269-5066-5b8b-a39e-4dffe02de955",
       "method": "POST",
@@ -255,13 +680,17 @@
       "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
       "tier": "happy",
       "dependsOn": [
-        "confirmConfirmationSampleHandoff"
+        "confirmConfirmationSampleHandoff",
+        "readConfirmationSampleHandoff"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cd676eb2847a57013c2b59782db076d0c6f3c345b15d450e7231ddd44b41a9ad",
+      "digest": "sha256:5b0a6109327c3c5e31fb8b7ab2e2d1124d1e48990abb73cb8663c1f8b1b02393",
       "file": ".evidence/acceptance/index/slices/requestRequestLabTest.json"
     },
     {
+      "activatedByStories": [
+        "standard-test-report"
+      ],
       "sliceKey": "requestRequestReportDelivery",
       "routeId": "route.request.ac006dca-d119-5d50-a69a-bb49b604d085",
       "method": "POST",
@@ -269,13 +698,17 @@
       "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
       "tier": "happy",
       "dependsOn": [
-        "confirmConfirmationLabTest"
+        "confirmConfirmationLabTest",
+        "readConfirmationLabTest"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e180e537d7766bbd2b377a2f26697c3118f55fd230dcdadc1b7c607c9fb41e5d",
+      "digest": "sha256:daf5eea10f081fa427bf3db3ba9cc5adb9a0dbe1295b6d2afe141318900040a6",
       "file": ".evidence/acceptance/index/slices/requestRequestReportDelivery.json"
     },
     {
+      "activatedByStories": [
+        "disputed-retest-flow"
+      ],
       "sliceKey": "requestRequestRetest",
       "routeId": "route.request.6a5c8a15-f655-55c5-a295-2add0a454156",
       "method": "POST",
@@ -283,13 +716,18 @@
       "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
       "tier": "happy",
       "dependsOn": [
-        "confirmConfirmationLabTest"
+        "confirmConfirmationLabTest",
+        "readConfirmationLabTest"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d890eb0e8caa6bdc365d534ae41489a348cb6866520d5d6b773ee016a95461c5",
+      "digest": "sha256:ea931ac9a9bcb859983603d1900d4a1bc4d90475c43d1554e9680a6661170fcc",
       "file": ".evidence/acceptance/index/slices/requestRequestRetest.json"
     },
     {
+      "activatedByStories": [
+        "disputed-retest-flow",
+        "standard-test-report"
+      ],
       "sliceKey": "requestRequestSampleHandoff",
       "routeId": "route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a",
       "method": "POST",
@@ -297,13 +735,18 @@
       "contextRef": "803bbeac-8fdd-598d-a038-316de4ce310e",
       "tier": "happy",
       "dependsOn": [
+        "readContractTestCommission",
         "sign-from-proposal.testing-offerContractTestCommission"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ad1e512bcd541dddb472788dddf688c31a9b782ace0093a10766f774ff95ec6a",
+      "digest": "sha256:39db66adef420346f199e803b5bb7e7d31d790544bc797c4e5dcd30d5e7d9fc5",
       "file": ".evidence/acceptance/index/slices/requestRequestSampleHandoff.json"
     },
     {
+      "activatedByStories": [
+        "disputed-retest-flow",
+        "standard-test-report"
+      ],
       "sliceKey": "sign-from-proposal.testing-offerContractTestCommission",
       "routeId": "route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3",
       "method": "POST",
@@ -311,10 +754,11 @@
       "contextRef": "4e3348ea-2ee6-514f-abe1-e97fa6b7a833",
       "tier": "happy",
       "dependsOn": [
-        "proposeProposalTestingOffer"
+        "proposeProposalTestingOffer",
+        "readProposalTestingOffer"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e7e081ebd6c55eaf751c040941df689e8db5b5483adedc525f0845515630e9da",
+      "digest": "sha256:a473e2212b7518c8541129829e42850b18ee41bed67429c518ade12f5478b4b2",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.testing-offerContractTestCommission.json"
     }
   ],

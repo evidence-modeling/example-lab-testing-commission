@@ -1,4 +1,8 @@
 {
+  "activatedByStories": [
+    "disputed-retest-flow",
+    "standard-test-report"
+  ],
   "sliceKey": "confirmConfirmationLabTest",
   "tier": "happy",
   "dependsOn": [
@@ -7,10 +11,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "disputed-retest-flow",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-003",
     "stepSeq": 13,
     "stepRef": "disputed-retest-flow#report",
-    "bruFile": "10-happy-path/flow-002/013-report.bru",
+    "bruFile": "10-happy-path/flow-003/013-report.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -111,29 +115,32 @@
       "ev:request-report-delivery"
     ],
     "targetSlices": [
+      "readConfirmationLabTest",
+      "readContractTestCommission",
+      "readRequestLabTest",
       "requestRequestReportDelivery",
       "requestRequestRetest"
     ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-003",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-qualify.bru",
-      "10-happy-path/flow-002/002-discover.bru",
-      "10-happy-path/flow-002/003-offer.bru",
-      "10-happy-path/flow-002/004-discover.bru",
-      "10-happy-path/flow-002/005-agreement.bru",
-      "10-happy-path/flow-002/006-discover.bru",
-      "10-happy-path/flow-002/007-handoff.bru",
-      "10-happy-path/flow-002/008-discover.bru",
-      "10-happy-path/flow-002/009-custody.bru",
-      "10-happy-path/flow-002/010-handoff.bru",
-      "10-happy-path/flow-002/011-discover.bru",
-      "10-happy-path/flow-002/012-run.bru",
-      "10-happy-path/flow-002/013-report.bru"
+      "10-happy-path/flow-003/001-qualify.bru",
+      "10-happy-path/flow-003/002-discover.bru",
+      "10-happy-path/flow-003/003-offer.bru",
+      "10-happy-path/flow-003/004-discover.bru",
+      "10-happy-path/flow-003/005-agreement.bru",
+      "10-happy-path/flow-003/006-discover.bru",
+      "10-happy-path/flow-003/007-handoff.bru",
+      "10-happy-path/flow-003/008-discover.bru",
+      "10-happy-path/flow-003/009-custody.bru",
+      "10-happy-path/flow-003/010-handoff.bru",
+      "10-happy-path/flow-003/011-discover.bru",
+      "10-happy-path/flow-003/012-run.bru",
+      "10-happy-path/flow-003/013-report.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-qualify.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-offer.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-agreement.bru 10-happy-path/flow-002/006-discover.bru 10-happy-path/flow-002/007-handoff.bru 10-happy-path/flow-002/008-discover.bru 10-happy-path/flow-002/009-custody.bru 10-happy-path/flow-002/010-handoff.bru 10-happy-path/flow-002/011-discover.bru 10-happy-path/flow-002/012-run.bru 10-happy-path/flow-002/013-report.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-qualify.bru 10-happy-path/flow-003/002-discover.bru 10-happy-path/flow-003/003-offer.bru 10-happy-path/flow-003/004-discover.bru 10-happy-path/flow-003/005-agreement.bru 10-happy-path/flow-003/006-discover.bru 10-happy-path/flow-003/007-handoff.bru 10-happy-path/flow-003/008-discover.bru 10-happy-path/flow-003/009-custody.bru 10-happy-path/flow-003/010-handoff.bru 10-happy-path/flow-003/011-discover.bru 10-happy-path/flow-003/012-run.bru 10-happy-path/flow-003/013-report.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "disputed-retest-flow__neg__report__auth-forbidden-role",
