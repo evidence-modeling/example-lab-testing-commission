@@ -1,0 +1,78 @@
+{
+  "issues": [
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.0bff6309-0088-59da-a973-aa5ac9740f24",
+      "message": "角色「实验室回调网关」虽有权执行 /test-commissions/{contractId}/lab-test/confirmation，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "0bff6309-0088-59da-a973-aa5ac9740f24"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.16b25794-b3ee-5899-ae02-08cf03290850",
+      "message": "角色「资质审核员」虽有权执行 /testing-inquiries/{inquiryId}/testing-offer，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "16b25794-b3ee-5899-ae02-08cf03290850"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.1d4cb15f-bdd8-5718-a974-4432732efbf3",
+      "message": "角色「实验室」虽有权执行 /test-commissions/{contractId}/sample-handoff/confirmation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "1d4cb15f-bdd8-5718-a974-4432732efbf3"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.6a5c8a15-f655-55c5-a295-2add0a454156",
+      "message": "角色「委托方」虽有权执行 /test-commissions/{contractId}/retest，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "6a5c8a15-f655-55c5-a295-2add0a454156"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.7758a1e7-2ecf-5928-aa63-3a2914fab686",
+      "message": "角色「实验室回调网关」虽有权执行 /test-commissions/{contractId}/retest/confirmation，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "7758a1e7-2ecf-5928-aa63-3a2914fab686"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.ac006dca-d119-5d50-a69a-bb49b604d085",
+      "message": "角色「实验室」虽有权执行 /test-commissions/{contractId}/report-delivery，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "ac006dca-d119-5d50-a69a-bb49b604d085"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.open.ce85d33e-f6f0-5987-a4f0-82992b782da9",
+      "message": "角色「资质申报方」虽有权执行 /testing-inquiries，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "ce85d33e-f6f0-5987-a4f0-82992b782da9"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.d8b8a3d0-7890-5661-a81c-ffba7a61582a",
+      "message": "角色「委托方」虽有权执行 /test-commissions/{contractId}/sample-handoff，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "d8b8a3d0-7890-5661-a81c-ffba7a61582a"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-16b25794-b3ee-5899-ae02-08cf03290850.fa194860-eeb4-501e-a089-e48a591bc8e3",
+      "message": "角色「资质申报方」虽有权执行 /testing-inquiries/{inquiryId}/testing-offer/test-commissions，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "fa194860-eeb4-501e-a089-e48a591bc8e3"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.fe543269-5066-5b8b-a39e-4dffe02de955",
+      "message": "角色「委托方」虽有权执行 /test-commissions/{contractId}/lab-test，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "fe543269-5066-5b8b-a39e-4dffe02de955"
+    }
+  ],
+  "modelDigest": "sha256:7901b4b0466147de21e3d0ee4bb07aa62d8c330caad69f8ec7c6d28be5d69d14",
+  "modelId": "lab-testing-commission",
+  "pendingAssumptions": [],
+  "status": "synced"
+}
