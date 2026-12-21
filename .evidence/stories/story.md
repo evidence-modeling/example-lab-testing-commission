@@ -23,7 +23,7 @@
 
 2026年9月1日 11:00 UTC · 资质申报方（设备委托单位） → 资质审核员（认证检测机构）
 
-[`sign-from-proposal.testing-offerContractTestCommission`](../delivery/release/paths/testing-inquiries--inquiryId--testing-offer--test-commissions.json#/post) · `ev:sign-test-commission`
+[`sign-from-proposal.testing-offerContractTestCommission`](../delivery/release/openapi.json#/paths/~1testing-inquiries~1%7BinquiryId%7D~1testing-offer~1test-commissions/post) · `ev:sign-test-commission`
 
 
 双方签署检测委托，项目及样品编号不允许客户端改写。
@@ -40,7 +40,7 @@
 
 2026年9月2日 09:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
-[`requestRequestSampleHandoff`](../delivery/release/paths/test-commissions--contractId--sample-handoff.json#/post) · `ev:request-sample-handoff`
+[`requestRequestSampleHandoff`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1sample-handoff/post) · `ev:request-sample-handoff`
 
 - **承接第 1 步**：资质申报方签署《合规检测委托协议》
 
@@ -57,7 +57,7 @@
 
 2026年9月2日 10:00 UTC · 实验室（认证检测机构） → 委托方（设备委托单位）
 
-[`confirmConfirmationSampleHandoff`](../delivery/release/paths/test-commissions--contractId--sample-handoff--confirmation.json#/post) · `ev:confirm-sample-handoff`
+[`confirmConfirmationSampleHandoff`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1sample-handoff~1confirmation/post) · `ev:confirm-sample-handoff`
 
 - **承接第 2 步**：委托方发起《采样交接申请》
 
@@ -75,7 +75,7 @@
 
 2026年9月2日 11:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
-[`requestRequestLabTest`](../delivery/release/paths/test-commissions--contractId--lab-test.json#/post) · `ev:request-lab-test`
+[`requestRequestLabTest`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1lab-test/post) · `ev:request-lab-test`
 
 - **承接第 3 步**：实验室确认《采样交接凭证》
 
@@ -92,7 +92,7 @@
 
 2026年9月6日 09:00 UTC · 实验室回调网关 → 委托方（设备委托单位）
 
-[`confirmConfirmationLabTest`](../delivery/release/paths/test-commissions--contractId--lab-test--confirmation.json#/post) · `ev:confirm-lab-test`
+[`confirmConfirmationLabTest`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1lab-test~1confirmation/post) · `ev:confirm-lab-test`
 
 - **承接第 4 步**：委托方发起《合规检测申请》
 
@@ -111,7 +111,7 @@
 
 2026年9月8日 09:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
-[`requestRequestRetest`](../delivery/release/paths/test-commissions--contractId--retest.json#/post) · `ev:request-retest`
+[`requestRequestRetest`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1retest/post) · `ev:request-retest`
 
 - **承接第 5 步**：实验室回调网关确认《签发检测报告》
 
@@ -130,7 +130,7 @@
 
 2026年9月12日 09:00 UTC · 实验室回调网关 → 委托方（设备委托单位）
 
-[`confirmConfirmationRetest`](../delivery/release/paths/test-commissions--contractId--retest--confirmation.json#/post) · `ev:confirm-retest`
+[`confirmConfirmationRetest`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1retest~1confirmation/post) · `ev:confirm-retest`
 
 - **承接第 6 步**：委托方发起《异议复检申请》
 
@@ -154,7 +154,7 @@
 
 2026年9月1日 11:00 UTC · 资质申报方（设备委托单位） → 资质审核员（认证检测机构）
 
-[`sign-from-proposal.testing-offerContractTestCommission`](../delivery/release/paths/testing-inquiries--inquiryId--testing-offer--test-commissions.json#/post) · `ev:sign-test-commission`
+[`sign-from-proposal.testing-offerContractTestCommission`](../delivery/release/openapi.json#/paths/~1testing-inquiries~1%7BinquiryId%7D~1testing-offer~1test-commissions/post) · `ev:sign-test-commission`
 
 
 双方签署检测委托，项目及样品编号不允许客户端改写。
@@ -171,7 +171,7 @@
 
 2026年9月2日 09:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
-[`requestRequestSampleHandoff`](../delivery/release/paths/test-commissions--contractId--sample-handoff.json#/post) · `ev:request-sample-handoff`
+[`requestRequestSampleHandoff`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1sample-handoff/post) · `ev:request-sample-handoff`
 
 - **承接第 1 步**：资质申报方签署《合规检测委托协议》
 
@@ -188,7 +188,7 @@
 
 2026年9月2日 10:00 UTC · 实验室（认证检测机构） → 委托方（设备委托单位）
 
-[`confirmConfirmationSampleHandoff`](../delivery/release/paths/test-commissions--contractId--sample-handoff--confirmation.json#/post) · `ev:confirm-sample-handoff`
+[`confirmConfirmationSampleHandoff`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1sample-handoff~1confirmation/post) · `ev:confirm-sample-handoff`
 
 - **承接第 2 步**：委托方发起《采样交接申请》
 
@@ -206,7 +206,7 @@
 
 2026年9月2日 11:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
-[`requestRequestLabTest`](../delivery/release/paths/test-commissions--contractId--lab-test.json#/post) · `ev:request-lab-test`
+[`requestRequestLabTest`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1lab-test/post) · `ev:request-lab-test`
 
 - **承接第 3 步**：实验室确认《采样交接凭证》
 
@@ -223,7 +223,7 @@
 
 2026年9月6日 09:00 UTC · 实验室回调网关 → 委托方（设备委托单位）
 
-[`confirmConfirmationLabTest`](../delivery/release/paths/test-commissions--contractId--lab-test--confirmation.json#/post) · `ev:confirm-lab-test`
+[`confirmConfirmationLabTest`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1lab-test~1confirmation/post) · `ev:confirm-lab-test`
 
 - **承接第 4 步**：委托方发起《合规检测申请》
 
@@ -242,7 +242,7 @@
 
 2026年9月6日 10:00 UTC · 实验室（认证检测机构） → 委托方（设备委托单位）
 
-[`requestRequestReportDelivery`](../delivery/release/paths/test-commissions--contractId--report-delivery.json#/post) · `ev:request-report-delivery`
+[`requestRequestReportDelivery`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1report-delivery/post) · `ev:request-report-delivery`
 
 - **承接第 5 步**：实验室回调网关确认《签发检测报告》
 
@@ -259,7 +259,7 @@
 
 2026年9月6日 11:00 UTC · 委托方（设备委托单位） → 实验室（认证检测机构）
 
-[`confirmConfirmationReportDelivery`](../delivery/release/paths/test-commissions--contractId--report-delivery--confirmation.json#/post) · `ev:confirm-report-delivery`
+[`confirmConfirmationReportDelivery`](../delivery/release/openapi.json#/paths/~1test-commissions~1%7BcontractId%7D~1report-delivery~1confirmation/post) · `ev:confirm-report-delivery`
 
 - **承接第 6 步**：实验室发起《报告签收申请》
 
@@ -282,7 +282,7 @@
 
 2026年9月1日 09:00 UTC · 资质申报方（设备委托单位） → 资质审核员（认证检测机构）
 
-[`openRfpTestingInquiry`](../delivery/release/paths/testing-inquiries.json#/post) · `ev:open-testing-inquiry`
+[`openRfpTestingInquiry`](../delivery/release/openapi.json#/paths/~1testing-inquiries/post) · `ev:open-testing-inquiry`
 
 委托单位归档有效资质并提交电气安全检测项目和样品编号。
 
@@ -300,7 +300,7 @@
 
 2026年9月1日 10:00 UTC · 资质审核员（认证检测机构） → 资质申报方（设备委托单位）
 
-[`proposeProposalTestingOffer`](../delivery/release/paths/testing-inquiries--inquiryId--testing-offer.json#/post) · `ev:propose-testing-offer`
+[`proposeProposalTestingOffer`](../delivery/release/openapi.json#/paths/~1testing-inquiries~1%7BinquiryId%7D~1testing-offer/post) · `ev:propose-testing-offer`
 
 - **承接第 1 步**：资质申报方提出《检测资质征询》
 
@@ -323,7 +323,7 @@
 
 2026年9月1日 09:00 UTC · 资质申报方（设备委托单位） → 资质审核员（认证检测机构）
 
-[`openRfpTestingInquiry`](../delivery/release/paths/testing-inquiries.json#/post) · `ev:open-testing-inquiry`
+[`openRfpTestingInquiry`](../delivery/release/openapi.json#/paths/~1testing-inquiries/post) · `ev:open-testing-inquiry`
 
 委托单位归档有效资质并提交电气安全检测项目和样品编号。
 
@@ -341,7 +341,7 @@
 
 2026年9月1日 10:00 UTC · 资质审核员（认证检测机构） → 资质申报方（设备委托单位）
 
-[`proposeProposalTestingOffer`](../delivery/release/paths/testing-inquiries--inquiryId--testing-offer.json#/post) · `ev:propose-testing-offer`
+[`proposeProposalTestingOffer`](../delivery/release/openapi.json#/paths/~1testing-inquiries~1%7BinquiryId%7D~1testing-offer/post) · `ev:propose-testing-offer`
 
 - **承接第 1 步**：资质申报方提出《检测资质征询》
 

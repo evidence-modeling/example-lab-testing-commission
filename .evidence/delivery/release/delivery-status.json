@@ -1,4 +1,10 @@
 {
+  "documentation": {
+    "index.html": "b3b28a0c9c8a7950c9f05fdbbdb67841ff18f34f036899f3c938fefde63977cd",
+    "reference.js": "9be3e3bdfddd8ea54673a6c81ec60d617f85e11244fcea5b9e4a53725884ef3c",
+    "scalar.LICENSE.txt": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620",
+    "scalar.js": "022dce79c4b43771ac3cc1e2e258c6c6267eab683aaa00369e9a358aa7ba1ecd"
+  },
   "issues": [
     {
       "code": "API_ROLE_ISOLATED_STEP",
@@ -73,6 +79,11 @@
   ],
   "modelDigest": "sha256:65403b965dacf845d8767422e243f2f755c62b4d7e6a9374efb89cc6fb457277",
   "modelId": "lab-testing-commission",
+  "outputs": {
+    "interaction-map.json": "4f2a8a49b65a0da08400daeabd290d13bb19401e07a76d7ed0c7947074eb11be",
+    "openapi.json": "c8cf0365bbfb7831df838fe34c26df9c8526fcf84e52fba9e8b5f91206c09d5e",
+    "topology.json": "608dda3119494bfd96a4126e1f1c9b61335ca5dcea22def7cbb33584eaecb4f7"
+  },
   "pendingAssumptions": [],
   "status": "synced"
 }

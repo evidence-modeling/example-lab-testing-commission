@@ -42,7 +42,7 @@ script:pre-request {
 }
 
 tests {
-  evidenceChecks.response(202, {"singleton":false,"required":["self","curies","ev:contract","status"],"forbidden":["ev:confirm-retest"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.response(202, {"location":true,"singleton":false,"required":["self","curies","ev:contract","status"],"forbidden":["ev:confirm-retest"],"curieHref":"https://evidence.local/rels/{rel}"});
   evidenceChecks.value("$[\"reason\"]", () => res.body?.reason, () => "申请复核异常读数", false);
 }
 

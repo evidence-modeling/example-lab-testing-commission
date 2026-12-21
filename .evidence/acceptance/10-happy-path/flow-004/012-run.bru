@@ -38,7 +38,7 @@ script:pre-request {
 }
 
 tests {
-  evidenceChecks.response(202, {"singleton":false,"required":["self","curies","ev:contract","status"],"forbidden":["ev:confirm-lab-test"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.response(202, {"location":true,"singleton":false,"required":["self","curies","ev:contract","status"],"forbidden":["ev:confirm-lab-test"],"curieHref":"https://evidence.local/rels/{rel}"});
 }
 
 settings {
