@@ -6,7 +6,7 @@
 - `disputed-retest-flow`：委托方在初检报告签发后七天内，对原样品提出异议。回调追加新的复检报告，保留原报告的摘要和样品编号，不能复用原报告编号或摘要。摘要在本案例中是实验室提供的档案值，并非报告签名验真服务。
 - 验收反例覆盖资质编号不匹配、无交接凭证、复检时更换样品（HTTP 409），以及缺少必填凭证、覆盖派生字段（HTTP 422）。发布版 `topology.json` 中有两个 HTTP 异步接缝；验收流同时定义了回调和轮询。
 
-[故事报告](.evidence/stories/story.md) · [OpenAPI 3.1](.evidence/delivery/release/openapi.json) · [拓扑](.evidence/delivery/release/topology.json) · [HTTP 验收套件](.evidence/acceptance/evidence-acceptance.json)
+[故事报告](.evidence/stories/story.md) · [OpenAPI 3.1](.evidence/delivery/release/openapi.json) · [拓扑](.evidence/delivery/release/topology.json) · [HTTP 验收计划](.evidence/acceptance/evidence-acceptance.json)
 
 ## 运行案例
 
