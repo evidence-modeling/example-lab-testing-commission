@@ -1142,10 +1142,12 @@
   "30-derived-neg/standard-test-report__neg__received__state-duplicate-singleton/018-received.bru": "4d8352d2adb4cd2828dcb7201530a38908f10a4f087f4deb044156d76472e985",
   "30-derived-neg/standard-test-report__neg__received__state-duplicate-singleton/019-reject.bru": "3dc02bfc79100c1b4cfc28776899cf2ccf38fd1be92712ecdbac3ce4f836ad93",
   "30-derived-neg/standard-test-report__neg__received__state-duplicate-singleton/folder.bru": "070d6f70fdd06a2b0b1b8cee5218410f771c898a316fababe4f391c1422cdf08",
-  "README.md": "73f0c1bdfc21aa335e91760b2322d615d1c33670555ea8626022befae699c77b",
-  "bruno-tool-binding.json": "b7c6346fc882baafb8d1165ff785833ce213203c934235f6ef3238a45795c58f",
+  "README.md": "2253308f667fc39dda6500832bb3d6bcc37cbc9c3f735d4604903ffdf3ef5cc1",
+  "bruno-tool-binding.json": "d5f0324204fb727a887460cbefcd99c6d3f5997cf8d31cc2d5eb6f1d2667a490",
   "bruno.json": "2d1cd2c8b91f24aa5447b780268e4d56162b86fe0f7f81b84f615745e578ab1d",
+  "client-binding.example.json": "2bd40b603c0a71957832266b87766fbb3a533776b81948e98b386658d0959f68",
   "collection.bru": "2cc31a2a12029acb5c4e97a9f849fd13f44e4eecee4dcdd345fa78963068e81b",
   "environments/test.bru": "5f8a4cf9ac934333bf6a13e2d432b060b243d632d7b8a80e4eae00fe31296435",
-  "evidence-acceptance.json": "5274a496e8abbbd7d0309ffa215c6c04a9cef3d9375d9c248a9b4a4c34937a6e"
+  "evidence-acceptance.json": "8656fb86f3bbcad448dcb1e32ea49e8a5173dbae962d03337374dc4108898c02",
+  "interaction-acceptance.json": "d648398e838626a9a83561acb27e8a8bebbb9ac02aa5ee03ea1e9a4b9dede8c0"
 }

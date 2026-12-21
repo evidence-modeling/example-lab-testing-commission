@@ -1,0 +1,930 @@
+{
+  "data": {
+    "bindings": [
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-255e53a0aedde1ae1e428ca4b44fcc35715d7ec1d02520653ef15cea989225eb"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-47f316dbf47fa2b546d66fd242cd2c667a35c89ad99a38504bf7e82f8efcc788",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/report_digest"
+          },
+          {
+            "locator": null,
+            "pointer": "/report_ref"
+          }
+        ],
+        "interactionId": "interaction-0ca96e974039b704a28b7d4cb141c8ab35657fe51465d1799424ef69992ff798",
+        "observations": [],
+        "occurrenceId": "standard-test-report#report"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-eaf0aa1895eca484844cb8829649825ce3ff880bb3eadc84baa8a1bc8f3aea5d"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-47f316dbf47fa2b546d66fd242cd2c667a35c89ad99a38504bf7e82f8efcc788",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/report_digest"
+          },
+          {
+            "locator": null,
+            "pointer": "/report_ref"
+          }
+        ],
+        "interactionId": "interaction-0ca96e974039b704a28b7d4cb141c8ab35657fe51465d1799424ef69992ff798",
+        "observations": [],
+        "occurrenceId": "standard-test-report#report"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a4a4119c0cf603545102ee8c239ffd49a531f0e491cd36f0b24565c590bf6bc5"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-47f316dbf47fa2b546d66fd242cd2c667a35c89ad99a38504bf7e82f8efcc788",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/report_digest"
+          },
+          {
+            "locator": null,
+            "pointer": "/report_ref"
+          }
+        ],
+        "interactionId": "interaction-3d2cda9ebea88b020af083608adc9b8baed155a1ed183d55e3fd51de2384e136",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#report"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b008cabab7e7df4e9ade14459f7dddfcf476502b9f9dbf8e44682c9ac2ac3f4e"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-47f316dbf47fa2b546d66fd242cd2c667a35c89ad99a38504bf7e82f8efcc788",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/report_digest"
+          },
+          {
+            "locator": null,
+            "pointer": "/report_ref"
+          }
+        ],
+        "interactionId": "interaction-3d2cda9ebea88b020af083608adc9b8baed155a1ed183d55e3fd51de2384e136",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#report"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e355af17b7e18cd445b6694733a2ac5af8a700c3e906374965aa44aa0169af1f"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-47f316dbf47fa2b546d66fd242cd2c667a35c89ad99a38504bf7e82f8efcc788",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/report_digest"
+          },
+          {
+            "locator": null,
+            "pointer": "/report_ref"
+          }
+        ],
+        "interactionId": "interaction-3d2cda9ebea88b020af083608adc9b8baed155a1ed183d55e3fd51de2384e136",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#report"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-2a1e894275634c241a9183bab161fe3af6bb3746b10b55c3c911956968710441"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-7fc2795523867997ac92e25eb58898535a843e99b1d349f279bc64345b00ee8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/seal_ref"
+          }
+        ],
+        "interactionId": "interaction-12e0550777e993aa5965f9831fe599fb8e995182758b704b8708d6e3d825833c",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#custody"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4db3f5b280cf430712fba7357173a310a916017c27001790cc08c2a1e55338f8"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-7fc2795523867997ac92e25eb58898535a843e99b1d349f279bc64345b00ee8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/seal_ref"
+          }
+        ],
+        "interactionId": "interaction-12e0550777e993aa5965f9831fe599fb8e995182758b704b8708d6e3d825833c",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#custody"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d582cf08b294a92173d5b897040eb52dfef34ee2bc2483f34c2c1d656744fd0d"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-7fc2795523867997ac92e25eb58898535a843e99b1d349f279bc64345b00ee8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/seal_ref"
+          }
+        ],
+        "interactionId": "interaction-12e0550777e993aa5965f9831fe599fb8e995182758b704b8708d6e3d825833c",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#custody"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-aafa45278fe9c38a1cd6ae9ebacaaf3f15ee8e8a0810844668d97ab0536ca64e"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-7fc2795523867997ac92e25eb58898535a843e99b1d349f279bc64345b00ee8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/seal_ref"
+          }
+        ],
+        "interactionId": "interaction-1feb5e5bc5f77b0036a41f7352b8f0b4905840fd7586cf10a679ba4d37e2b659",
+        "observations": [],
+        "occurrenceId": "standard-test-report#custody"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-279b6a702c15fd4bd3a87e174e9ac8ee347e40ad429ab53c784f30ffaea3e6de"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-7fc2795523867997ac92e25eb58898535a843e99b1d349f279bc64345b00ee8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/seal_ref"
+          }
+        ],
+        "interactionId": "interaction-1feb5e5bc5f77b0036a41f7352b8f0b4905840fd7586cf10a679ba4d37e2b659",
+        "observations": [],
+        "occurrenceId": "standard-test-report#custody"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a093b4a13b6d29e6a46e91e64ea7f8f38b08e09bfd15f50cc9455ed02c46e715"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-54d85aa63b9e16bf3373eccf54f98cac03d1634ffde4df194a2f9b9c1ff360f6",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/report_digest"
+          },
+          {
+            "locator": null,
+            "pointer": "/report_ref"
+          }
+        ],
+        "interactionId": "interaction-1dfd9167041990df6878d70bd3691db8bc8aa3c9c693ea3adf414fda404f9cef",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#revised"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-bc7fdc8af6c94f2d2c22d845d125a7e348c4ab04298b6697e742a51afa70944a"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-54d85aa63b9e16bf3373eccf54f98cac03d1634ffde4df194a2f9b9c1ff360f6",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/report_digest"
+          },
+          {
+            "locator": null,
+            "pointer": "/report_ref"
+          }
+        ],
+        "interactionId": "interaction-1dfd9167041990df6878d70bd3691db8bc8aa3c9c693ea3adf414fda404f9cef",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#revised"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d47334d7cd1f96bc31c26953d0f656af545be15cec94abb042b2b23505ed97d5"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-54d85aa63b9e16bf3373eccf54f98cac03d1634ffde4df194a2f9b9c1ff360f6",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/report_digest"
+          },
+          {
+            "locator": null,
+            "pointer": "/report_ref"
+          }
+        ],
+        "interactionId": "interaction-1dfd9167041990df6878d70bd3691db8bc8aa3c9c693ea3adf414fda404f9cef",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#revised"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-719e46efb520b93b50548e941e654aad804eb770688bc3bfcf63a94a069f1d7e"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-c8096c6779bf1ba8e8e99b92aabded09b8ba468a8db1794aba7a0fa36d752e1d",
+        "inputs": [],
+        "interactionId": "interaction-e6d5dd4cb366dcfe59857c71177c2639e80a1df33162728118eab36c40038c46",
+        "observations": [],
+        "occurrenceId": "standard-test-report#received"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-236e75c4d258e2d2312232289fd097783a18e25b7250aa3899b2b4a93e34e6d5"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-c8096c6779bf1ba8e8e99b92aabded09b8ba468a8db1794aba7a0fa36d752e1d",
+        "inputs": [],
+        "interactionId": "interaction-e6d5dd4cb366dcfe59857c71177c2639e80a1df33162728118eab36c40038c46",
+        "observations": [],
+        "occurrenceId": "standard-test-report#received"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b2eb0e985096d6d0aa0baa74e0e1c0e254ef7a753c6b9a2b34e44b982e27cd0a"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-c3b47565693c08b6be95f6bfd1c323f8012b5d86fbe1a73792065470ee0a6e24",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/method"
+          },
+          {
+            "locator": null,
+            "pointer": "/qualification_ref"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-0324d5dc622f730848a40fb0cbaa3f176fcac508a086e1620d505994b8b992bf",
+        "observations": [],
+        "occurrenceId": "standard-test-report-testing-qualification#qualify"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d08cede0c9604819b0d146c30b63fc14ce2b61f7f860ed388e3f14d611580122"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-c3b47565693c08b6be95f6bfd1c323f8012b5d86fbe1a73792065470ee0a6e24",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/method"
+          },
+          {
+            "locator": null,
+            "pointer": "/qualification_ref"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-0324d5dc622f730848a40fb0cbaa3f176fcac508a086e1620d505994b8b992bf",
+        "observations": [],
+        "occurrenceId": "standard-test-report-testing-qualification#qualify"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e8fb382cf1b09d24c3bbe2bc9ccca4c32f72bcbd0c2108f8eab03ca2268ce21b"
+        ],
+        "flowId": "standard-test-report-testing-qualification",
+        "implementationTaskRef": "implementation-task-c3b47565693c08b6be95f6bfd1c323f8012b5d86fbe1a73792065470ee0a6e24",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/method"
+          },
+          {
+            "locator": null,
+            "pointer": "/qualification_ref"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-4bd1293dd8ab67b2d5cc3500b2a67a3eddfc5bd2c4bed1325a89ba766aee1075",
+        "observations": [],
+        "occurrenceId": "standard-test-report-testing-qualification#qualify"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d1acd95ac3fc6fdafe5da4d951003853c24137dba9433435c1e46c6e392ad83e"
+        ],
+        "flowId": "disputed-retest-flow-testing-qualification",
+        "implementationTaskRef": "implementation-task-c3b47565693c08b6be95f6bfd1c323f8012b5d86fbe1a73792065470ee0a6e24",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/method"
+          },
+          {
+            "locator": null,
+            "pointer": "/qualification_ref"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-d5a9e2a8c9f56e2c5e6e25c0e80a9375d5189115679b10471acd15e26a019031",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#qualify"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-884718628d4a3f3f251932a4f94e7ca61f4f60b69330739ede95244b0d924e9a"
+        ],
+        "flowId": "read.context-testing-qualification-cdce9c428800",
+        "implementationTaskRef": "implementation-task-c3b47565693c08b6be95f6bfd1c323f8012b5d86fbe1a73792065470ee0a6e24",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/method"
+          },
+          {
+            "locator": null,
+            "pointer": "/qualification_ref"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-d5a9e2a8c9f56e2c5e6e25c0e80a9375d5189115679b10471acd15e26a019031",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#qualify"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-9b341fc73f9e9449b902a67356bd2053436d121bf076f27af02d2cb5f7b00a45"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-c3b47565693c08b6be95f6bfd1c323f8012b5d86fbe1a73792065470ee0a6e24",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/method"
+          },
+          {
+            "locator": null,
+            "pointer": "/qualification_ref"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-d6c9870f9b77ae4749111f40bbd1ad980554cbcf21ad7047767971a822576615",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#qualify"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f36ac487feeae4c15fe79bfef7159808cc44dbe9a8d5e95f6b19bf99c39397ea"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-c3b47565693c08b6be95f6bfd1c323f8012b5d86fbe1a73792065470ee0a6e24",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/method"
+          },
+          {
+            "locator": null,
+            "pointer": "/qualification_ref"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-d6c9870f9b77ae4749111f40bbd1ad980554cbcf21ad7047767971a822576615",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#qualify"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-299a95d8a124563f73f16d23cd832957d4e1496387bad425e91f534091b290b1"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-c3b47565693c08b6be95f6bfd1c323f8012b5d86fbe1a73792065470ee0a6e24",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/method"
+          },
+          {
+            "locator": null,
+            "pointer": "/qualification_ref"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-d6c9870f9b77ae4749111f40bbd1ad980554cbcf21ad7047767971a822576615",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#qualify"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-9d20660f89afb55dd12e2ced06dfa13ee43110f37a808fec95764e1d78e6893c"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-e4a18dc950786d23b579d1d02476482479811cacc3eab5d83d2c545cb9b71c17",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/approved"
+          },
+          {
+            "locator": null,
+            "pointer": "/verified_qualification_ref"
+          }
+        ],
+        "interactionId": "interaction-16353cd1d514c8f34069cea72b3d672f879e6744d7e17930575352734aa71122",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#offer"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6f890e16b22ba15cde279bfd78e7d205b0d5a5a5dfe684350021c1876a460785"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-e4a18dc950786d23b579d1d02476482479811cacc3eab5d83d2c545cb9b71c17",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/approved"
+          },
+          {
+            "locator": null,
+            "pointer": "/verified_qualification_ref"
+          }
+        ],
+        "interactionId": "interaction-16353cd1d514c8f34069cea72b3d672f879e6744d7e17930575352734aa71122",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#offer"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-340c092a4d31beb93c4a4de6d39826caab6e3d9d2a7a25ac9535ce102295d6d2"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-e4a18dc950786d23b579d1d02476482479811cacc3eab5d83d2c545cb9b71c17",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/approved"
+          },
+          {
+            "locator": null,
+            "pointer": "/verified_qualification_ref"
+          }
+        ],
+        "interactionId": "interaction-16353cd1d514c8f34069cea72b3d672f879e6744d7e17930575352734aa71122",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#offer"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ac6369865821b9126071c8fa67a7a014ed149dd09d290dc4690586e2863d7e87"
+        ],
+        "flowId": "disputed-retest-flow-testing-qualification",
+        "implementationTaskRef": "implementation-task-e4a18dc950786d23b579d1d02476482479811cacc3eab5d83d2c545cb9b71c17",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/approved"
+          },
+          {
+            "locator": null,
+            "pointer": "/verified_qualification_ref"
+          }
+        ],
+        "interactionId": "interaction-487a4283b62ce1636a1647ea4cdc42c12b440a1f74b1068b523b6b65c72577ca",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#offer"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3547b640af4bdc7fc5cfc11cde132eedc4301c8fedfc1ae68a0118bc2b41c77a"
+        ],
+        "flowId": "read.context-testing-qualification-cdce9c428800",
+        "implementationTaskRef": "implementation-task-e4a18dc950786d23b579d1d02476482479811cacc3eab5d83d2c545cb9b71c17",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/approved"
+          },
+          {
+            "locator": null,
+            "pointer": "/verified_qualification_ref"
+          }
+        ],
+        "interactionId": "interaction-487a4283b62ce1636a1647ea4cdc42c12b440a1f74b1068b523b6b65c72577ca",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow-testing-qualification#offer"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b919684f6a546c1cf0b078a63af5badcf80ca85798d35c50dad6f54bbcf79e1d"
+        ],
+        "flowId": "standard-test-report-testing-qualification",
+        "implementationTaskRef": "implementation-task-e4a18dc950786d23b579d1d02476482479811cacc3eab5d83d2c545cb9b71c17",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/approved"
+          },
+          {
+            "locator": null,
+            "pointer": "/verified_qualification_ref"
+          }
+        ],
+        "interactionId": "interaction-53310782dfcb1e8b7f436a5bdad4a15a8ef3bac589f805115db87f2a1eed8f73",
+        "observations": [],
+        "occurrenceId": "standard-test-report-testing-qualification#offer"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-220ae7de02cf5bd8d8a8fc813a14b36458b0d85bf29d1a2172c72f7e8e0f7307"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-e4a18dc950786d23b579d1d02476482479811cacc3eab5d83d2c545cb9b71c17",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/approved"
+          },
+          {
+            "locator": null,
+            "pointer": "/verified_qualification_ref"
+          }
+        ],
+        "interactionId": "interaction-ecc07b5417aeb31e00ebe886ce635c591c5f2a7ea5b029640d38c3d1852a6f37",
+        "observations": [],
+        "occurrenceId": "standard-test-report-testing-qualification#offer"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-5659558c9b50c3e2fa0b2696fce8aa6d61959fe5a5334be7436c298d99b341a4"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-e4a18dc950786d23b579d1d02476482479811cacc3eab5d83d2c545cb9b71c17",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/approved"
+          },
+          {
+            "locator": null,
+            "pointer": "/verified_qualification_ref"
+          }
+        ],
+        "interactionId": "interaction-ecc07b5417aeb31e00ebe886ce635c591c5f2a7ea5b029640d38c3d1852a6f37",
+        "observations": [],
+        "occurrenceId": "standard-test-report-testing-qualification#offer"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d2c712b9c2bd52d3cb2d6830cbda588fdb6c17ac0472b610dd0779a3303be82b"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-2ae0794976a28cea77ca83dba17ac41fde6be501411f2546a8d44d78af9b9f7a",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/reason"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-5171ed26ca72c9ef50f125a1d05d06fe8f1ed7caaf4379d6e4bdc4e185356441",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#retest"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-84b437c8c965c270b1882df283f043145a9c37025407139791cc07868e579bec"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-2ae0794976a28cea77ca83dba17ac41fde6be501411f2546a8d44d78af9b9f7a",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/reason"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-5171ed26ca72c9ef50f125a1d05d06fe8f1ed7caaf4379d6e4bdc4e185356441",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#retest"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-62f7078ba3624ebe436fc1e6fe05f3d4f9dbd2dff1871b6745dbc4a3b86bc601"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-2ae0794976a28cea77ca83dba17ac41fde6be501411f2546a8d44d78af9b9f7a",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/reason"
+          },
+          {
+            "locator": null,
+            "pointer": "/sample_id"
+          }
+        ],
+        "interactionId": "interaction-5171ed26ca72c9ef50f125a1d05d06fe8f1ed7caaf4379d6e4bdc4e185356441",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#retest"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d016f146f0e0c668c0bf8af77563e94485bea2847e0e6e430c0f6eaf23ea2ca5"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-ff48c83e6a53a89e57a5009f812ab8f91a751f51d8e593d53943f1082361a6e1",
+        "inputs": [],
+        "interactionId": "interaction-33e20cc764edaf3486ae1db1e425045021ed01c39d826a79230a47e286854231",
+        "observations": [],
+        "occurrenceId": "standard-test-report#deliver"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6a0a184089cb4e426158748e94a7a264ed76c48c8d26d3f3ac204f62cad03f9c"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-ff48c83e6a53a89e57a5009f812ab8f91a751f51d8e593d53943f1082361a6e1",
+        "inputs": [],
+        "interactionId": "interaction-33e20cc764edaf3486ae1db1e425045021ed01c39d826a79230a47e286854231",
+        "observations": [],
+        "occurrenceId": "standard-test-report#deliver"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-91e850ee2cf5b1abbdd53b041e99992e6a8a588932e8fddd283b4e94cf493270"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-43ad7e16e52b46d42d1beb55f89debd883b05cb820c649aa2ed30c24a6a07144",
+        "inputs": [],
+        "interactionId": "interaction-2afb7879ee4f86131500781d4c85dcabf1441241e1b5969282dfa877bc89c62a",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#handoff"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-58c42967bd6875653cd4060d51f4173f98bc689b62b214a46ad83ced1bf3731c"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-43ad7e16e52b46d42d1beb55f89debd883b05cb820c649aa2ed30c24a6a07144",
+        "inputs": [],
+        "interactionId": "interaction-2afb7879ee4f86131500781d4c85dcabf1441241e1b5969282dfa877bc89c62a",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#handoff"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4f527a446309c21c29aa8b2407206b33d2dc1c5afd8fdfc9f0fb864e4a0d1a89"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-43ad7e16e52b46d42d1beb55f89debd883b05cb820c649aa2ed30c24a6a07144",
+        "inputs": [],
+        "interactionId": "interaction-2afb7879ee4f86131500781d4c85dcabf1441241e1b5969282dfa877bc89c62a",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#handoff"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-2c596968eb390bb760d8ecf53bbbb38931df49750f26c9e26dada2a799d773b0"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-43ad7e16e52b46d42d1beb55f89debd883b05cb820c649aa2ed30c24a6a07144",
+        "inputs": [],
+        "interactionId": "interaction-b574b7a0ce741afef4eef36fc037bd217d1b657ca979ab4d3c524989b71548b3",
+        "observations": [],
+        "occurrenceId": "standard-test-report#handoff"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ab80df11ec9d2a030917c30a5122ea074c62566028d73b9a86b889f4ec3490d5"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-43ad7e16e52b46d42d1beb55f89debd883b05cb820c649aa2ed30c24a6a07144",
+        "inputs": [],
+        "interactionId": "interaction-b574b7a0ce741afef4eef36fc037bd217d1b657ca979ab4d3c524989b71548b3",
+        "observations": [],
+        "occurrenceId": "standard-test-report#handoff"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8d8ee63de3e2e340763c32dd7c72a04375a2b5d0ee03406e382d40dd4049cca3"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-db70ab3e7a227c8df3d56eaaa68bd01c5659b14da11035a0ec29676c4a0ff6b1",
+        "inputs": [],
+        "interactionId": "interaction-bda0126c8934efbe594f3b9e2b0e949e2acc16c99409df1825cd0367280d14c3",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#run"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-77838f83017f3de4bf7ee35d39ef8342f46c911eac3269156353a1472ee46a47"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-db70ab3e7a227c8df3d56eaaa68bd01c5659b14da11035a0ec29676c4a0ff6b1",
+        "inputs": [],
+        "interactionId": "interaction-bda0126c8934efbe594f3b9e2b0e949e2acc16c99409df1825cd0367280d14c3",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#run"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f0e5d16a2635a94f14ba7bae8c71997d2ad62c466f2724e7867439a9f35d1c43"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-db70ab3e7a227c8df3d56eaaa68bd01c5659b14da11035a0ec29676c4a0ff6b1",
+        "inputs": [],
+        "interactionId": "interaction-bda0126c8934efbe594f3b9e2b0e949e2acc16c99409df1825cd0367280d14c3",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#run"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3eaa70577d2de8cd19ccfbecd7607cde504c58bffd07d9368fdeb63116c66b99"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-db70ab3e7a227c8df3d56eaaa68bd01c5659b14da11035a0ec29676c4a0ff6b1",
+        "inputs": [],
+        "interactionId": "interaction-f7a62989ef59438a18a0eaef26be872cd57a8f082afee9efe04ad29df54bc38f",
+        "observations": [],
+        "occurrenceId": "standard-test-report#run"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-714e07066722a40684c9f69801376e3bc530c70cace110f05b57712975b4f6b9"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-db70ab3e7a227c8df3d56eaaa68bd01c5659b14da11035a0ec29676c4a0ff6b1",
+        "inputs": [],
+        "interactionId": "interaction-f7a62989ef59438a18a0eaef26be872cd57a8f082afee9efe04ad29df54bc38f",
+        "observations": [],
+        "occurrenceId": "standard-test-report#run"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a758be8f81d2c1a0e0a9068bf8166b0a96f7c603a052700eb384c8c646e73471"
+        ],
+        "flowId": "read.context-test-commission-ad5ea09d5305",
+        "implementationTaskRef": "implementation-task-857d0fbc4999e05a6f21e87b7e63f4bc718993f4c2814b0368038e9c82b84155",
+        "inputs": [],
+        "interactionId": "interaction-43ea4c9f99b5b24de760650f575a3dc0210cf135dd7fa1f5cec88ca69093ca6c",
+        "observations": [],
+        "occurrenceId": "standard-test-report#agreement"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-9b00ea7490bb35456789de43e76fed7ac08018f91c5eaeac2291fe6804844fbc"
+        ],
+        "flowId": "standard-test-report",
+        "implementationTaskRef": "implementation-task-857d0fbc4999e05a6f21e87b7e63f4bc718993f4c2814b0368038e9c82b84155",
+        "inputs": [],
+        "interactionId": "interaction-43ea4c9f99b5b24de760650f575a3dc0210cf135dd7fa1f5cec88ca69093ca6c",
+        "observations": [],
+        "occurrenceId": "standard-test-report#agreement"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ecbfd553d32bbe1623886371236a66f0f4b0f840c3bc2a9c5bb78fc0751b404a"
+        ],
+        "flowId": "disputed-retest-flow",
+        "implementationTaskRef": "implementation-task-857d0fbc4999e05a6f21e87b7e63f4bc718993f4c2814b0368038e9c82b84155",
+        "inputs": [],
+        "interactionId": "interaction-c41d0575e19a39cc0cb7f822d098ed7145db857c68d2545f958709aa58d2ff13",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#agreement"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b933b76c69d81eb3a0788d343c01ebbccae73e5d5ba8cb0e5c6c2ed3a82e7f2f"
+        ],
+        "flowId": "read.context-test-commission-031519d937b3",
+        "implementationTaskRef": "implementation-task-857d0fbc4999e05a6f21e87b7e63f4bc718993f4c2814b0368038e9c82b84155",
+        "inputs": [],
+        "interactionId": "interaction-c41d0575e19a39cc0cb7f822d098ed7145db857c68d2545f958709aa58d2ff13",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#agreement"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-00de2c51463ba32d4dabc99913aba5db1bb408ca94e5847b8bbea20941bf60e6"
+        ],
+        "flowId": "read.context-testing-qualification-031519d937b3",
+        "implementationTaskRef": "implementation-task-857d0fbc4999e05a6f21e87b7e63f4bc718993f4c2814b0368038e9c82b84155",
+        "inputs": [],
+        "interactionId": "interaction-c41d0575e19a39cc0cb7f822d098ed7145db857c68d2545f958709aa58d2ff13",
+        "observations": [],
+        "occurrenceId": "disputed-retest-flow#agreement"
+      }
+    ],
+    "build": null,
+    "identity": null,
+    "platform": null,
+    "ready": null,
+    "specificationDigest": "sha256:d648398e838626a9a83561acb27e8a8bebbb9ac02aa5ee03ea1e9a4b9dede8c0"
+  },
+  "kind": "ClientBindingTemplate",
+  "source": {
+    "kind": "workspace",
+    "modelDigest": "sha256:65403b965dacf845d8767422e243f2f755c62b4d7e6a9374efb89cc6fb457277",
+    "modelId": "lab-testing-commission",
+    "policyDigest": "sha256:69a5b2235e1bfdaa9bd1190afe7930de858591e82e4ae59629ca50e61c42c661"
+  }
+}

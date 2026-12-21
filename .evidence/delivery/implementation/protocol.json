@@ -118,12 +118,11 @@
     }
   },
   "kind": "ImplementationProtocol",
-  "schemaVersion": 1,
   "source": {
     "kind": "publication",
     "modelDigest": "sha256:65403b965dacf845d8767422e243f2f755c62b4d7e6a9374efb89cc6fb457277",
     "modelId": "lab-testing-commission",
-    "planDigest": "sha256:5274a496e8abbbd7d0309ffa215c6c04a9cef3d9375d9c248a9b4a4c34937a6e",
+    "planDigest": "sha256:8656fb86f3bbcad448dcb1e32ea49e8a5173dbae962d03337374dc4108898c02",
     "policyDigest": "sha256:69a5b2235e1bfdaa9bd1190afe7930de858591e82e4ae59629ca50e61c42c661"
   }
 }
