@@ -1,5 +1,15 @@
 # 第三方合规检测委托
 
+在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+
+下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+
+```sh
+pnpm install
+pnpm examples:fetch lab-testing-commission
+pnpm nx build cli
+```
+
 这是电气设备的合规检测流程，不涉及真实样品或检测数据。委托方在 `pre_contract` 渠道提交检测项和资质编号，实验室核验后才可签约。合同沿用前置征询的样品编号；没有采样交接凭证不能下达检测任务。
 
 - `standard-test-report`：实验室先登记封签；检测请求返回 `202 Accepted`。实验室网关以 `role.third_party` 签发报告，委托方轮询任务资源，沿 `ev:result` 获取报告后签收。
