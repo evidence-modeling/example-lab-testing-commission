@@ -1,13 +1,12 @@
 # 第三方合规检测委托
 
-在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+在 Evidence 桌面端打开本仓库根目录。
 
-下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+使用 Node.js 22.22.2 或更高的 22.x 版本和 npm。在本仓库根目录运行以下命令。安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 一起装入 `.evidence-cli/`。请核对打印的版本。安装失败时先检查该版本是否已发布，再检查是否允许安装可选依赖。
 
 ```sh
-pnpm install
-pnpm examples:fetch lab-testing-commission
-pnpm nx build cli
+scripts/install-evidence
+scripts/evidence --version
 ```
 
 这是电气设备的合规检测流程，不涉及真实样品或检测数据。委托方在 `pre_contract` 渠道提交检测项和资质编号，实验室核验后才可签约。合同沿用前置征询的样品编号；没有采样交接凭证不能下达检测任务。
@@ -20,12 +19,13 @@ pnpm nx build cli
 
 ## 运行案例
 
-从仓库根目录执行 `pnpm install`、`pnpm nx build cli`，再运行：
+在仓库根目录运行以下命令。
 
 ```sh
-pnpm evidence check --workspace examples/lab-testing-commission --scope 803bbeac-8fdd-598d-a038-316de4ce310e
-pnpm evidence story --workspace examples/lab-testing-commission --flow standard-test-report
-pnpm evidence export --workspace examples/lab-testing-commission --verify
+scripts/evidence check --workspace . --scope 803bbeac-8fdd-598d-a038-316de4ce310e
+scripts/evidence story --workspace . --flow standard-test-report
+scripts/evidence export --workspace . --verify
+node --test scripts/model.test.mjs
 ```
 
 在桌面端打开本工作区，按 `Cmd/Ctrl+3` 回放 `standard-test-report`。选中「合规检测申请」并用 What-If 模拟未签发或逾期签发，查看报告签收如何受影响。切换到 `disputed-retest-flow`，比较两份报告及其引用的样品和档案。
